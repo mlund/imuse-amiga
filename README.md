@@ -1,8 +1,8 @@
 # imuse-amiga
 
 Play the Amiga music of LucasArts' iMUSE adventures in [UADE](https://zakalwe.fi/uade/)
-or DeliTracker. `mkcust.py` reads your game disks and writes a single `CUST.` module
-with every song as a subsong, played by the game's own music code.
+or DeliTracker or [uade-rs](https://github.com/mlund/uade-rs).
+`mkcust.py` reads your game disks and writes a single `CUST.` module played by the original music code.
 
 ## Supported games
 
@@ -11,12 +11,12 @@ with every song as a subsong, played by the game's own music code.
 | Monkey Island 2: LeChuck's Revenge | English (SPS 0020) | 84 |
 | Indiana Jones and the Fate of Atlantis | English 1.06 (SPS 0851), French (SPS 1639) | 36 |
 
-Other releases are recognised and refused.
+Other releases are currently refused.
 
 ## Usage
 
-You need your own copy of the game and Python 3.10 or newer, or
-[uv](https://docs.astral.sh/uv/). There is nothing to install.
+You need a copy of the game and Python 3.10 or newer, or
+[uv](https://docs.astral.sh/uv/).
 
 ```sh
 python3 mkcust.py "Monkey Island 2.zip" CUST.MonkeyIsland2   # or: uv run mkcust.py ...
@@ -34,12 +34,16 @@ title music. *Variations* are parts the game switches to during play.
 
 ## Good to know
 
-- Keep the `CUST.` prefix; players use it to recognise the format.
-- Some songs start with silence or contain a plain beep. The beep stands in for
+- Keep the `CUST.` prefix; players use it to identify the format.
+- Some songs start with silence or contain a beep. The beep stands in for
   instruments missing from the game disks.
-- Tested in UADE, not yet in DeliTracker on a real Amiga.
+- Tested in UADE and UADE-RS, not yet in DeliTracker on a real Amiga.
 
 ## Development
+
+The extraction script was developed using [Ghidra](https://github.com/NationalSecurityAgency/ghidra)
+and Claude Opus 5.6, working on floppy flux files of the original games.
+For static analysis and formatting, `ruff` is enabled via `uv`:
 
 ```sh
 uv run ruff format
@@ -48,5 +52,4 @@ uv run ruff check
 
 ## License
 
-[MIT](LICENSE) for the script. The modules it builds contain music and code that
-belong to LucasArts, so please don't share them.
+[MIT](LICENSE) for the script. Output files contain music and code that belong to LucasArts.
