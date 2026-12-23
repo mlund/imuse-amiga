@@ -1,0 +1,9 @@
+.venv/
+.ruff_cache/
+__pycache__/
+
+# Game data and the modules built from it are not ours to share
+*.ipf
+*.zip
+*.ims
+CUST.*
