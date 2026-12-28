@@ -8,11 +8,12 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Monkey Island 2: LeChuck's Revenge | English (SPS 0020) | 84 | `mkimuse.py` |
 | Indiana Jones and the Fate of Atlantis | English 1.06 (SPS 0851), French (SPS 1639) | 36 | `mkimuse.py` |
 | It Came from the Desert | SPS 0014; same music in Antheads (SPS 0262) | 17 | `mkdesert.py` |
+| Lords of the Rising Sun | US (SPS 1779), Mirrorsoft (SPS 0133) | 19 | `mklords.py` |
 | The Three Stooges | US (SPS 0740) | 13 | `mkstooges.py` |
 
 ## Usage
 
-Clone the repo; the scripts share `amigadisk.py` and `amigahunk.py`. They need only Python 3.10 or newer.
+Clone the repo; the scripts share `amigadisk.py`, `amigahunk.py` and `sonix.py`. They need only Python 3.10 or newer.
 
 ### iMUSE: Monkey Island 2, Fate of Atlantis
 
@@ -41,6 +42,17 @@ uade123 ItCameFromTheDesert/tiny.maintitle
 - The output is a file per song. Keep them next to the `Instruments` folder.
 - The game stores some samples with one octave of three and rebuilds the rest on loading.
   The UnExoticA rip lacks them, which silences over half the notes.
+
+### Sonix: Lords of the Rising Sun
+
+```sh
+python3 mklords.py "Lords of the Rising Sun.zip" LordsOfTheRisingSun
+uade123 LordsOfTheRisingSun/tiny.title
+```
+
+- The source is the SPS zip; the music is on both disks.
+- The output is a file per song. Keep them next to the `Instruments` folder.
+- The game numbers its songs; the names are ours, after the scenes they play in.
 
 ### Cinemaware: The Three Stooges
 

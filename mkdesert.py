@@ -27,7 +27,7 @@
 # SOFTWARE.
 """Rip the Sonix music of It Came from the Desert for the Amiga.
 
-usage: mkdesert.py SOURCE OUTDIR    (Python 3.10 or newer, needs amigadisk.py)
+usage: mkdesert.py SOURCE OUTDIR    (Python 3.10 or newer, needs amigadisk.py, sonix.py)
 
 SOURCE is the SPS zip (0014) or its Reel 1 .ipf disk image. OUTDIR gets the
 songs as tiny.* and an Instruments folder, as UADE and EaglePlayer want them.
@@ -42,10 +42,9 @@ import zlib
 from pathlib import Path
 
 from amigadisk import GameError, adf_files, adf_folder, read_reel, u32
+from sonix import SAMPLED, Instrument, Rip, used_slots
 
 SONG_TABLE = b"Elmer.tiny\0"  # opens the game's list of songs and instruments
-TABLE_SLOTS = range(64, 320, 4)  # where a song keeps its instrument numbers
-SAMPLED, SYNTHETIC = 2, 1  # kinds of instrument
 SAMPLE_HEADER = 62
 PACKED = 0xFF
 
@@ -113,28 +112,18 @@ def rip(files: dict[str, bytes]) -> dict[str, bytes]:
     # The game looks among its loose sounds for what the archive lacks.
     sounds = {n[4:]: data for n, data in files.items() if n.startswith("sfx/")}
     sounds |= read_archive(files["insts"])
-    out: dict[str, bytes] = {}
-    ids: dict[tuple[str, str], bytes] = {}
-    samples: dict[str, bytes] = {}
-    for song, instruments in read_songs(files["dshell"]).items():
-        score = bytearray(scores[song])
-        for slot in TABLE_SLOTS:
-            if number := u32(score, slot):
-                name, sample = instruments[number - 1]
-                # The replayer wants four-letter file names in place of numbers.
-                key = ids.setdefault((name, sample), b"IN%02d" % (len(ids) + 1))
-                score[slot : slot + 4] = key
-                instrument = sounds[name]
-                if u32(instrument, 0) == SAMPLED:
-                    label = samples.setdefault(sample, b"SS%02d" % (len(samples) + 1))
-                    instrument = instrument[:4] + label + instrument[8:]
-                    path = f"Instruments/{label.decode()}.ss"
-                    out[path] = unpack_sample(sounds[sample])
-                elif u32(instrument, 0) != SYNTHETIC:
-                    raise GameError(f"{name}: unknown kind of instrument")
-                out[f"Instruments/{key.decode()}.instr"] = instrument
-        out[f"tiny.{song.removesuffix('.tiny')}"] = bytes(score)
-    return out
+    out = Rip()
+    for song, names in read_songs(files["dshell"]).items():
+        score = scores[song]
+        instruments = {}
+        for slot in used_slots(score):
+            name, sample = key = names[u32(score, slot) - 1]
+            data = b""
+            if u32(sounds[name], 0) == SAMPLED:
+                data = unpack_sample(sounds[sample])
+            instruments[slot] = Instrument(key, sounds[name], sample, data)
+        out.add(song.removesuffix(".tiny"), score, instruments)
+    return out.files
 
 
 def main() -> None:
