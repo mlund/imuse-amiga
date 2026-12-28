@@ -10,6 +10,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | 4D Sports Boxing | SPS 0421 | 4 | `mkboxing.py` |
 | Capone | SPS 2359 | 1 | `mkactionware.py` |
 | Creature | SPS 0846 | 1 | `mkactionware.py` |
+| Eye of the Beholder | English (SPS 0116) | 3 | `mkbeholder.py` |
 | First Person Pinball | SPS 0418 | 4 | `mkpinball.py` |
 | It Came from the Desert | SPS 0014; same music in Antheads (SPS 0262) | 17 | `mkdesert.py` |
 | Lords of the Rising Sun | US (SPS 1779), Mirrorsoft (SPS 0133) | 19 | `mklords.py` |
@@ -185,6 +186,18 @@ uade123 rips/CUST.4DSportsBoxing
 - The source is the SPS zip.
 - The output is one module with the game's own music code, without effects.
 - The theme and the training song loop in the game; here each plays once.
+
+### Westwood: Eye of the Beholder
+
+```sh
+python3 src/mkbeholder.py "Eye of the Beholder.zip" rips/CUST.EyeOfTheBeholder
+uade123 rips/CUST.EyeOfTheBeholder
+```
+
+- The source is the SPS zip; the music is on all three disks. The German release has the
+  same songs, but the script needs the English one for its music code.
+- The output is one module with the game's own music code, without effects.
+- It plays at the speed of an NTSC Amiga, which matches the tempo in the scores.
 
 ### David Whittaker: First Person Pinball
 

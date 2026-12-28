@@ -336,5 +336,25 @@
     "notes": [
       "The game's credits are for sound and music together, and also name Brian Plank and Frank Barchard."
     ]
+  },
+  "beholder": {
+    "title": "Eye of the Beholder",
+    "author": [
+      "Paul Mudra"
+    ],
+    "author_source": "Modland",
+    "year": 1991,
+    "developer": "Westwood Associates",
+    "publisher": "SSI",
+    "platform": "Amiga",
+    "format": "SMUS, as a DeliTracker custom module",
+    "sps": [
+      "0116"
+    ],
+    "notes": [
+      "Without effects.",
+      "Plays at NTSC speed.",
+      "The songs play once; they don't loop."
+    ]
   }
 }
