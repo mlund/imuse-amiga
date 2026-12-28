@@ -15,6 +15,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | The Games: Winter Edition | SPS 2892, 2893 | 31 | `mkwinter.py` |
 | The Three Stooges | US (SPS 0740) | 13 | `mkstooges.py` |
 | The Twilight Zone | US (SPS 1486) | 1 | `mksonix.py` |
+| Time Race | SPS 2420 | 16 | `mktimerace.py` |
 | TV Sports: Basketball | Mirrorsoft (SPS 2122) | 1 | `mkbasketball.py` |
 
 ## Usage
@@ -109,6 +110,20 @@ uade123 SpotTheComputerGame/smus.spotplay
   `Instruments` folder.
 - Most of Spot's songs are jingles of a few seconds. Nine lack settings that UADE needs;
   the script adds those the game falls back on.
+
+### Sonix: Time Race
+
+```sh
+python3 mktimerace.py "Time Race.zip" TimeRace
+uade123 TimeRace/snx.gene
+```
+
+- The source is the SPS zip; the music is on both disks.
+- The output is a file per song, under the game's own names. Keep them next to the
+  `Instruments` folder.
+- The songs were written in Sonix, but the game has a player of its own that holds notes
+  through rests. The script converts songs and instruments to sound that way in Sonix.
+- Scratchy drums are the game's own; its sample packing is lossy.
 
 ### Cinemaware: The Three Stooges
 
