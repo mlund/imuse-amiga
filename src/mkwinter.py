@@ -27,8 +27,7 @@
 # SOFTWARE.
 """Rip the Sonix music of The Games: Winter Edition for the Amiga.
 
-usage: mkwinter.py SOURCE OUTDIR    (Python 3.10 or newer, needs amigadisk.py,
-amigahunk.py, sonix.py)
+usage: mkwinter.py SOURCE OUTDIR    (Python 3.10 or newer)
 
 SOURCE is the SPS zip (2892 or 2893); the music is on both disks. OUTDIR gets the
 songs as tiny.* and an Instruments folder, as UADE and EaglePlayer want them.
@@ -44,6 +43,7 @@ from pathlib import Path
 
 from amigadisk import GameError, adf_files, read_reel, u32
 from amigahunk import load_executable
+from gameinfo import write_info
 from sonix import INSTRUMENT_SLOTS, SAMPLED, Instrument, Rip, used_slots
 
 EXECUTABLE = b"\0\0\3\xf3"
@@ -193,6 +193,7 @@ def main() -> None:
     for name, data in files.items():
         (target / name).write_bytes(data)
     songs = [name for name in files if name.startswith("tiny.")]
+    write_info(target, "winter", songs)
     print(f"{target}: {len(songs)} songs, {len(files) - len(songs)} instrument files")
 
 

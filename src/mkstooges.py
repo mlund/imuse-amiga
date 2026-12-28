@@ -27,8 +27,7 @@
 # SOFTWARE.
 """Build a DeliTracker/UADE custom module from The Three Stooges for the Amiga.
 
-usage: mkstooges.py SOURCE OUTFILE    (Python 3.10 or newer, needs amigadisk.py
-                                       and amigahunk.py)
+usage: mkstooges.py SOURCE OUTFILE    (Python 3.10 or newer)
 
 SOURCE is the SPS zip (0740, US) or its Reel 1 .ipf disk image. Other releases
 are refused, as the replayer's addresses differ.
@@ -48,6 +47,7 @@ from typing import NamedTuple
 
 from amigadisk import GameError, adf_files, adf_folder, read_reel, u32
 from amigahunk import CHIP_MEMORY, Assembler, load_executable
+from gameinfo import write_info
 
 EXE_SHA256 = "3fd61a5f4fe3e65d05deb867917a1668f647d712f8aea6a0e81467ddaa15c7f3"
 
@@ -410,6 +410,7 @@ def main() -> None:
     except (IndexError, KeyError, struct.error) as e:
         sys.exit(f"{source}: damaged game data ({e!r})")
     target.write_bytes(module)
+    write_info(target, "stooges", (tune.scene for tune in TUNES))
     print(f"{target}: {len(module)} bytes, {len(TUNES)} subsongs")
     for n, tune in enumerate(TUNES, 1):
         print(f"{n:3}  {tune.scene}")

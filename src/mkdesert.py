@@ -27,7 +27,7 @@
 # SOFTWARE.
 """Rip the Sonix music of It Came from the Desert for the Amiga.
 
-usage: mkdesert.py SOURCE OUTDIR    (Python 3.10 or newer, needs amigadisk.py, sonix.py)
+usage: mkdesert.py SOURCE OUTDIR    (Python 3.10 or newer)
 
 SOURCE is the SPS zip (0014) or its Reel 1 .ipf disk image. OUTDIR gets the
 songs as tiny.* and an Instruments folder, as UADE and EaglePlayer want them,
@@ -47,6 +47,7 @@ from contextlib import suppress
 from pathlib import Path
 
 from amigadisk import GameError, adf_files, adf_folder, read_reel, u32
+from gameinfo import write_info
 from sonix import SAMPLED, Instrument, Rip, used_slots
 
 SONG_TABLE = b"Elmer.tiny\0"  # opens the game's list of songs and instruments
@@ -177,6 +178,7 @@ def main() -> None:
     for name, data in files.items():
         (target / name).write_bytes(data)
     songs = [name for name in files if name.startswith("tiny.")]
+    write_info(target, "desert", songs)
     sounds = [name for name in files if name.endswith(".wav")]
     instruments = len(files) - len(songs) - len(sounds)
     print(f"{target}: {len(songs)} songs, {instruments} instrument files")

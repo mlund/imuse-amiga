@@ -27,8 +27,7 @@
 # SOFTWARE.
 """Build a DeliTracker/UADE custom module from a LucasArts iMUSE game for the Amiga.
 
-usage: mkimuse.py SOURCE OUTFILE    (Python 3.10 or newer, needs amigadisk.py
-and amigahunk.py)
+usage: mkimuse.py SOURCE OUTFILE    (Python 3.10 or newer)
 
 SOURCE is the SPS zip or a folder of its 11 .ipf disk images, or a folder of
 the game's own files. Supported are
@@ -54,6 +53,7 @@ from pathlib import Path
 
 from amigadisk import GameError, adf_files, ipf_to_adf, u32
 from amigahunk import Assembler, load_executable
+from gameinfo import write_info
 
 # --- Releases: all that differs between the supported games -------------------
 
@@ -787,10 +787,13 @@ def main() -> None:
         sys.exit(f"{source}: {e}")
     target.write_bytes(module)
     print(f"{target}: {len(module)} bytes, {len(soundtrack.subsongs)} subsongs")
+    names = []
     for n, subsong in enumerate(soundtrack.subsongs, 1):
         song = soundtrack.songs[subsong.song]
         variation = f", variation {subsong.track}" if subsong.track else ""
-        print(f"{n:3}  sound {song.sound:3}  {song.room}{variation}")
+        names.append(f"{song.room}{variation}")
+        print(f"{n:3}  sound {song.sound:3}  {names[-1]}")
+    write_info(target, game.release.files, names)
 
 
 if __name__ == "__main__":

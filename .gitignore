@@ -9,9 +9,10 @@ __pycache__/
 CUST.*
 tiny.*
 smus.*
-!smus.py
+!src/smus.py
 snx.*
 dw.*
+info.json
 *.instr
 *.ss
 *.wav

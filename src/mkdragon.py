@@ -27,7 +27,7 @@
 # SOFTWARE.
 """Rip the Sonix music of Rise of the Dragon for the Amiga.
 
-usage: mkdragon.py SOURCE OUTDIR    (Python 3.10 or newer, needs amigadisk.py)
+usage: mkdragon.py SOURCE OUTDIR    (Python 3.10 or newer)
 
 SOURCE is the SPS zip (1793 or 2938); the music is spread over all ten disks.
 OUTDIR gets the songs as snx.* and an Instruments folder, as UADE and EaglePlayer
@@ -44,6 +44,7 @@ import zlib
 from pathlib import Path
 
 from amigadisk import GameError, adf_files, read_disks, u32
+from gameinfo import write_info
 
 INDEX = "volume.rmf"  # names the archives
 VOLUME = re.compile(rb"VOLUME\.\d{3}")
@@ -120,6 +121,7 @@ def main() -> None:
     for name, data in files.items():
         (target / name).write_bytes(data)
     songs = [name for name in files if name.startswith("snx.")]
+    write_info(target, "dragon", songs)
     print(f"{target}: {len(songs)} songs, {len(files) - len(songs)} instrument files")
 
 

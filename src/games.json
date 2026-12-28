@@ -1,0 +1,321 @@
+{
+  "monkey2": {
+    "title": "Monkey Island 2: LeChuck's Revenge",
+    "author": [
+      "Michael Z. Land",
+      "Peter McConnell",
+      "Clint Bajakian"
+    ],
+    "author_source": "game credits",
+    "year": 1992,
+    "developer": "LucasArts",
+    "publisher": "LucasArts / U.S. Gold",
+    "platform": "Amiga",
+    "format": "iMUSE, as a DeliTracker custom module",
+    "sps": [
+      "0020"
+    ],
+    "notes": [
+      "Amiga arrangement by J. Anthony White and Robin Goldstein.",
+      "Some songs start with silence or have a beep for instruments missing from the disks."
+    ]
+  },
+  "atlantis": {
+    "title": "Indiana Jones and the Fate of Atlantis",
+    "author": [
+      "Clint Bajakian",
+      "Peter McConnell",
+      "Michael Z. Land"
+    ],
+    "author_source": "game credits",
+    "year": 1992,
+    "developer": "LucasArts",
+    "publisher": "LucasArts / U.S. Gold",
+    "platform": "Amiga",
+    "format": "iMUSE, as a DeliTracker custom module",
+    "sps": [
+      "0851",
+      "1639"
+    ],
+    "notes": [
+      "Indiana Jones theme by John Williams.",
+      "Amiga conversion by Robin Goldstein.",
+      "The French release (SPS 1639) is from 1993."
+    ]
+  },
+  "capone": {
+    "title": "Capone",
+    "author": null,
+    "author_source": null,
+    "year": 1988,
+    "developer": "Actionware",
+    "publisher": "Actionware",
+    "platform": "Amiga",
+    "format": "Sonix",
+    "sps": [
+      "2359"
+    ],
+    "notes": [
+      "The game has a player of its own; the rip is adapted to sound the same in Sonix.",
+      "The game calls the song \"maple\" and plays it with a bare square wave.",
+      "Plays at NTSC speed."
+    ]
+  },
+  "creature": {
+    "title": "Creature",
+    "author": [
+      "Mark Shaughnessy"
+    ],
+    "author_source": "game credits",
+    "year": 1989,
+    "developer": "Actionware",
+    "publisher": "Actionware",
+    "platform": "Amiga",
+    "format": "Sonix",
+    "sps": [
+      "0846"
+    ],
+    "notes": [
+      "The game has a player of its own; the rip is adapted to sound the same in Sonix.",
+      "Plays at NTSC speed."
+    ]
+  },
+  "pow": {
+    "title": "P.O.W.",
+    "author": [
+      "Mark Shaughnessy"
+    ],
+    "author_source": "game credits",
+    "year": 1988,
+    "developer": "Actionware",
+    "publisher": "Actionware",
+    "platform": "Amiga",
+    "format": "Sonix",
+    "sps": [
+      "0080"
+    ],
+    "notes": [
+      "The game has a player of its own; the rip is adapted to sound the same in Sonix.",
+      "Plays at NTSC speed."
+    ]
+  },
+  "pinball": {
+    "title": "First Person Pinball",
+    "author": [
+      "David Whittaker"
+    ],
+    "author_source": "game credits",
+    "year": 1989,
+    "developer": "Cirrus Software",
+    "publisher": "Tynesoft",
+    "platform": "Amiga",
+    "format": "David Whittaker",
+    "sps": [
+      "0418"
+    ],
+    "notes": [
+      "One file with four songs, copied unchanged from the disk.",
+      "The game plays the music at less than half the volume."
+    ]
+  },
+  "desert": {
+    "title": "It Came from the Desert",
+    "author": [
+      "Gregory Haggard",
+      "Jim Simmons"
+    ],
+    "author_source": "UnExoticA",
+    "year": 1989,
+    "developer": "Cinemaware",
+    "publisher": "Cinemaware",
+    "platform": "Amiga",
+    "format": "Sonix",
+    "sps": [
+      "0014",
+      "0262"
+    ],
+    "notes": [
+      "The sequel, Antheads (SPS 0262, 1990), has the same music.",
+      "The WAV files are samples from the game, not songs."
+    ]
+  },
+  "lords": {
+    "title": "Lords of the Rising Sun",
+    "author": [
+      "Bob Lindstrom"
+    ],
+    "author_source": "MobyGames, Wikipedia",
+    "year": 1989,
+    "developer": "Cinemaware",
+    "publisher": "Cinemaware",
+    "platform": "Amiga",
+    "format": "Sonix",
+    "sps": [
+      "1779",
+      "0133"
+    ],
+    "notes": [
+      "Published by Mirrorsoft in Europe (SPS 0133).",
+      "The game numbers its songs; the names are ours, after the scenes they play in."
+    ]
+  },
+  "moonwalker": {
+    "title": "Moonwalker",
+    "author": [
+      "Michael Jackson"
+    ],
+    "author_source": "Wikipedia",
+    "year": 1989,
+    "developer": "Emerald Software",
+    "publisher": "U.S. Gold",
+    "platform": "Amiga",
+    "format": "Sonix",
+    "sps": [
+      "0875"
+    ],
+    "notes": [
+      "Repeats recordings of Speed Demon, Bad and Smooth Criminal. Who made the Amiga version is unknown."
+    ]
+  },
+  "dragon": {
+    "title": "Rise of the Dragon",
+    "author": [
+      "Don Latarski",
+      "Christopher Stevens"
+    ],
+    "author_source": "credits of the DOS version",
+    "year": 1991,
+    "developer": "Dynamix",
+    "publisher": "Dynamix / Sierra On-Line",
+    "platform": "Amiga",
+    "format": "Sonix",
+    "sps": [
+      "1793",
+      "2938"
+    ],
+    "notes": [
+      "Some drum notes are silent, as in the game."
+    ]
+  },
+  "doom": {
+    "title": "The Amazing Spider-Man and Captain America in Dr. Doom's Revenge!",
+    "author": null,
+    "author_source": null,
+    "year": 1989,
+    "developer": "Paragon Software",
+    "publisher": "Paragon Software",
+    "platform": "Amiga",
+    "format": "Sonix",
+    "sps": [
+      "1496"
+    ],
+    "notes": [
+      "SPS dates this release to 1990."
+    ]
+  },
+  "spot": {
+    "title": "Spot: The Computer Game",
+    "author": null,
+    "author_source": null,
+    "year": 1991,
+    "developer": null,
+    "publisher": "Virgin Mastertronic",
+    "platform": "Amiga",
+    "format": "Sonix",
+    "sps": [
+      "1558"
+    ],
+    "notes": [
+      "Nine songs lack settings that UADE needs; the rip adds those the game falls back on."
+    ]
+  },
+  "winter": {
+    "title": "The Games: Winter Edition",
+    "author": [
+      "Chris Ebert",
+      "Chris Grigg"
+    ],
+    "author_source": "game credits",
+    "year": 1989,
+    "developer": "Epyx",
+    "publisher": "Epyx / U.S. Gold",
+    "platform": "Amiga",
+    "format": "Sonix",
+    "sps": [
+      "2892",
+      "2893"
+    ],
+    "notes": [
+      "Has 15 tunes and 16 national anthems."
+    ]
+  },
+  "stooges": {
+    "title": "The Three Stooges",
+    "author": [
+      "David Thiel"
+    ],
+    "author_source": "Wikipedia",
+    "year": 1987,
+    "developer": null,
+    "publisher": "Cinemaware",
+    "platform": "Amiga",
+    "format": "Cinemaware's own, as a DeliTracker custom module",
+    "sps": [
+      "0740"
+    ],
+    "notes": [
+      "Without speech and effects.",
+      "Plays at NTSC speed."
+    ]
+  },
+  "twilight": {
+    "title": "The Twilight Zone",
+    "author": null,
+    "author_source": null,
+    "year": 1988,
+    "developer": null,
+    "publisher": "First Row Software",
+    "platform": "Amiga",
+    "format": "Sonix",
+    "sps": [
+      "1486"
+    ],
+    "notes": []
+  },
+  "timerace": {
+    "title": "Time Race",
+    "author": null,
+    "author_source": null,
+    "year": 1990,
+    "developer": "Cistar",
+    "publisher": "Loriciel",
+    "platform": "Amiga",
+    "format": "Sonix",
+    "sps": [
+      "2420"
+    ],
+    "notes": [
+      "SPS dates this release to 1992.",
+      "The game has a player of its own; the rip is adapted to sound the same in Sonix.",
+      "Scratchy drums are the game's own."
+    ]
+  },
+  "basketball": {
+    "title": "TV Sports: Basketball",
+    "author": [
+      "Jim Simmons"
+    ],
+    "author_source": "credits of the DOS version",
+    "year": 1990,
+    "developer": "Cinemaware",
+    "publisher": "Cinemaware",
+    "platform": "Amiga",
+    "format": "Sonix",
+    "sps": [
+      "2122"
+    ],
+    "notes": [
+      "Published by Mirrorsoft in Europe (SPS 2122)."
+    ]
+  }
+}

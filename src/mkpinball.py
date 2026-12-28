@@ -27,7 +27,7 @@
 # SOFTWARE.
 """Rip the music of First Person Pinball for the Amiga.
 
-usage: mkpinball.py SOURCE OUTDIR    (Python 3.10 or newer, needs amigadisk.py)
+usage: mkpinball.py SOURCE OUTDIR    (Python 3.10 or newer)
 
 SOURCE is the SPS zip (0418). OUTDIR gets dw.pinball, with all songs in one file.
 
@@ -43,6 +43,7 @@ import zlib
 from pathlib import Path
 
 from amigadisk import GameError, adf_tree, read_disks
+from gameinfo import write_info
 
 MODULE = "rrpbcode"
 SIZE = 97842
@@ -70,6 +71,7 @@ def main() -> None:
         sys.exit(f"{source}: {e}")
     target.mkdir(parents=True, exist_ok=True)
     (target / "dw.pinball").write_bytes(module)
+    write_info(target, "pinball", ["dw.pinball"])
     print(f"{target}: 4 songs in dw.pinball")
 
 

@@ -25,13 +25,17 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 
 ## Usage
 
-Clone the repo; the scripts share `amigadisk.py`, `amigahunk.py`, `bolt.py`,
-`smus.py` and `sonix.py`. They need only Python 3.10 or newer.
+Clone the repo and run the scripts in `src`. They need only Python 3.10 or newer.
+
+Each rip comes with a JSON file of its title, author, year, publisher, songs and notes:
+`info.json` in the folder, or `CUST.Name.json` next to a single module. Unknown fields are
+`null`, and `author_source` says where the credit is from. The facts are kept in
+`src/games.json`.
 
 ### iMUSE: Monkey Island 2, Fate of Atlantis
 
 ```sh
-python3 mkimuse.py "Monkey Island 2.zip" CUST.MonkeyIsland2
+python3 src/mkimuse.py "Monkey Island 2.zip" CUST.MonkeyIsland2
 uade123 CUST.MonkeyIsland2
 ```
 
@@ -47,7 +51,7 @@ uade123 CUST.MonkeyIsland2
 ### Sonix: It Came from the Desert
 
 ```sh
-python3 mkdesert.py "It Came from the Desert.zip" ItCameFromTheDesert
+python3 src/mkdesert.py "It Came from the Desert.zip" ItCameFromTheDesert
 uade123 ItCameFromTheDesert/tiny.maintitle
 ```
 
@@ -61,7 +65,7 @@ uade123 ItCameFromTheDesert/tiny.maintitle
 ### Sonix: Lords of the Rising Sun
 
 ```sh
-python3 mklords.py "Lords of the Rising Sun.zip" LordsOfTheRisingSun
+python3 src/mklords.py "Lords of the Rising Sun.zip" LordsOfTheRisingSun
 uade123 LordsOfTheRisingSun/tiny.title
 ```
 
@@ -72,7 +76,7 @@ uade123 LordsOfTheRisingSun/tiny.title
 ### Sonix: Rise of the Dragon
 
 ```sh
-python3 mkdragon.py "Rise of the Dragon.zip" RiseOfTheDragon
+python3 src/mkdragon.py "Rise of the Dragon.zip" RiseOfTheDragon
 uade123 RiseOfTheDragon/snx.rise
 ```
 
@@ -84,7 +88,7 @@ uade123 RiseOfTheDragon/snx.rise
 ### Sonix: The Games: Winter Edition
 
 ```sh
-python3 mkwinter.py "Games, The - Winter Edition.zip" WinterEdition
+python3 src/mkwinter.py "Games, The - Winter Edition.zip" WinterEdition
 uade123 WinterEdition/tiny.opening
 ```
 
@@ -95,7 +99,7 @@ uade123 WinterEdition/tiny.opening
 ### Sonix: TV Sports: Basketball
 
 ```sh
-python3 mkbasketball.py "TV Sports Basketball.zip" TVSportsBasketball
+python3 src/mkbasketball.py "TV Sports Basketball.zip" TVSportsBasketball
 uade123 TVSportsBasketball/tiny.theme
 ```
 
@@ -105,7 +109,7 @@ uade123 TVSportsBasketball/tiny.theme
 ### Sonix: Spot, Dr. Doom's Revenge, The Twilight Zone
 
 ```sh
-python3 mksonix.py "Spot - The Computer Game.zip" SpotTheComputerGame
+python3 src/mksonix.py "Spot - The Computer Game.zip" SpotTheComputerGame
 uade123 SpotTheComputerGame/smus.spotplay
 ```
 
@@ -119,7 +123,7 @@ uade123 SpotTheComputerGame/smus.spotplay
 ### Sonix: Time Race
 
 ```sh
-python3 mktimerace.py "Time Race.zip" TimeRace
+python3 src/mktimerace.py "Time Race.zip" TimeRace
 uade123 TimeRace/snx.gene
 ```
 
@@ -133,7 +137,7 @@ uade123 TimeRace/snx.gene
 ### Sonix: Capone, P.O.W. and Creature
 
 ```sh
-python3 mkactionware.py Capone.zip Capone
+python3 src/mkactionware.py Capone.zip Capone
 uade123 Capone/snx.capone
 ```
 
@@ -148,7 +152,7 @@ uade123 Capone/snx.capone
 ### Sonix: Moonwalker
 
 ```sh
-python3 mkmoonwalker.py Moonwalker.zip Moonwalker
+python3 src/mkmoonwalker.py Moonwalker.zip Moonwalker
 uade123 Moonwalker/snx.shortcriminal
 ```
 
@@ -161,7 +165,7 @@ uade123 Moonwalker/snx.shortcriminal
 ### Cinemaware: The Three Stooges
 
 ```sh
-python3 mkstooges.py "Three Stooges.zip" CUST.ThreeStooges
+python3 src/mkstooges.py "Three Stooges.zip" CUST.ThreeStooges
 uade123 CUST.ThreeStooges
 ```
 
@@ -172,7 +176,7 @@ uade123 CUST.ThreeStooges
 ### David Whittaker: First Person Pinball
 
 ```sh
-python3 mkpinball.py "First Person Pinball.zip" Pinball
+python3 src/mkpinball.py "First Person Pinball.zip" Pinball
 uade123 Pinball/dw.pinball
 ```
 

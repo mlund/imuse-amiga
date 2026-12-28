@@ -27,7 +27,7 @@
 # SOFTWARE.
 """Rip Sonix music from Amiga games that keep it as plain files.
 
-usage: mksonix.py SOURCE OUTDIR    (Python 3.10 or newer, needs amigadisk.py)
+usage: mksonix.py SOURCE OUTDIR    (Python 3.10 or newer)
 
 SOURCE is the SPS zip of a game listed in the readme; others may work. OUTDIR gets
 the songs as smus.* and an Instruments folder, as UADE and EaglePlayer want them.
@@ -43,6 +43,7 @@ from collections.abc import Iterator
 from pathlib import Path
 
 from amigadisk import GameError, adf_tree, read_disks, u32
+from gameinfo import write_info
 
 VOICES = 4
 LABEL = 4  # where an INS1 chunk has the instrument's name
@@ -134,6 +135,10 @@ def rip(files: dict[str, bytes]) -> dict[str, bytes]:
     return out
 
 
+# The song that tells each known game apart.
+GAMES = {"smus.spotplay": "spot", "smus.ts": "doom", "smus.tzsong": "twilight"}
+
+
 def read_game(source: Path) -> dict[str, bytes]:
     """Return the files on all disks by lower-case name."""
     files: dict[str, bytes] = {}
@@ -155,8 +160,10 @@ def main() -> None:
     (target / "Instruments").mkdir(parents=True, exist_ok=True)
     for name, data in files.items():
         (target / name).write_bytes(data)
-    songs = sum(name.startswith("smus.") for name in files)
-    print(f"{target}: songs: {songs}, instrument files: {len(files) - songs}")
+    songs = [name for name in files if name.startswith("smus.")]
+    if game := next((GAMES[name] for name in songs if name in GAMES), None):
+        write_info(target, game, songs)
+    print(f"{target}: songs: {len(songs)}, instrument files: {len(files) - len(songs)}")
 
 
 if __name__ == "__main__":

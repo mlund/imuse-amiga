@@ -27,8 +27,7 @@
 # SOFTWARE.
 """Rip the Sonix music of TV Sports: Basketball for the Amiga.
 
-usage: mkbasketball.py SOURCE OUTDIR    (Python 3.10 or newer, needs amigadisk.py,
-bolt.py, sonix.py)
+usage: mkbasketball.py SOURCE OUTDIR    (Python 3.10 or newer)
 
 SOURCE is the SPS zip (2122) or its Reel 2 .ipf disk image. OUTDIR gets the song
 as tiny.theme and an Instruments folder, as UADE and EaglePlayer want them.
@@ -44,6 +43,7 @@ from pathlib import Path
 
 from amigadisk import GameError, adf_files, read_reel
 from bolt import find_songs, read_archive
+from gameinfo import write_info
 from sonix import Instrument, Rip
 
 ARCHIVE = "fluff.bolt"  # holds the game's only song
@@ -87,6 +87,7 @@ def main() -> None:
     for name, data in files.items():
         (target / name).write_bytes(data)
     songs = [name for name in files if name.startswith("tiny.")]
+    write_info(target, "basketball", songs)
     print(f"{target}: {len(songs)} song, {len(files) - len(songs)} instrument files")
 
 

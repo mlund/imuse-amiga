@@ -27,8 +27,7 @@
 # SOFTWARE.
 """Rip the Sonix music of Lords of the Rising Sun for the Amiga.
 
-usage: mklords.py SOURCE OUTDIR    (Python 3.10 or newer, needs amigadisk.py,
-bolt.py, sonix.py)
+usage: mklords.py SOURCE OUTDIR    (Python 3.10 or newer)
 
 SOURCE is the SPS zip (1779 or 0133); the music is on both disks. OUTDIR gets
 the songs as tiny.* and an Instruments folder, as UADE and EaglePlayer want them.
@@ -44,6 +43,7 @@ from pathlib import Path
 
 from amigadisk import GameError, adf_files, read_reel
 from bolt import Entry, find_songs, read_archive
+from gameinfo import write_info
 from sonix import Instrument, Rip
 
 INSTRUMENTS = "risingsun.bolt"  # holds the instruments for the songs of all archives
@@ -125,6 +125,7 @@ def main() -> None:
     for name, data in files.items():
         (target / name).write_bytes(data)
     songs = [name for name in files if name.startswith("tiny.")]
+    write_info(target, "lords", songs)
     print(f"{target}: {len(songs)} songs, {len(files) - len(songs)} instrument files")
 
 

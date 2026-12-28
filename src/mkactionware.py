@@ -27,8 +27,7 @@
 # SOFTWARE.
 """Rip the music of Actionware's Capone, P.O.W. and Creature for the Amiga.
 
-usage: mkactionware.py SOURCE OUTDIR    (Python 3.10 or newer, needs amigadisk.py
-                                         and smus.py)
+usage: mkactionware.py SOURCE OUTDIR    (Python 3.10 or newer)
 
 SOURCE is the SPS zip (2359, 0080 or 0846). OUTDIR gets the song as snx.* and an
 Instruments folder, as UADE and EaglePlayer want them.
@@ -47,6 +46,7 @@ from collections.abc import Iterator
 from pathlib import Path
 
 from amigadisk import GameError, adf_tree, read_disks, u32
+from gameinfo import write_info
 from smus import (
     FULL,
     INSTRUMENT,
@@ -211,6 +211,8 @@ def main() -> None:
     (target / "Instruments").mkdir(parents=True, exist_ok=True)
     for name, data in files.items():
         (target / name).write_bytes(data)
+    song = next(name for name in files if name.startswith("snx."))
+    write_info(target, song.removeprefix("snx."), [song])
     print(f"{target}: 1 song, instrument files: {len(files) - 1}")
 
 

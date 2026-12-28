@@ -27,8 +27,7 @@
 # SOFTWARE.
 """Rip the music of Moonwalker for the Amiga.
 
-usage: mkmoonwalker.py SOURCE OUTDIR    (Python 3.10 or newer, needs amigadisk.py
-                                         and smus.py)
+usage: mkmoonwalker.py SOURCE OUTDIR    (Python 3.10 or newer)
 
 SOURCE is the SPS zip (0875); the music is on both disks. OUTDIR gets the songs as snx.*
 and an Instruments folder, as UADE and EaglePlayer want them.
@@ -47,6 +46,7 @@ from collections.abc import Iterator
 from pathlib import Path
 
 from amigadisk import GameError, read_disks, u32
+from gameinfo import write_info
 from smus import (
     CLOCK,
     FULL,
@@ -165,6 +165,7 @@ def main() -> None:
     for name, data in files.items():
         (target / name).write_bytes(data)
     songs = [name for name in files if name.startswith("snx.")]
+    write_info(target, "moonwalker", songs)
     print(f"{target}: {len(songs)} songs, {len(files) - len(songs)} instrument files")
 
 
