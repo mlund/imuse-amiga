@@ -11,6 +11,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Creature | SPS 0846 | 1 | `mkactionware.py` |
 | It Came from the Desert | SPS 0014; same music in Antheads (SPS 0262) | 17 | `mkdesert.py` |
 | Lords of the Rising Sun | US (SPS 1779), Mirrorsoft (SPS 0133) | 19 | `mklords.py` |
+| Moonwalker | SPS 0875 | 3 | `mkmoonwalker.py` |
 | P.O.W. | SPS 0080 | 1 | `mkactionware.py` |
 | Rise of the Dragon | English (SPS 1793), German (SPS 2938) | 59 | `mkdragon.py` |
 | Spider-Man and Captain America in Dr. Doom's Revenge! | US (SPS 1496) | 2 | `mksonix.py` |
@@ -142,6 +143,19 @@ uade123 Capone/snx.capone
   The script converts both to sound that way in Sonix.
 - Capone has no instruments for its song and plays it with a bare square wave.
 - They play at the speed of an NTSC Amiga; on a PAL one the games are 17% slower.
+
+### Sonix: Moonwalker
+
+```sh
+python3 mkmoonwalker.py Moonwalker.zip Moonwalker
+uade123 Moonwalker/snx.shortcriminal
+```
+
+- The source is the SPS zip; the music is on both disks.
+- The output is a file per song, under the game's own names. Keep them next to the
+  `Instruments` folder.
+- The songs are Sonix scores in name only: they repeat recordings of four to five
+  seconds. `speed` and `shortcriminal` play on the left channel only, as in the game.
 
 ### Cinemaware: The Three Stooges
 
