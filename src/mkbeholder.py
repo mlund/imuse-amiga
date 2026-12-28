@@ -25,12 +25,12 @@
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
-"""Build a DeliTracker/UADE custom module from Eye of the Beholder for the Amiga.
+"""Build a DeliTracker/UADE custom module from Eye of the Beholder I or II, Amiga.
 
 usage: mkbeholder.py SOURCE OUTFILE    (Python 3.10 or newer)
 
-SOURCE is the SPS zip (0116, English). Other releases are refused, as the
-replayer's addresses differ.
+SOURCE is the SPS zip of an English release (I: 0116, II: 0834). Others are
+refused, as the replayer's addresses differ.
 
 The replayer is Westwood's own code, lifted from the game. The licence above
 covers this script, not the module it builds.
@@ -64,28 +64,97 @@ from custom import (
 )
 from gameinfo import write_info
 
-EXE_SHA256 = "e291b41a5678c7c1fc7f726e098112d67e9e55e131d4b3995e2fe7428b200991"
-
 
 class Song(NamedTuple):
-    file: str
-    sounds: tuple[str, ...]  # files with its instruments and samples
+    name: str
+    files: tuple[str, ...]  # in loading order: a name's first sound counts
     scene: str
 
 
-INTRO_SOUNDS = ("intro1", "intro2", "intro4", "intro5")
-SONGS = [
-    Song("newintro1", INTRO_SOUNDS, "introduction"),
-    Song("chargen1", INTRO_SOUNDS, "creating characters"),
-    Song("finale", ("finale1", "finale2"), "ending"),
-]
+class Game(NamedTuple):
+    id: str  # in games.json
+    title: str
+    year: int
+    author: str
+    program: str
+    sha256: str
+    # Where the replayer sits, with the program's hunks laid out from 0.
+    tick: tuple[range, ...]
+    frequencies: range
+    lengths: range
+    songs: list[Song]
 
-# --- Replayer: where it sits, with the program's hunks laid out from 0 --------
 
+INTRO1_SOUNDS = ("intro1.cps", "intro2.cps", "intro4.cps", "intro5.cps")
 # The game has this code three times, one in each program that plays a song.
-TICK = range(0x2D1E, 0x348C)
-FREQUENCIES = range(0x9360, 0x9560)
-LENGTHS = range(0x9560, 0x95E0)
+BEHOLDER = Game(
+    id="beholder",
+    title="Eye of the Beholder",
+    year=1991,
+    author="Paul Mudra",
+    program="eob1",
+    sha256="e291b41a5678c7c1fc7f726e098112d67e9e55e131d4b3995e2fe7428b200991",
+    tick=(range(0x2D1E, 0x348C),),
+    frequencies=range(0x9360, 0x9560),
+    lengths=range(0x9560, 0x95E0),
+    songs=[
+        Song("newintro1", (*INTRO1_SOUNDS, "newintro1.cps"), "introduction"),
+        Song("chargen1", (*INTRO1_SOUNDS, "chargen1.cps"), "creating characters"),
+        Song("finale", ("finale1.cps", "finale2.cps", "finale.cps"), "ending"),
+    ],
+)
+
+SAMPLES = ("outtakes1.cps", "outtakes2.cps")
+INTRO2 = ("bigpipe3a.cps", "panflute5.cps", *SAMPLES, "fin.sam", "intro.sam")
+CHARGEN2 = ("bassguitar1", "flute3c", "panflute5", "chargen2", "chargen3")
+FINALE2 = ("bigpipe3a.cps", *SAMPLES, "fin.sam", "finale.sam")
+# Tunes that the game plays on events, by the area whose file has them first.
+CUES = {
+    "dung": "2guards calandra dream dwarf grdinsal insal kheban",
+    "forest": "oldlady magicmth castle1 bdrtrick",
+    "mezz": "2cleric 1cleric 4winddr blooddr",
+    "silver": "beholder dransilv mantis2 tanglor1 tanglor2",
+    "azure": "dran1azr frostgt frostded dran2azr",
+    # Not implode, which is blooddr again.
+    "crimson": "dran1crm dran2crm dran3crm dran4crm drandrag dyingman ojel stonegt",
+}
+AREAS = {
+    "dung": "dungeon",
+    "forest": "forest",
+    "mezz": "mezzanine",
+    "silver": "Silver Tower",
+    "azure": "Azure Tower",
+    "crimson": "Crimson Tower",
+}
+BEHOLDER2 = Game(
+    id="beholder2",
+    title="Eye of the Beholder II",
+    year=1992,
+    author="Frank Klepacki",
+    program="eobii",
+    sha256="8afb9ad5fd92e512df4983da232d0426655ec2fa182ab8c29da6a8bba95bb09c",
+    # The gap tests the player's sound setting.
+    tick=(range(0x21E16, 0x21E1A), range(0x21E22, 0x22594)),
+    frequencies=range(0x3DCE8, 0x3DEE8),
+    lengths=range(0x3DEE8, 0x3DF68),
+    songs=[
+        *(Song(f"intro1{x}", INTRO2, f"introduction, part {x}") for x in "abc"),
+        Song("chargen3", tuple(f"{x}.cps" for x in CHARGEN2), "creating characters"),
+        *(
+            Song(name, (*SAMPLES, "outtakes3.cps", f"{area}.out"), f"{place}: {name}")
+            for area, place in AREAS.items()
+            for name in CUES[area].split()
+        ),
+        # finale1a is on the disk too, but the game neither plays it nor has its
+        # timpani: that file is blank.
+        *(Song(f"finale1{x}", FINALE2, f"ending, part {x}") for x in "bcd"),
+    ],
+)
+
+GAMES = (BEHOLDER, BEHOLDER2)
+
+# --- Replayer: its data, the same in both games -------------------------------
+
 LOAD_EXEC = bytes.fromhex("2c7900000004")  # movea.l 4,a6
 
 FRAME = round(PAL_CLOCK / 60)  # PAL clock; the tempo is right on NTSC screens
@@ -105,12 +174,14 @@ FULL_VOLUME = 0x40
 # --- Sound chip and the system's audio device ---------------------------------
 
 FINISH, PER_VOL = 11, 12  # device commands; any other is a write
-LINES_TO_STOP = 10  # a channel stops within two samples; a slow one takes 5 lines
 GET_MESSAGE, BEGIN_IO = 0x174, 0x1E  # offsets below the library and device
 JMP = 0x4EF9
-CHANNEL_BYTES = 16  # registers.l, loop start.l, .w each: length, period, volume, state
+# registers.l, loop start.l, .w each: loop length, period, volume; state, period now
+CHANNEL_BYTES = 18
 IDLE, LOOPING, NEXT_IS_LOOP, STARTED = range(4)
 
+
+Loaded = dict[tuple[bytes, str], bytes]  # an IFF form by type and name
 
 # --- Game files ---------------------------------------------------------------
 
@@ -121,6 +192,8 @@ def unpack(packed: bytes) -> bytes:
     at, out = 10 + palette, bytearray()
     if method == 0:
         return packed[at : at + size]
+    if method == 4:
+        return _unpack_lcw(packed[at:])
     if method != 3:
         raise GameError(f"unknown packing method {method}")
     while len(out) < size:
@@ -137,6 +210,35 @@ def unpack(packed: bytes) -> bytes:
     return bytes(out)
 
 
+def _unpack_lcw(packed: bytes) -> bytes:
+    """Undo Westwood's LCW packing, also known as format 80."""
+    at, out = 0, bytearray()
+    while (code := packed[at]) != 0x80:
+        at += 1
+        if 0x80 < code < 0xC0:
+            out += packed[at : at + code - 0x80]
+            at += code - 0x80
+            continue
+        if code < 0x80:
+            count = (code >> 4) + 3
+            start = len(out) - ((code & 15) << 8 | packed[at])
+            at += 1
+        else:
+            count = (code & 0x3F) + 3
+            if code >= 0xFE:
+                (count,) = struct.unpack_from("<H", packed, at)
+                at += 2
+            if code == 0xFE:
+                out += packed[at : at + 1] * count
+                at += 1
+                continue
+            (start,) = struct.unpack_from("<H", packed, at)
+            at += 2
+        for i in range(start, start + count):  # may overlap what it writes
+            out.append(out[i])
+    return bytes(out)
+
+
 def chunks(data: bytes, at: int = 0) -> Iterator[tuple[bytes, bytes]]:
     """Yield (tag, contents) of IFF chunks."""
     while at + 8 <= len(data):
@@ -148,10 +250,12 @@ def chunks(data: bytes, at: int = 0) -> Iterator[tuple[bytes, bytes]]:
 # --- Module: the DeliTracker interface around the replayer --------------------
 
 
-def build_module(program: bytes, files: dict[str, bytes]) -> bytes:
-    """Return a custom module that plays SONGS as subsongs from 1 up."""
+def build_module(game: Game, files: dict[str, bytes]) -> bytes:
+    """Return a custom module that plays the game's songs as subsongs from 1 up."""
+    count = len(game.songs)
     asm = Assembler()
-    add_header(asm, "Eye of the Beholder (Amiga, 1991), Westwood custom module", 3)
+    version = f"{game.title} (Amiga, {game.year}), Westwood custom module"
+    add_header(asm, version, count)
     add_setup(asm, FRAME)
     _add_player_functions(asm)
     _add_interrupt(asm)
@@ -159,20 +263,23 @@ def build_module(program: bytes, files: dict[str, bytes]) -> bytes:
     _add_begin_io(asm)
     _add_audio_interrupts(asm)
     asm.label("songs")
-    asm.words(*(f"start{i}" for i in range(len(SONGS))))
+    asm.words(*(f"start{i}" for i in range(count)))
     asm.label("ended")
     asm.words(0)
     add_servers(asm, [f"audio{i}" for i in range(4)])
-    add_texts(asm, "Westwood SMUS", "Eye of the Beholder", "Paul Mudra")
-    _add_replayer(asm, program)
-    known = set()
-    for song in SONGS:
-        for sound in song.sounds:
-            if sound not in known:
-                known.add(sound)
-                _add_sounds(asm, unpack(files[f"{sound}.cps"]))
-    for i, song in enumerate(SONGS):
-        _add_song(asm, i, unpack(files[f"{song.file}.cps"]))
+    add_texts(asm, "Westwood SMUS", game.title, game.author)
+    _add_replayer(asm, game, files[game.program])
+    forms = {
+        name: [form for _, form in chunks(unpack(files[name]))]
+        for name in {name for song in game.songs for name in song.files}
+    }
+    sounds = _Sounds(asm)
+    for i, song in enumerate(game.songs):
+        loaded = {}
+        for form in (form for name in song.files for form in forms[name]):
+            name = _name(dict(chunks(form, 4))[b"NAME"])
+            loaded.setdefault((form[:4], name), form)
+        _add_song(asm, i, loaded[b"SMUS", f"{song.name}.smus"], sounds, loaded)
     _add_work_area(asm)
     return asm.executable(CHIP_MEMORY)
 
@@ -255,14 +362,14 @@ def _add_begin_io(asm: Assembler) -> None:
     asm.words(0x0C68, STARTED, 14)
     asm.branch(BEQ, "write_loop")
     asm.words(0x24A9, 0x22, 0x2029, 0x26, 0xE288, 0x3540, 4)
-    asm.words(0x2569, 0x2A, 6)  # period and volume
+    asm.words(0x2569, 0x2A, 6, 0x3169, 0x2A, 16)  # period and volume
     asm.words(0x317C, STARTED, 14)
     asm.words(0x3002, 0xEF48, 0x33C0, 0x00DF, 0xF09C)  # forget old interrupts
     asm.words(0x0042, 0x8200, 0x33C2, 0x00DF, 0xF096)
     asm.branch(BRA, "io_done")
 
     asm.label("set_per_vol")
-    asm.words(0x2569, 0x2A, 6)
+    asm.words(0x2569, 0x2A, 6, 0x3169, 0x2A, 16)
     asm.branch(BRA, "io_done")
 
     asm.label("write_loop")
@@ -275,7 +382,9 @@ def _add_begin_io(asm: Assembler) -> None:
     asm.label("finish")
     asm.words(0x4268, 14, 0x33C2, 0x00DF, 0xF096)
     asm.words(0xEF4A, 0x33C2, 0x00DF, 0xF09A)
-    asm.words(0x343C, LINES_TO_STOP - 1)
+    # The channel still plays up to four samples. A new note must wait for that,
+    # or it won't start. A line lasts 227 of the clocks that periods count.
+    asm.words(0x7400, 0x3428, 16, 0x84FC, 227 // 4, 0x5242)
     asm.label("next_line")
     asm.words(0x1039, 0x00DF, 0xF006)
     asm.label("same_line")
@@ -312,51 +421,74 @@ def _add_audio_interrupts(asm: Assembler) -> None:
         asm.label(f"channel{i}")
         asm.words(0x00DF, 0xF0A0 + 16 * i, *[0] * 5)
         asm.label(f"channel{i}.state")
-        asm.words(IDLE)
+        asm.words(IDLE, 0)
 
 
-def _add_replayer(asm: Assembler, program: bytes) -> None:
+def _add_replayer(asm: Assembler, game: Game, program: bytes) -> None:
     image, pointers = load_executable(program, 0)
-    if any(at in TICK for at in pointers):
+    if any(at in part for at in pointers for part in game.tick):
         raise GameError("replayer isn't where it should be")
     asm.label("tick")
-    first, *rest = bytes(image[TICK.start : TICK.stop]).split(LOAD_EXEC)
+    code = b"".join(bytes(image[part.start : part.stop]) for part in game.tick)
+    first, *rest = code.split(LOAD_EXEC)
     asm.blob(first)
     for part in rest:
         asm.words(0x4DF9, "device")  # lea device,a6
         asm.blob(part)
-    for name, table in (("frequencies", FREQUENCIES), ("lengths", LENGTHS)):
+    for name, table in (("frequencies", game.frequencies), ("lengths", game.lengths)):
         asm.label(name)
         asm.blob(image[table.start : table.stop])
 
 
-def _add_sounds(asm: Assembler, data: bytes) -> None:
-    """Add a file's samples and instruments as the game lays them out in memory."""
-    for _, form in chunks(data):
+class _Sounds:
+    """Adds sounds as the game lays them out in memory, each only once.
+
+    Scenes have different sounds under the same name, so labels are numbered.
+    """
+
+    def __init__(self, asm: Assembler) -> None:
+        self._asm = asm
+        self._labels: dict[tuple[bytes, ...], str] = {}
+
+    def add_instrument(self, name: str, loaded: Loaded) -> str:
+        """Add an instrument and its sample; return its label."""
+        form = loaded[b"INST", name]
         parts = dict(chunks(form, 4))
-        name = _name(parts[b"NAME"])
-        if form[:4] == b"8SVX":
-            attack, loop = struct.unpack_from(">2I", parts[b"VHDR"])
-            if not attack or not loop:
-                raise GameError(f"sample {name} doesn't loop")
-            asm.label(f"sample {name}")
-            asm.blob(parts[b"VHDR"])
-            asm.words(*divmod(len(parts[b"BODY"]), 0x10000), f"body {name}")
-            asm.label(f"body {name}")
-            asm.blob(parts[b"BODY"])
+        body = loaded[b"8SVX", _name(parts[b"SAMP"])]
+        sample = self._add_sample(body)
+        if (form, body) in self._labels:
+            return self._labels[form, body]
+        asm, label = self._asm, f"instrument{len(self._labels)}"
+        self._labels[form, body] = label
+        asm.label(label)
+        _add_node(asm, f"{label}.voice", INSTRUMENT_NODE)
+        asm.label(f"{label}.voice")
+        scripts = {tag: parts[tag] for tag in (b"PTCH", b"VLUM") if tag in parts}
+        for tag in (b"PTCH", b"VLUM"):
+            asm.words(*([f"{label}.{tag}"] if tag in scripts else [0, 0]))
+        asm.words(sample, *[0] * 6)
+        for tag, script in scripts.items():
+            asm.label(f"{label}.{tag}")
+            asm.blob(script)
             asm.align(2)
-        else:
-            asm.label(f"instrument {name}")
-            _add_node(asm, f"voice {name}", INSTRUMENT_NODE)
-            scripts = {tag: parts[tag] for tag in (b"PTCH", b"VLUM") if tag in parts}
-            asm.label(f"voice {name}")
-            for tag in (b"PTCH", b"VLUM"):
-                asm.words(*([f"{tag} {name}"] if tag in scripts else [0, 0]))
-            asm.words(f"sample {_name(parts[b'SAMP'])}", *[0] * 6)
-            for tag, script in scripts.items():
-                asm.label(f"{tag} {name}")
-                asm.blob(script)
-                asm.align(2)
+        return label
+
+    def _add_sample(self, form: bytes) -> str:
+        if (form,) in self._labels:
+            return self._labels[(form,)]
+        asm, label = self._asm, f"sample{len(self._labels)}"
+        self._labels[(form,)] = label
+        parts = dict(chunks(form, 4))
+        attack, loop = struct.unpack_from(">2I", parts[b"VHDR"])
+        if not attack or not loop:
+            raise GameError(f"sample {_name(parts[b'NAME'])} doesn't loop")
+        asm.label(label)
+        asm.blob(parts[b"VHDR"])
+        asm.words(*divmod(len(parts[b"BODY"]), 0x10000), f"{label}.body")
+        asm.label(f"{label}.body")
+        asm.blob(parts[b"BODY"])
+        asm.align(2)
+        return label
 
 
 def _name(text: bytes) -> str:
@@ -368,14 +500,20 @@ def _add_node(asm: Assembler, content: str, kind: int) -> None:
     asm.words(0, 0, 0, content, 0, 0, kind << 8)
 
 
-def _add_song(asm: Assembler, number: int, data: bytes) -> None:
+def _add_song(
+    asm: Assembler, number: int, score: bytes, sounds: _Sounds, loaded: Loaded
+) -> None:
     """Add a song as the game has it in memory when it starts.
 
     Playing changes all of this, so it runs from a copy that the pointers expect.
     """
-    parts = [part for _, form in chunks(data) for part in chunks(form, 4)]
+    parts = list(chunks(score, 4))
     tracks = [part for tag, part in parts if tag == b"TRAK"]
-    names = [_name(part[4:]) for tag, part in parts if tag == b"INS1"]
+    instruments = [
+        sounds.add_instrument(_name(part[4:]), loaded)
+        for tag, part in parts
+        if tag == b"INS1"
+    ]
     (tempo,) = struct.unpack_from(">H", dict(parts)[b"SHDR"])
     if len(tracks) > TRACKS:
         raise GameError("song has too many tracks")
@@ -396,16 +534,16 @@ def _add_song(asm: Assembler, number: int, data: bytes) -> None:
     asm.blob(bytes(STATE_BYTES - at))
 
     _add_node(asm, "song", SONG_NODE)
-    asm.words(len(tracks), len(names))
+    asm.words(len(tracks), len(instruments))
     asm.words(*(f"track{i}" for i in range(len(tracks))))
     asm.blob(bytes(4 * (TRACK_SLOTS - len(tracks))))
-    asm.words(*(f"instrument {name}" for name in names))
-    asm.blob(bytes(4 * (INSTRUMENT_SLOTS - len(names))))
+    asm.words(*instruments)
+    asm.blob(bytes(4 * (INSTRUMENT_SLOTS - len(instruments))))
     # As in the game, the song ends with its last track, whatever the others do.
     asm.words(FULL_VOLUME, tempo // TEMPO_PER_STEP, 1 << len(tracks) - 1 << 8)
     for i in range(len(tracks)):
         notes = f"notes{number}.{i}"
-        asm.words(0, 0, f"instrument {names[0]}", 0x8000, notes, notes, f"{notes}.end")
+        asm.words(0, 0, instruments[0], 0x8000, notes, notes, f"{notes}.end")
     asm.blob(bytes(TRACK_BYTES * (TRACKS - len(tracks))))
     for i, track in enumerate(tracks):
         asm.label(f"notes{number}.{i}")
@@ -421,6 +559,10 @@ def _add_work_area(asm: Assembler) -> None:
         asm.blob(bytes(size))
 
 
+def _is_release(files: dict[str, bytes], game: Game) -> bool:
+    return hashlib.sha256(files.get(game.program, b"")).hexdigest() == game.sha256
+
+
 def main() -> None:
     if len(sys.argv) != 3:
         sys.exit(__doc__)
@@ -429,19 +571,19 @@ def main() -> None:
         files = {
             name: data for adf in read_disks(source) for name, data in adf_tree(adf)
         }
-        program = files.get("eob1", b"")
-        if hashlib.sha256(program).hexdigest() != EXE_SHA256:
-            raise GameError("not the English release of Eye of the Beholder")
-        module = build_module(program, files)
+        game = next((game for game in GAMES if _is_release(files, game)), None)
+        if not game:
+            raise GameError("not an English release of Eye of the Beholder I or II")
+        module = build_module(game, files)
     except (GameError, OSError, zipfile.BadZipFile, zlib.error) as e:
         sys.exit(f"{source}: {e}")
     except (IndexError, KeyError, struct.error) as e:
         sys.exit(f"{source}: damaged game data ({e!r})")
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_bytes(module)
-    write_info(target, "beholder", (song.scene for song in SONGS))
-    print(f"{target}: {len(module)} bytes, {len(SONGS)} subsongs")
-    for n, song in enumerate(SONGS, 1):
+    write_info(target, game.id, (song.scene for song in game.songs))
+    print(f"{target}: {len(module)} bytes, {len(game.songs)} subsongs")
+    for n, song in enumerate(game.songs, 1):
         print(f"{n:3}  {song.scene}")
 
 

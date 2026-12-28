@@ -62,7 +62,8 @@ def load_executable(exe: bytes, base: int) -> tuple[bytearray, dict[int, int]]:
             raise GameError(f"unexpected hunk type {kind:#x}")
     pointers = {}
     for at, target in relocs.items():
-        pointers[at] = u32(image, at - base) + target
+        # Offsets may be negative, so the sum wraps as it does on the Amiga.
+        pointers[at] = (u32(image, at - base) + target) & 0xFFFFFFFF
         struct.pack_into(">I", image, at - base, pointers[at])
     return image, pointers
 
