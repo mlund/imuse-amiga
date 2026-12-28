@@ -3,6 +3,7 @@
 __pycache__/
 
 # Game data and the modules built from it are not ours to share
+rips/
 *.ipf
 *.zip
 *.ims

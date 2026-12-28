@@ -785,6 +785,7 @@ def main() -> None:
         module = build_module(game, soundtrack)
     except (GameError, OSError) as e:
         sys.exit(f"{source}: {e}")
+    target.parent.mkdir(parents=True, exist_ok=True)
     target.write_bytes(module)
     print(f"{target}: {len(module)} bytes, {len(soundtrack.subsongs)} subsongs")
     names = []

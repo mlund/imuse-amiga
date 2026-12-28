@@ -27,6 +27,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 ## Usage
 
 Clone the repo and run the scripts in `src`. They need only Python 3.10 or newer.
+The examples write to `rips/`, which git ignores.
 
 Each rip comes with a JSON file of its title, author, year, publisher, songs and notes:
 `info.json` in the folder, or `CUST.Name.json` next to a single module. Unknown fields are
@@ -36,8 +37,8 @@ Each rip comes with a JSON file of its title, author, year, publisher, songs and
 ### iMUSE: Monkey Island 2, Fate of Atlantis
 
 ```sh
-python3 src/mkimuse.py "Monkey Island 2.zip" CUST.MonkeyIsland2
-uade123 CUST.MonkeyIsland2
+python3 src/mkimuse.py "Monkey Island 2.zip" rips/CUST.MonkeyIsland2
+uade123 rips/CUST.MonkeyIsland2
 ```
 
 - The source is the SPS zip, a folder with its 11 `.ipf` images, or a folder with the
@@ -52,8 +53,8 @@ uade123 CUST.MonkeyIsland2
 ### Sonix: It Came from the Desert
 
 ```sh
-python3 src/mkdesert.py "It Came from the Desert.zip" ItCameFromTheDesert
-uade123 ItCameFromTheDesert/tiny.maintitle
+python3 src/mkdesert.py "It Came from the Desert.zip" rips/ItCameFromTheDesert
+uade123 rips/ItCameFromTheDesert/tiny.maintitle
 ```
 
 - The source is the SPS zip or its Reel 1 `.ipf`.
@@ -66,8 +67,8 @@ uade123 ItCameFromTheDesert/tiny.maintitle
 ### Sonix: Lords of the Rising Sun
 
 ```sh
-python3 src/mklords.py "Lords of the Rising Sun.zip" LordsOfTheRisingSun
-uade123 LordsOfTheRisingSun/tiny.title
+python3 src/mklords.py "Lords of the Rising Sun.zip" rips/LordsOfTheRisingSun
+uade123 rips/LordsOfTheRisingSun/tiny.title
 ```
 
 - The source is the SPS zip; the music is on both disks.
@@ -77,8 +78,8 @@ uade123 LordsOfTheRisingSun/tiny.title
 ### Sonix: Rise of the Dragon
 
 ```sh
-python3 src/mkdragon.py "Rise of the Dragon.zip" RiseOfTheDragon
-uade123 RiseOfTheDragon/snx.rise
+python3 src/mkdragon.py "Rise of the Dragon.zip" rips/RiseOfTheDragon
+uade123 rips/RiseOfTheDragon/snx.rise
 ```
 
 - The source is the SPS zip; the music is spread over all ten disks.
@@ -89,8 +90,8 @@ uade123 RiseOfTheDragon/snx.rise
 ### Sonix: The Games: Winter Edition
 
 ```sh
-python3 src/mkwinter.py "Games, The - Winter Edition.zip" WinterEdition
-uade123 WinterEdition/tiny.opening
+python3 src/mkwinter.py "Games, The - Winter Edition.zip" rips/WinterEdition
+uade123 rips/WinterEdition/tiny.opening
 ```
 
 - The source is the SPS zip; the music is on both disks.
@@ -100,8 +101,8 @@ uade123 WinterEdition/tiny.opening
 ### Sonix: TV Sports: Basketball
 
 ```sh
-python3 src/mkbasketball.py "TV Sports Basketball.zip" TVSportsBasketball
-uade123 TVSportsBasketball/tiny.theme
+python3 src/mkbasketball.py "TV Sports Basketball.zip" rips/TVSportsBasketball
+uade123 rips/TVSportsBasketball/tiny.theme
 ```
 
 - The source is the SPS zip or its Reel 2 `.ipf`; the game has only this song.
@@ -110,8 +111,8 @@ uade123 TVSportsBasketball/tiny.theme
 ### Sonix: Spot, Dr. Doom's Revenge, The Twilight Zone
 
 ```sh
-python3 src/mksonix.py "Spot - The Computer Game.zip" SpotTheComputerGame
-uade123 SpotTheComputerGame/smus.spotplay
+python3 src/mksonix.py "Spot - The Computer Game.zip" rips/SpotTheComputerGame
+uade123 rips/SpotTheComputerGame/smus.spotplay
 ```
 
 - The source is the SPS zip. These games keep songs and instruments as plain files, so
@@ -124,8 +125,8 @@ uade123 SpotTheComputerGame/smus.spotplay
 ### Sonix: Time Race
 
 ```sh
-python3 src/mktimerace.py "Time Race.zip" TimeRace
-uade123 TimeRace/snx.gene
+python3 src/mktimerace.py "Time Race.zip" rips/TimeRace
+uade123 rips/TimeRace/snx.gene
 ```
 
 - The source is the SPS zip; the music is on both disks.
@@ -138,8 +139,8 @@ uade123 TimeRace/snx.gene
 ### Sonix: Capone, P.O.W. and Creature
 
 ```sh
-python3 src/mkactionware.py Capone.zip Capone
-uade123 Capone/snx.capone
+python3 src/mkactionware.py Capone.zip rips/Capone
+uade123 rips/Capone/snx.capone
 ```
 
 - The source is the SPS zip. Each of these Actionware games has a single song. Those of
@@ -153,8 +154,8 @@ uade123 Capone/snx.capone
 ### Sonix: Moonwalker
 
 ```sh
-python3 src/mkmoonwalker.py Moonwalker.zip Moonwalker
-uade123 Moonwalker/snx.shortcriminal
+python3 src/mkmoonwalker.py Moonwalker.zip rips/Moonwalker
+uade123 rips/Moonwalker/snx.shortcriminal
 ```
 
 - The source is the SPS zip; the music is on both disks.
@@ -166,8 +167,8 @@ uade123 Moonwalker/snx.shortcriminal
 ### Cinemaware: The Three Stooges
 
 ```sh
-python3 src/mkstooges.py "Three Stooges.zip" CUST.ThreeStooges
-uade123 CUST.ThreeStooges
+python3 src/mkstooges.py "Three Stooges.zip" rips/CUST.ThreeStooges
+uade123 rips/CUST.ThreeStooges
 ```
 
 - The source is the SPS zip or its Reel 1 `.ipf`.
@@ -177,8 +178,8 @@ uade123 CUST.ThreeStooges
 ### Distinctive Software: 4D Sports Boxing
 
 ```sh
-python3 src/mkboxing.py "4D Sports Boxing.zip" CUST.4DSportsBoxing
-uade123 CUST.4DSportsBoxing
+python3 src/mkboxing.py "4D Sports Boxing.zip" rips/CUST.4DSportsBoxing
+uade123 rips/CUST.4DSportsBoxing
 ```
 
 - The source is the SPS zip.
@@ -188,8 +189,8 @@ uade123 CUST.4DSportsBoxing
 ### David Whittaker: First Person Pinball
 
 ```sh
-python3 src/mkpinball.py "First Person Pinball.zip" Pinball
-uade123 Pinball/dw.pinball
+python3 src/mkpinball.py "First Person Pinball.zip" rips/Pinball
+uade123 rips/Pinball/dw.pinball
 ```
 
 - The source is the SPS zip.

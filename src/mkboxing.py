@@ -305,6 +305,7 @@ def main() -> None:
         sys.exit(f"{source}: {e}")
     except (IndexError, KeyError, struct.error) as e:
         sys.exit(f"{source}: damaged game data ({e!r})")
+    target.parent.mkdir(parents=True, exist_ok=True)
     target.write_bytes(module)
     write_info(target, "boxing", (tune.scene for tune in TUNES))
     print(f"{target}: {len(module)} bytes, {len(TUNES)} subsongs")
