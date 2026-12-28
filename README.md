@@ -29,6 +29,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | The Twilight Zone | US (SPS 1486) | 1 | `mksonix.py` |
 | Time Race | SPS 2420 | 16 | `mktimerace.py` |
 | TV Sports: Basketball | Mirrorsoft (SPS 2122) | 1 | `mkbasketball.py` |
+| Wrangler | SPS 2980 | 2 | `mkwrangler.py` |
 
 ## Usage
 
@@ -225,6 +226,18 @@ uade123 rips/CUST.ChampionsOfKrynn
   fault.
 - The songs in Buck Rogers are named after where the story plays them. Its files `x6`
   and `x8` repeat other songs and `x9` lacks its instrument, so they are left out.
+
+### Magnetic Fields: Wrangler
+
+```sh
+python3 src/mkwrangler.py "Wrangler.zip" rips/CUST.Wrangler
+uade-rs play rips/CUST.Wrangler
+```
+
+- The source is the SPS zip.
+- The output is one custom module with both songs, played by the game's own code.
+- `uade123` gets a few notes wrong: it sometimes goes on with the previous note's sample.
+  uade-rs doesn't.
 
 ### ProTracker: K240
 

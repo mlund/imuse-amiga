@@ -460,5 +460,23 @@
       "The game itself has no music.",
       "Intro 1 uses effects 9xx and E9x, which the intro's own replayer ignores."
     ]
+  },
+  "wrangler": {
+    "title": "Wrangler",
+    "author": [
+      "Graham Bevins"
+    ],
+    "author_source": "game credits",
+    "year": 1989,
+    "developer": "Magnetic Fields",
+    "publisher": "Alternative Software",
+    "platform": "Amiga",
+    "format": "IFF SMUS, as a DeliTracker custom module",
+    "sps": [
+      "2980"
+    ],
+    "notes": [
+      "The Amiga conversion and sound effects are credited to Michelangelo."
+    ]
   }
 }
