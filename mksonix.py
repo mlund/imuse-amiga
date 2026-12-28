@@ -74,7 +74,7 @@ def complete(song: bytes) -> bytes:
     """Add the chunks UADE insists on, if missing.
 
     Games play such songs too, but with the tuning left at zero. That is eight
-    semitones below the notes written, and how they sound in the game.
+    and a half semitones below the notes written, and how they sound in the game.
     """
     chunks = dict(read_chunks(song))
     if b"SNX1" in chunks:
