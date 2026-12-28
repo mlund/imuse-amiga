@@ -478,5 +478,24 @@
     "notes": [
       "The Amiga conversion and sound effects are credited to Michelangelo."
     ]
+  },
+  "mousetrap": {
+    "title": "Mouse Trap",
+    "author": [
+      "Claude Debussy"
+    ],
+    "author_source": "the title in the song file; the arranger is not named",
+    "year": 1987,
+    "developer": "Tynesoft",
+    "publisher": "MicroValue",
+    "platform": "Amiga",
+    "format": "The Music Studio, as a DeliTracker custom module",
+    "sps": [
+      "0235"
+    ],
+    "notes": [
+      "The song is Golliwog's Cakewalk, from Children's Corner.",
+      "The game makes every sound from one 8-byte sine wave."
+    ]
   }
 }

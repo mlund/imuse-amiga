@@ -84,6 +84,8 @@ class Assembler:
 
     def words(self, *items: int | str) -> None:
         """Add 16-bit words; a string adds a 32-bit pointer to that label."""
+        if len(self._data) % 2:
+            raise ValueError("words at an odd address; align(2) first")
         for item in items:
             if isinstance(item, str):
                 self._pointers[len(self._data)] = item

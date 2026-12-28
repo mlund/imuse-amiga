@@ -20,6 +20,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | K240 | SPS 1565 | 2 | `mkk240.py` |
 | Lords of the Rising Sun | US (SPS 1779), Mirrorsoft (SPS 0133) | 19 | `mklords.py` |
 | Moonwalker | SPS 0875 | 3 | `mkmoonwalker.py` |
+| Mouse Trap | SPS 0235 | 1 | `mkmousetrap.py` |
 | P.O.W. | SPS 0080 | 1 | `mkactionware.py` |
 | Rise of the Dragon | English (SPS 1793), German (SPS 2938) | 59 | `mkdragon.py` |
 | Spider-Man and Captain America in Dr. Doom's Revenge! | US (SPS 1496) | 2 | `mksonix.py` |
@@ -226,6 +227,18 @@ uade123 rips/CUST.ChampionsOfKrynn
   fault.
 - The songs in Buck Rogers are named after where the story plays them. Its files `x6`
   and `x8` repeat other songs and `x9` lacks its instrument, so they are left out.
+
+### The Music Studio: Mouse Trap
+
+```sh
+python3 src/mkmousetrap.py "Mouse Trap.zip" rips/CUST.MouseTrap
+uade-rs play rips/CUST.MouseTrap
+```
+
+- The source is the SPS zip.
+- The output is a custom module, played by the game's own code.
+- The song is Debussy's Golliwog's Cakewalk. Every note is the same 8-byte sine wave.
+- Each note starts with a short, much higher blip. The game does this too.
 
 ### Magnetic Fields: Wrangler
 
