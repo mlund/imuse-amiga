@@ -9,11 +9,14 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Indiana Jones and the Fate of Atlantis | English 1.06 (SPS 0851), French (SPS 1639) | 36 | `mkimuse.py` |
 | It Came from the Desert | SPS 0014; same music in Antheads (SPS 0262) | 17 | `mkdesert.py` |
 | Lords of the Rising Sun | US (SPS 1779), Mirrorsoft (SPS 0133) | 19 | `mklords.py` |
+| The Games: Winter Edition | SPS 2892, 2893 | 31 | `mkwinter.py` |
 | The Three Stooges | US (SPS 0740) | 13 | `mkstooges.py` |
+| TV Sports: Basketball | Mirrorsoft (SPS 2122) | 1 | `mkbasketball.py` |
 
 ## Usage
 
-Clone the repo; the scripts share `amigadisk.py`, `amigahunk.py` and `sonix.py`. They need only Python 3.10 or newer.
+Clone the repo; the scripts share `amigadisk.py`, `amigahunk.py`, `bolt.py` and
+`sonix.py`. They need only Python 3.10 or newer.
 
 ### iMUSE: Monkey Island 2, Fate of Atlantis
 
@@ -55,6 +58,27 @@ uade123 LordsOfTheRisingSun/tiny.title
 - The source is the SPS zip; the music is on both disks.
 - The output is a file per song. Keep them next to the `Instruments` folder.
 - The game numbers its songs; the names are ours, after the scenes they play in.
+
+### Sonix: The Games: Winter Edition
+
+```sh
+python3 mkwinter.py "Games, The - Winter Edition.zip" WinterEdition
+uade123 WinterEdition/tiny.opening
+```
+
+- The source is the SPS zip; the music is on both disks.
+- The output is a file per song: 15 tunes under the game's own names, and 16 national
+  anthems. Keep them next to the `Instruments` folder.
+
+### Sonix: TV Sports: Basketball
+
+```sh
+python3 mkbasketball.py "TV Sports Basketball.zip" TVSportsBasketball
+uade123 TVSportsBasketball/tiny.theme
+```
+
+- The source is the SPS zip or its Reel 2 `.ipf`; the game has only this song.
+- Keep the song next to the `Instruments` folder.
 
 ### Cinemaware: The Three Stooges
 

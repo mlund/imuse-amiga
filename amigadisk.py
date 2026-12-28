@@ -175,12 +175,14 @@ def adf_folder(adf: bytes, folder: str) -> dict[str, bytes]:
 
 
 def read_reel(source: Path, protected: bool = False, reel: int = 1) -> bytes:
-    """Return a disk of a Cinemaware game, from an SPS zip or its .ipf image."""
+    """Return a disk of a game, from an SPS zip or its .ipf image."""
     if zipfile.is_zipfile(source):
         with zipfile.ZipFile(source) as z:
-            reels = [n for n in z.namelist() if n.lower().endswith(f"reel{reel}.ipf")]
+            names = f"reel{reel}", f"disk{reel}", f"disk{' ab'[reel]}"
+            ends = tuple(f"{name}.ipf" for name in names)
+            reels = [n for n in z.namelist() if n.lower().endswith(ends)]
             if len(reels) != 1:
-                raise GameError(f"no Reel {reel} in the zip file")
+                raise GameError(f"no disk {reel} in the zip file")
             ipf = z.read(reels[0])
     else:
         ipf = source.read_bytes()
