@@ -40,6 +40,8 @@ uade123 ItCameFromTheDesert/tiny.maintitle
 
 - The source is the SPS zip or its Reel 1 `.ipf`.
 - The output is a file per song. Keep them next to the `Instruments` folder.
+- The intro speech and the KBUG radio jingle come along as WAV. The jingle needs the zip
+  of the original game; Antheads has a speech of its own and no jingle.
 - The game stores some samples with one octave of three and rebuilds the rest on loading.
   The UnExoticA rip lacks them, which silences over half the notes.
 

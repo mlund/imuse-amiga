@@ -30,15 +30,20 @@
 usage: mkdesert.py SOURCE OUTDIR    (Python 3.10 or newer, needs amigadisk.py, sonix.py)
 
 SOURCE is the SPS zip (0014) or its Reel 1 .ipf disk image. OUTDIR gets the
-songs as tiny.* and an Instruments folder, as UADE and EaglePlayer want them.
+songs as tiny.* and an Instruments folder, as UADE and EaglePlayer want them,
+and the intro speech and radio jingle as WAV. The jingle is on Reel 2, so it
+needs the zip.
 
 The licence above covers this script, not the music.
 """
 
+import io
 import struct
 import sys
+import wave
 import zipfile
 import zlib
+from contextlib import suppress
 from pathlib import Path
 
 from amigadisk import GameError, adf_files, adf_folder, read_reel, u32
@@ -47,16 +52,25 @@ from sonix import SAMPLED, Instrument, Rip, used_slots
 SONG_TABLE = b"Elmer.tiny\0"  # opens the game's list of songs and instruments
 SAMPLE_HEADER = 62
 PACKED = 0xFF
+SOUNDS = {
+    "sfx/voice1": "intro speech.wav",
+    "sfx/voice2": "intro speech.wav",  # Antheads
+    "rs": "radio jingle.wav",
+}
 
 
 def read_game(source: Path) -> dict[str, bytes]:
-    """Return Reel 1's files by lower-case name, with its folder of loose sounds."""
+    """Return the files needed, by lower-case name: Reel 1's, and the radio jingle."""
     adf = read_reel(source, protected=True)
     files = dict(adf_files(adf))
     files |= {f"sfx/{name}": data for name, data in adf_folder(adf, "sfx").items()}
     wanted = ("dshell", "scores", "insts", "sfx/o.rff", "sfx/o.ss")
     if missing := [name for name in wanted if name not in files]:
         raise GameError(f"missing or damaged: {', '.join(missing)}")
+    if zipfile.is_zipfile(source):
+        with suppress(GameError):  # Antheads has no Reel 2, nor a jingle
+            reel2 = dict(adf_files(read_reel(source, protected=True, reel=2)))
+            files |= {name: data for name, data in reel2.items() if name == "rs"}
     return files
 
 
@@ -106,6 +120,28 @@ def unpack_sample(sample: bytes) -> bytes:
     return header + middle[::2] + middle + above
 
 
+def to_wav(iff: bytes) -> bytes:
+    """Convert an IFF 8SVX sound, keeping its own sample rate."""
+    if iff[:4] != b"FORM" or iff[8:12] != b"8SVX":
+        raise GameError("not an 8SVX sound")
+    chunks, p = {}, 12
+    while p + 8 <= len(iff):
+        size = u32(iff, p + 4)
+        chunks[iff[p : p + 4]] = iff[p + 8 : p + 8 + size]
+        p += 8 + size + size % 2
+    rate, _, packed = struct.unpack_from(">HBB", chunks[b"VHDR"], 12)
+    if packed:
+        raise GameError("packed 8SVX sound")
+    out = io.BytesIO()
+    with wave.open(out, "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(1)
+        w.setframerate(rate)
+        # 8-bit WAV is unsigned, the Amiga's samples are signed.
+        w.writeframes(bytes(byte ^ 0x80 for byte in chunks[b"BODY"]))
+    return out.getvalue()
+
+
 def rip(files: dict[str, bytes]) -> dict[str, bytes]:
     """Return the files of the finished rip by path."""
     scores = read_archive(files["scores"])
@@ -123,7 +159,8 @@ def rip(files: dict[str, bytes]) -> dict[str, bytes]:
                 data = unpack_sample(sounds[sample])
             instruments[slot] = Instrument(key, sounds[name], sample, data)
         out.add(song.removesuffix(".tiny"), score, instruments)
-    return out.files
+    recordings = {SOUNDS[n]: to_wav(data) for n, data in files.items() if n in SOUNDS}
+    return out.files | recordings
 
 
 def main() -> None:
@@ -140,7 +177,10 @@ def main() -> None:
     for name, data in files.items():
         (target / name).write_bytes(data)
     songs = [name for name in files if name.startswith("tiny.")]
-    print(f"{target}: {len(songs)} songs, {len(files) - len(songs)} instrument files")
+    sounds = [name for name in files if name.endswith(".wav")]
+    instruments = len(files) - len(songs) - len(sounds)
+    print(f"{target}: {len(songs)} songs, {instruments} instrument files")
+    print(f"sounds: {', '.join(sounds) or 'none'}")
 
 
 if __name__ == "__main__":
