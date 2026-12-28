@@ -25,15 +25,16 @@
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
-"""Rip the music of P.O.W. for the Amiga.
+"""Rip the music of Actionware's P.O.W. and Creature for the Amiga.
 
-usage: mkpow.py SOURCE OUTDIR    (Python 3.10 or newer, needs amigadisk.py and smus.py)
+usage: mkactionware.py SOURCE OUTDIR    (Python 3.10 or newer, needs amigadisk.py
+                                         and smus.py)
 
-SOURCE is the SPS zip (0080). OUTDIR gets the song as snx.pow and an Instruments folder,
-as UADE and EaglePlayer want them.
+SOURCE is the SPS zip (0080 or 0846). OUTDIR gets the song as snx.* and an Instruments
+folder, as UADE and EaglePlayer want them.
 
-The song was written in Sonix, but the game has its own player and plain samples. The
-rip turns both into what the Sonix replayer needs to sound alike.
+The songs were written in Sonix, but the games have their own player and plain samples.
+The rip turns both into what the Sonix replayer needs to sound alike.
 
 The licence above covers this script, not the music.
 """
@@ -58,21 +59,26 @@ from smus import (
     write_snx,
 )
 
-SONG = "song.smus"  # the other score is silence, for when memory is short
+SONG = "song.smus"
+ARCHIVE = "music"  # holds Creature's instruments; those of P.O.W. are loose files
+ENTRY = struct.Struct(">16sI")
 NOTES = range(128)
 ROOT = 60  # the note that plays a sample at its own rate
 TIED = 0x40
 MIN_RATE = 8000  # the replayer may fail to restart samples slower than this
-SCALE = 4  # finer ticks, as notes sound for three quarters of their length
+SCALE = 4  # finer ticks, for notes that sound for part of their length
 
-# The game moves on a whole step per screen, so tempos come out a little slow.
+# The games move on a whole step per screen, so tempos come out a little slow.
 STEP = 144
 WHOLE_NOTE = 12800  # in steps
 SCREENS = 60 * 60  # a minute, on an NTSC Amiga
 
 
-def convert(voice: bytes) -> Iterator[bytes]:
-    """Yield a voice's events the way the replayer wants them."""
+def convert(voice: bytes, quarters: int) -> Iterator[bytes]:
+    """Yield a voice's events the way the replayer wants them.
+
+    Notes sound for the given quarters of their length, unless tied to the next.
+    """
     events = list(zip(voice[::2], voice[1::2], strict=True))
     held = False
     for i, (kind, value) in enumerate(events):
@@ -89,13 +95,28 @@ def convert(voice: bytes) -> Iterator[bytes]:
             if held:
                 yield struct.pack(">H", WAIT | ticks)
             else:
-                yield struct.pack(">H", WAIT | ticks * 3 // 4)
+                yield struct.pack(">H", WAIT | ticks * quarters // 4)
                 yield bytes((kind, 0))
-                yield struct.pack(">H", WAIT | ticks // 4)
+                if quarters < 4:
+                    yield struct.pack(">H", WAIT | ticks * (4 - quarters) // 4)
 
 
-def convert_sample(iff: bytes) -> bytes:
-    """Return an 8SVX sample as AIFF."""
+def convert_sample(header: bytes, data: bytes) -> bytes:
+    """Return an 8SVX header and sample as AIFF."""
+    attack, loop, _, rate, octaves, packed = struct.unpack_from(">IIIHBB", header)
+    if octaves != 1 or packed or len(data) < attack + loop:
+        raise GameError("unexpected kind of sample")
+    if loop == 2:  # a pause, as the sound chip cannot stop by itself
+        loop = 0
+    data = data[: attack + loop]
+    while rate < MIN_RATE:  # say everything twice, at twice the speed
+        data = bytes(byte for byte in data for _ in range(2))
+        attack, rate = attack * 2, rate * 2
+    return to_aiff(data, attack, rate, NOTES, ROOT)
+
+
+def read_8svx(iff: bytes) -> tuple[bytes, bytes]:
+    """Return the header and data of a sample."""
     if iff[:4] != b"FORM" or iff[8:12] != b"8SVX":
         raise GameError("not a sample")
     p, chunks = 12, {}
@@ -103,33 +124,38 @@ def convert_sample(iff: bytes) -> bytes:
         size = u32(iff, p + 4)
         chunks[iff[p : p + 4]] = iff[p + 8 : p + 8 + size]
         p += 8 + size + size % 2
-    attack, loop, _, rate, octaves, packed = struct.unpack_from(
-        ">IIIHBB", chunks[b"VHDR"]
-    )
-    data = chunks[b"BODY"]
-    if octaves != 1 or packed or len(data) != attack + loop:
-        raise GameError("unexpected kind of sample")
-    while rate < MIN_RATE:  # say everything twice, at twice the speed
-        data = bytes(byte for byte in data for _ in range(2))
-        attack, rate = attack * 2, rate * 2
-    return to_aiff(data, attack, rate, NOTES, ROOT)
+    return chunks[b"VHDR"], chunks[b"BODY"]
+
+
+def read_archive(archive: bytes) -> dict[str, tuple[bytes, bytes]]:
+    """Return the header and data of each sample by lower-case name."""
+    samples = {}
+    for i in range(u32(archive, 0) - 1):  # the last entry marks the end
+        raw, at = ENTRY.unpack_from(archive, 4 + i * ENTRY.size)
+        name = raw.split(b"\0")[0].decode("latin1").lower()
+        size = u32(archive, at)
+        samples[name] = archive[at + 4 : at + 24], archive[at + 24 : at + 24 + size]
+    return samples
 
 
 def rip(files: dict[str, bytes]) -> dict[str, bytes]:
     """Return the files of the finished rip by path."""
     tempo, names, voices = read_score(files[SONG])
+    if ARCHIVE in files:
+        game, quarters, samples = "creature", 4, read_archive(files[ARCHIVE])
+    else:
+        game, quarters = "pow", 3
+        samples = {name: read_8svx(files[name]) for name in names.values()}
     beats = SCREENS * (tempo // STEP) * 4 / WHOLE_NOTE
-    song = write_snx(
-        round(beats * SCALE), [b"".join(convert(voice)) for voice in voices], names
-    )
-    return {"snx.pow": song} | {
-        f"Instruments/{name}.instr": convert_sample(files[name])
+    tracks = [b"".join(convert(voice, quarters)) for voice in voices]
+    return {f"snx.{game}": write_snx(round(beats * SCALE), tracks, names)} | {
+        f"Instruments/{name}.instr": convert_sample(*samples[name])
         for name in names.values()
     }
 
 
 def read_game(source: Path) -> dict[str, bytes]:
-    """Return the game's files by lower-case name."""
+    """Return the files on the disk with the song by lower-case name."""
     for adf in read_disks(source):
         files = dict(adf_tree(adf))
         if SONG in files:
