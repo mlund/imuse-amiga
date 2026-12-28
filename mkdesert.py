@@ -41,7 +41,7 @@ import zipfile
 import zlib
 from pathlib import Path
 
-from amigadisk import GameError, adf_files, adf_headers, ipf_to_adf, u32
+from amigadisk import GameError, adf_files, adf_folder, read_reel, u32
 
 SONG_TABLE = b"Elmer.tiny\0"  # opens the game's list of songs and instruments
 TABLE_SLOTS = range(64, 320, 4)  # where a song keeps its instrument numbers
@@ -50,21 +50,11 @@ SAMPLE_HEADER = 62
 PACKED = 0xFF
 
 
-def read_reel(source: Path) -> dict[str, bytes]:
+def read_game(source: Path) -> dict[str, bytes]:
     """Return Reel 1's files by lower-case name, with its folder of loose sounds."""
-    if zipfile.is_zipfile(source):
-        with zipfile.ZipFile(source) as z:
-            reels = [n for n in z.namelist() if n.lower().endswith("reel1.ipf")]
-            if len(reels) != 1:
-                raise GameError("no Reel 1 in the zip file")
-            ipf = z.read(reels[0])
-    else:
-        ipf = source.read_bytes()
-    adf = ipf_to_adf(ipf, protected=True)
+    adf = read_reel(source, protected=True)
     files = dict(adf_files(adf))
-    for name, header in adf_headers(adf):
-        if name == "sfx":
-            files |= {f"sfx/{n}": data for n, data in adf_files(adf, u32(header, 4))}
+    files |= {f"sfx/{name}": data for name, data in adf_folder(adf, "sfx").items()}
     wanted = ("dshell", "scores", "insts", "sfx/o.rff", "sfx/o.ss")
     if missing := [name for name in wanted if name not in files]:
         raise GameError(f"missing or damaged: {', '.join(missing)}")
@@ -152,7 +142,7 @@ def main() -> None:
         sys.exit(__doc__)
     source, target = map(Path, sys.argv[1:])
     try:
-        files = rip(read_reel(source))
+        files = rip(read_game(source))
     except (GameError, OSError, zipfile.BadZipFile, zlib.error) as e:
         sys.exit(f"{source}: {e}")
     except (IndexError, KeyError, ValueError, struct.error) as e:

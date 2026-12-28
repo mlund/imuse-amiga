@@ -23,8 +23,10 @@
 
 import struct
 import sys
+import zipfile
 import zlib
 from collections.abc import Iterator
+from pathlib import Path
 
 # Say so here, before older versions trip over the type hints below.
 if sys.version_info < (3, 10):
@@ -162,3 +164,24 @@ def adf_files(adf: bytes, directory: int = OFS_ROOT) -> Iterator[tuple[str, byte
             data = b"".join(part[24 : 24 + u32(part, 12)] for part in parts)
             if len(data) == u32(header, 324):
                 yield name, data
+
+
+def adf_folder(adf: bytes, folder: str) -> dict[str, bytes]:
+    """Return the files in a folder of the root, by lower-case name."""
+    for name, header in adf_headers(adf):
+        if name == folder:
+            return dict(adf_files(adf, u32(header, 4)))
+    return {}
+
+
+def read_reel(source: Path, protected: bool = False) -> bytes:
+    """Return a Cinemaware game's first disk, from an SPS zip or its .ipf image."""
+    if zipfile.is_zipfile(source):
+        with zipfile.ZipFile(source) as z:
+            reels = [n for n in z.namelist() if n.lower().endswith("reel1.ipf")]
+            if len(reels) != 1:
+                raise GameError("no Reel 1 in the zip file")
+            ipf = z.read(reels[0])
+    else:
+        ipf = source.read_bytes()
+    return ipf_to_adf(ipf, protected)

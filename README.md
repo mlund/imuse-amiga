@@ -8,10 +8,11 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Monkey Island 2: LeChuck's Revenge | English (SPS 0020) | 84 | `mkimuse.py` |
 | Indiana Jones and the Fate of Atlantis | English 1.06 (SPS 0851), French (SPS 1639) | 36 | `mkimuse.py` |
 | It Came from the Desert | SPS 0014; same music in Antheads (SPS 0262) | 17 | `mkdesert.py` |
+| The Three Stooges | US (SPS 0740) | 13 | `mkstooges.py` |
 
 ## Usage
 
-Clone the repo; the scripts share `amigadisk.py`. They need only Python 3.10 or newer.
+Clone the repo; the scripts share `amigadisk.py` and `amigahunk.py`. They need only Python 3.10 or newer.
 
 ### iMUSE: Monkey Island 2, Fate of Atlantis
 
@@ -40,6 +41,17 @@ uade123 ItCameFromTheDesert/tiny.maintitle
 - The output is a file per song. Keep them next to the `Instruments` folder.
 - The game stores some samples with one octave of three and rebuilds the rest on loading.
   The UnExoticA rip lacks them, which silences over half the notes.
+
+### Cinemaware: The Three Stooges
+
+```sh
+python3 mkstooges.py "Three Stooges.zip" CUST.ThreeStooges
+uade123 CUST.ThreeStooges
+```
+
+- The source is the SPS zip or its Reel 1 `.ipf`.
+- The output is one module with the game's own music code, without speech and effects.
+- It plays at the speed of an NTSC Amiga.
 
 ## Development
 
