@@ -7,6 +7,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 |---|---|---|---|
 | Monkey Island 2: LeChuck's Revenge | English (SPS 0020) | 84 | `mkimuse.py` |
 | Indiana Jones and the Fate of Atlantis | English 1.06 (SPS 0851), French (SPS 1639) | 36 | `mkimuse.py` |
+| Capone | SPS 2359 | 1 | `mkactionware.py` |
 | Creature | SPS 0846 | 1 | `mkactionware.py` |
 | It Came from the Desert | SPS 0014; same music in Antheads (SPS 0262) | 17 | `mkdesert.py` |
 | Lords of the Rising Sun | US (SPS 1779), Mirrorsoft (SPS 0133) | 19 | `mklords.py` |
@@ -127,20 +128,19 @@ uade123 TimeRace/snx.gene
   through rests. The script converts songs and instruments to sound that way in Sonix.
 - Scratchy drums are the game's own; its sample packing is lossy.
 
-### Sonix: P.O.W. and Creature
+### Sonix: Capone, P.O.W. and Creature
 
 ```sh
-python3 mkactionware.py P.O.W.zip POW
-uade123 POW/snx.pow
-
-python3 mkactionware.py Creature.zip Creature
-uade123 Creature/snx.creature
+python3 mkactionware.py Capone.zip Capone
+uade123 Capone/snx.capone
 ```
 
-- The source is the SPS zip. Each game has a single song, by Mark Shaughnessy.
+- The source is the SPS zip. Each of these Actionware games has a single song. Those of
+  P.O.W. and Creature are by Mark Shaughnessy; Capone's is called `maple`.
 - The output is the song and an `Instruments` folder; keep them together.
-- The songs were written in Sonix, but the games have their own player and plain samples.
+- The songs were written in Sonix, but the games have their own player and instruments.
   The script converts both to sound that way in Sonix.
+- Capone has no instruments for its song and plays it with a bare square wave.
 - They play at the speed of an NTSC Amiga; on a PAL one the games are 17% slower.
 
 ### Cinemaware: The Three Stooges

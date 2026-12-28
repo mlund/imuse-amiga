@@ -25,15 +25,15 @@
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
-"""Rip the music of Actionware's P.O.W. and Creature for the Amiga.
+"""Rip the music of Actionware's Capone, P.O.W. and Creature for the Amiga.
 
 usage: mkactionware.py SOURCE OUTDIR    (Python 3.10 or newer, needs amigadisk.py
                                          and smus.py)
 
-SOURCE is the SPS zip (0080 or 0846). OUTDIR gets the song as snx.* and an Instruments
-folder, as UADE and EaglePlayer want them.
+SOURCE is the SPS zip (2359, 0080 or 0846). OUTDIR gets the song as snx.* and an
+Instruments folder, as UADE and EaglePlayer want them.
 
-The songs were written in Sonix, but the games have their own player and plain samples.
+The songs were written in Sonix, but the games have their own player and instruments.
 The rip turns both into what the Sonix replayer needs to sound alike.
 
 The licence above covers this script, not the music.
@@ -52,16 +52,26 @@ from smus import (
     INSTRUMENT,
     REST,
     SET_INSTRUMENT,
+    SET_VOLUME,
     WAIT,
+    chunk,
     read_score,
     to_aiff,
     to_ticks,
     write_snx,
 )
 
-SONG = "song.smus"
+CAPONE_SONG, SONG = "maple.smus", "song.smus"
 ARCHIVE = "music"  # holds Creature's instruments; those of P.O.W. are loose files
 ENTRY = struct.Struct(">16sI")
+
+# Capone has no samples for its music. It builds a square wave, but skips every other
+# byte by mistake, which makes the sound sharper.
+SQUARE = "square"
+WAVE = bytes.fromhex("7f007f0080008000")
+WAVE_RATE = 8363
+OCTAVES = range(24, 96, 12)  # by lowest note; the last plays the wave as it is
+QUIET = 40  # out of 127
 NOTES = range(128)
 ROOT = 60  # the note that plays a sample at its own rate
 TIED = 0x40
@@ -138,17 +148,42 @@ def read_archive(archive: bytes) -> dict[str, tuple[bytes, bytes]]:
     return samples
 
 
+def square_wave() -> bytes:
+    """Return Capone's instrument, with the wave stretched for the lower octaves."""
+    forms = []
+    for low in OCTAVES:
+        stretch = 2 ** ((OCTAVES[-1] - low) // 12)
+        data = bytes(byte for byte in WAVE for _ in range(stretch))
+        forms.append(to_aiff(data, 0, WAVE_RATE, range(low, low + 12), low))
+    return chunk(b"LIST", b"AIFF" + b"".join(forms))
+
+
+def write_song(
+    score: tuple[int, dict[int, str], list[bytes]], quarters: int, start: bytes = b""
+) -> bytes:
+    """Return a song whose voices all begin with the start events."""
+    tempo, names, voices = score
+    beats = SCREENS * (tempo // STEP) * 4 / WHOLE_NOTE
+    tracks = [start + b"".join(convert(voice, quarters)) for voice in voices]
+    return write_snx(round(beats * SCALE), tracks, names)
+
+
 def rip(files: dict[str, bytes]) -> dict[str, bytes]:
     """Return the files of the finished rip by path."""
-    tempo, names, voices = read_score(files[SONG])
+    if CAPONE_SONG in files:
+        tempo, _, voices = read_score(files[CAPONE_SONG])
+        score = tempo, {0: SQUARE}, voices
+        return {
+            "snx.capone": write_song(score, 3, bytes((SET_VOLUME, QUIET))),
+            f"Instruments/{SQUARE}.instr": square_wave(),
+        }
+    score = _, names, _ = read_score(files[SONG])
     if ARCHIVE in files:
         game, quarters, samples = "creature", 4, read_archive(files[ARCHIVE])
     else:
         game, quarters = "pow", 3
         samples = {name: read_8svx(files[name]) for name in names.values()}
-    beats = SCREENS * (tempo // STEP) * 4 / WHOLE_NOTE
-    tracks = [b"".join(convert(voice, quarters)) for voice in voices]
-    return {f"snx.{game}": write_snx(round(beats * SCALE), tracks, names)} | {
+    return {f"snx.{game}": write_song(score, quarters)} | {
         f"Instruments/{name}.instr": convert_sample(*samples[name])
         for name in names.values()
     }
@@ -158,9 +193,9 @@ def read_game(source: Path) -> dict[str, bytes]:
     """Return the files on the disk with the song by lower-case name."""
     for adf in read_disks(source):
         files = dict(adf_tree(adf))
-        if SONG in files:
+        if SONG in files or CAPONE_SONG in files:
             return files
-    raise GameError(f"missing or damaged: {SONG}")
+    raise GameError("no song found")
 
 
 def main() -> None:
@@ -176,7 +211,7 @@ def main() -> None:
     (target / "Instruments").mkdir(parents=True, exist_ok=True)
     for name, data in files.items():
         (target / name).write_bytes(data)
-    print(f"{target}: 1 song, {len(files) - 1} instrument files")
+    print(f"{target}: 1 song, instrument files: {len(files) - 1}")
 
 
 if __name__ == "__main__":
