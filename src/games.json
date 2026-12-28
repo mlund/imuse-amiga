@@ -440,5 +440,25 @@
       "Plays at NTSC speed.",
       "The songs are named after where the story plays them."
     ]
+  },
+  "k240": {
+    "title": "K240",
+    "author": [
+      "Patrick Phelan"
+    ],
+    "author_source": "credits in the intro",
+    "year": 1994,
+    "developer": "Gremlin Graphics",
+    "publisher": "Gremlin Graphics",
+    "platform": "Amiga",
+    "format": "ProTracker module",
+    "sps": [
+      "1565"
+    ],
+    "notes": [
+      "The intro's sound effects are part of the music.",
+      "The game itself has no music.",
+      "Intro 1 uses effects 9xx and E9x, which the intro's own replayer ignores."
+    ]
   }
 }

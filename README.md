@@ -17,6 +17,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Buck Rogers: Countdown to Doomsday | English (SPS 1994), German (SPS 0445) | 7 | `mkssi.py` |
 | First Person Pinball | SPS 0418 | 4 | `mkpinball.py` |
 | It Came from the Desert | SPS 0014; same music in Antheads (SPS 0262) | 17 | `mkdesert.py` |
+| K240 | SPS 1565 | 2 | `mkk240.py` |
 | Lords of the Rising Sun | US (SPS 1779), Mirrorsoft (SPS 0133) | 19 | `mklords.py` |
 | Moonwalker | SPS 0875 | 3 | `mkmoonwalker.py` |
 | P.O.W. | SPS 0080 | 1 | `mkactionware.py` |
@@ -224,6 +225,18 @@ uade123 rips/CUST.ChampionsOfKrynn
   fault.
 - The songs in Buck Rogers are named after where the story plays them. Its files `x6`
   and `x8` repeat other songs and `x9` lacks its instrument, so they are left out.
+
+### ProTracker: K240
+
+```sh
+python3 src/mkk240.py "K240.zip" rips/K240
+uade123 "rips/K240/intro 1.mod"
+```
+
+- The source is the SPS zip.
+- The output is the intro's two modules, unchanged. The game itself has no music.
+- `intro 1` uses the effects `9xx` and `E9x`, which the intro's own replayer ignores. So
+  three notes of `lurch` start later in a player than in the game, and some blips repeat.
 
 ### David Whittaker: First Person Pinball
 
