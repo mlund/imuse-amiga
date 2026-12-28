@@ -1,49 +1,50 @@
 # imuse-amiga
 
-Play the Amiga music of LucasArts' iMUSE adventures in [UADE](https://zakalwe.fi/uade/)
-or DeliTracker or [uade-rs](https://github.com/mlund/uade-rs).
-`mkcust.py` reads your game disks and writes a single `CUST.` module played by the original music code.
+Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/uade/),
+[uade-rs](https://github.com/mlund/uade-rs) or DeliTracker.
 
-## Supported games
-
-| Game | Release | Subsongs |
-|---|---|---|
-| Monkey Island 2: LeChuck's Revenge | English (SPS 0020) | 84 |
-| Indiana Jones and the Fate of Atlantis | English 1.06 (SPS 0851), French (SPS 1639) | 36 |
-
-Other releases are currently refused.
+| Game | Release | Songs | Script |
+|---|---|---|---|
+| Monkey Island 2: LeChuck's Revenge | English (SPS 0020) | 84 | `mkimuse.py` |
+| Indiana Jones and the Fate of Atlantis | English 1.06 (SPS 0851), French (SPS 1639) | 36 | `mkimuse.py` |
+| It Came from the Desert | SPS 0014; same music in Antheads (SPS 0262) | 17 | `mkdesert.py` |
 
 ## Usage
 
-You need a copy of the game and Python 3.10 or newer, or
-[uv](https://docs.astral.sh/uv/).
+Clone the repo; the scripts share `amigadisk.py`. They need only Python 3.10 or newer.
+
+### iMUSE: Monkey Island 2, Fate of Atlantis
 
 ```sh
-python3 mkcust.py "Monkey Island 2.zip" CUST.MonkeyIsland2   # or: uv run mkcust.py ...
+python3 mkimuse.py "Monkey Island 2.zip" CUST.MonkeyIsland2
 uade123 CUST.MonkeyIsland2
 ```
 
-The source can be
+- The source is the SPS zip, a folder with its 11 `.ipf` images, or a folder with the
+  game's files (`monkey2`, `monkey2.000`, `amiga1.ims`, ...).
+- The output is one module with the game's own music code. Keep the `CUST.` prefix;
+  players identify the format by it.
+- The script lists the subsongs by room. *Variations* are parts the game switches to
+  during play.
+- Some songs start with silence, or contain a beep in place of instruments missing from
+  the game disks.
 
-- the SPS zip,
-- a folder with its 11 `.ipf` disk images, or
-- a folder with the game's files (`monkey2`, `monkey2.000`, `amiga1.ims`, ...).
+### Sonix: It Came from the Desert
 
-The script lists the subsongs with the room each belongs to. Playback starts with the
-title music. *Variations* are parts the game switches to during play.
+```sh
+python3 mkdesert.py "It Came from the Desert.zip" ItCameFromTheDesert
+uade123 ItCameFromTheDesert/tiny.maintitle
+```
 
-## Good to know
-
-- Keep the `CUST.` prefix; players use it to identify the format.
-- Some songs start with silence or contain a beep. The beep stands in for
-  instruments missing from the game disks.
-- Tested in UADE and UADE-RS, not yet in DeliTracker on a real Amiga.
+- The source is the SPS zip or its Reel 1 `.ipf`.
+- The output is a file per song. Keep them next to the `Instruments` folder.
+- The game stores some samples with one octave of three and rebuilds the rest on loading.
+  The UnExoticA rip lacks them, which silences over half the notes.
 
 ## Development
 
-The extraction script was developed using [Ghidra](https://github.com/NationalSecurityAgency/ghidra)
-and Claude Opus 5.6, working on floppy flux files of the original games.
-For static analysis and formatting, `ruff` is enabled via `uv`:
+Developed with [Ghidra](https://github.com/NationalSecurityAgency/ghidra) and Claude Opus
+5.6 from the original floppies. Tested in UADE and uade-rs, not on a real Amiga.
 
 ```sh
 uv run ruff format
@@ -52,4 +53,4 @@ uv run ruff check
 
 ## License
 
-[MIT](LICENSE) for the script. Output files contain music and code that belong to LucasArts.
+[MIT](LICENSE) for the scripts. The music and code they extract belong to their owners.

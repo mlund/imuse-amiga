@@ -1,7 +1,7 @@
 [project]
 name = "imuse-amiga"
 version = "1.0.0"
-description = "Turn the music of LucasArts' Amiga iMUSE games into DeliTracker/UADE modules"
+description = "Rip Amiga game music for UADE and DeliTracker from the original disks"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -13,7 +13,7 @@ dependencies = []
 dev = ["ruff>=0.12"]
 
 [tool.uv]
-package = false  # a single script; nothing to install
+package = false  # plain scripts; nothing to install
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "SIM", "C4", "RUF", "PL"]

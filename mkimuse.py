@@ -27,7 +27,7 @@
 # SOFTWARE.
 """Build a DeliTracker/UADE custom module from a LucasArts iMUSE game for the Amiga.
 
-usage: mkcust.py SOURCE OUTFILE    (Python 3.10 or newer, standard library only)
+usage: mkimuse.py SOURCE OUTFILE    (Python 3.10 or newer, needs amigadisk.py)
 
 SOURCE is the SPS zip or a folder of its 11 .ipf disk images, or a folder of
 the game's own files. Supported are
@@ -48,22 +48,10 @@ import struct
 import sys
 import zipfile
 import zlib
-from collections.abc import Iterator
 from dataclasses import dataclass, field
 from pathlib import Path
 
-# Say so here, before older versions trip over the type hints below.
-if sys.version_info < (3, 10):
-    sys.exit("mkcust.py needs Python 3.10 or newer")
-
-
-class GameError(Exception):
-    """The source is damaged, incomplete or not a supported release."""
-
-
-def u32(data: bytes, offset: int) -> int:
-    return struct.unpack_from(">I", data, offset)[0]
-
+from amigadisk import GameError, adf_files, ipf_to_adf, u32
 
 # --- Releases: all that differs between the supported games -------------------
 
@@ -175,17 +163,9 @@ RELEASES = [
     ),
 ]
 
-# --- Game files: hides zip, IPF, AmigaDOS sectors and the OFS filesystem ------
+# --- Game files: hides where they come from ----------------------------------
 
 DISKS = range(1, 12)
-SECTORS = 1760
-IPF_SYNC, IPF_DATA = 1, 2
-OFS_FILE = 0xFFFFFFFD
-# Tables for bytes.translate, as merging bits one by one is slow for 11 disks.
-# Reading a byte's binary digits in base 4 leaves a gap after every bit.
-_SPREAD = [int(f"{b:b}", 4) for b in range(256)]
-_SPREAD_HIGH = bytes(s >> 8 for s in _SPREAD)
-_SPREAD_LOW = bytes(s & 0xFF for s in _SPREAD)
 
 
 @dataclass(frozen=True)
@@ -230,7 +210,7 @@ def _read_files(source: Path) -> dict[str, bytes]:
     if not any(release.files in files for release in RELEASES):
         for name in [name for name in files if name.endswith(".ipf")]:
             try:
-                for file, data in _adf_files(_ipf_to_adf(files[name])):
+                for file, data in adf_files(ipf_to_adf(files[name])):
                     # Both games call their banks the same, so a mix would build.
                     if _wanted(Path(file)) and files.setdefault(file, data) != data:
                         raise GameError(f"{file} differs from another disk's")
@@ -253,112 +233,6 @@ def _wanted(path: Path) -> bool:
         return False
     known = {name for release in RELEASES for name in _file_names(release)}
     return path.suffix.lower() == ".ipf" or path.name.lower() in known
-
-
-def _ipf_records(ipf: bytes) -> Iterator[tuple[bytes, bytes, bytes]]:
-    """Yield (tag, body, payload), or raise GameError on a bad CRC."""
-    p = 0
-    while p < len(ipf):
-        tag, size, crc = struct.unpack_from(">4sII", ipf, p)
-        record = ipf[p : p + size]
-        if size < 12 or zlib.crc32(record[:8] + bytes(4) + record[12:]) != crc:
-            raise GameError("damaged IPF record")
-        p += size
-        body, payload = record[12:], b""
-        if tag == b"DATA":
-            payload = ipf[p : p + u32(body, 0)]
-            if zlib.crc32(payload) != u32(body, 8):
-                raise GameError("damaged IPF data")
-            p += len(payload)
-        yield tag, body, payload
-
-
-def _ipf_to_adf(ipf: bytes) -> bytes:
-    """Decode a disk of standard AmigaDOS tracks."""
-    tracks, payloads = [], {}
-    for tag, body, payload in _ipf_records(ipf):
-        if tag == b"IMGE":
-            tracks.append((u32(body, 0) * 2 + u32(body, 4), u32(body, 40), body[52:56]))
-        elif tag == b"DATA":
-            payloads[body[12:16]] = payload
-    sectors = {}
-    for track, blocks, key in tracks:
-        for block in range(blocks):
-            raw = _ipf_block(payloads[key], block)
-            if len(raw) < 540:
-                continue
-            mark, on_track, number, _ = _join_odd_even(raw[:4])
-            sector = raw[28:540]
-            if (
-                (mark, on_track) == (0xFF, track)
-                and number < 11
-                and _checksum_ok(raw[20:24], raw[:20])
-                and _checksum_ok(raw[24:28], sector)
-            ):
-                sectors[track * 11 + number] = _join_odd_even(sector)
-    if len(sectors) != SECTORS:
-        raise GameError(f"{SECTORS - len(sectors)} unreadable sectors")
-    return b"".join(sectors[i] for i in range(SECTORS))
-
-
-def _ipf_block(payload: bytes, block: int) -> bytes:
-    """Return what follows a block's sync, as it was before MFM encoding."""
-    p, out = u32(payload, block * 32 + 28), b""
-    while kind := payload[p]:
-        start = p + 1 + (kind >> 5)
-        end = start + int.from_bytes(payload[p + 1 : start], "big")
-        if kind & 31 == IPF_SYNC:
-            out = b""  # headers and data count from the last sync
-        elif kind & 31 == IPF_DATA:
-            out += payload[start:end]
-        p = end
-    return out
-
-
-def _join_odd_even(data: bytes) -> bytes:
-    """Undo AmigaDOS's split of a block into its odd bits, then its even bits."""
-    spread = bytearray(2 * len(data))
-    spread[::2] = data.translate(_SPREAD_HIGH)
-    spread[1::2] = data.translate(_SPREAD_LOW)
-    odd, even = spread[: len(data)], spread[len(data) :]
-    joined = int.from_bytes(odd, "big") << 1 | int.from_bytes(even, "big")
-    return joined.to_bytes(len(data), "big")
-
-
-def _checksum_ok(stored: bytes, data: bytes) -> bool:
-    # Before MFM encoding the checksum is a 16-bit XOR, kept in its even half.
-    xor = 0
-    for (word,) in struct.iter_unpack(">H", data):
-        xor ^= word
-    return stored == struct.pack(">HH", 0, xor)
-
-
-def _adf_files(adf: bytes) -> Iterator[tuple[str, bytes]]:
-    """Yield (lower-case name, contents) of the files in an OFS root directory.
-
-    Damaged files are left out: some disks carry a broken saved game.
-    """
-
-    def chain(n: int, link: int) -> Iterator[bytes]:
-        # End early at a bad or circular link; the file's size then gives it away.
-        seen = set()
-        while 0 < n < SECTORS and n not in seen:
-            seen.add(n)
-            block = adf[n * 512 : n * 512 + 512]
-            yield block
-            n = u32(block, link)
-
-    if adf[:4] != b"DOS\0":
-        raise GameError("not an OFS disk")
-    for slot in range(72):
-        first = u32(adf, SECTORS // 2 * 512 + 24 + slot * 4)
-        for header in chain(first, 496):
-            if u32(header, 508) == OFS_FILE:
-                parts = chain(u32(header, 16), 16)
-                data = b"".join(part[24 : 24 + u32(part, 12)] for part in parts)
-                if len(data) == u32(header, 324):
-                    name = header[433 : 433 + header[432]].decode("latin1").lower()
-                    yield name, data
 
 
 # --- Soundtrack: hides SCUMM resources, iMUSE MIDI and the instrument banks ---
