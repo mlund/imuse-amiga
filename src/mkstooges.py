@@ -47,6 +47,21 @@ from typing import NamedTuple
 
 from amigadisk import GameError, adf_files, adf_folder, read_reel, u32
 from amigahunk import CHIP_MEMORY, Assembler, load_executable
+from custom import (
+    BEQ,
+    BNE,
+    BRA,
+    CALL_A0,
+    JSR,
+    PAL_CLOCK,
+    RESTORE,
+    RTS,
+    SAVE,
+    add_header,
+    add_servers,
+    add_setup,
+    add_texts,
+)
 from gameinfo import write_info
 
 EXE_SHA256 = "3fd61a5f4fe3e65d05deb867917a1668f647d712f8aea6a0e81467ddaa15c7f3"
@@ -89,7 +104,7 @@ A4 = 0x7FFE  # the compiler points a4 this far into the data
 UNPACK_PAIRS = range(0x47A6, 0x4826)
 UNPACK_STEPS = range(0x4780, 0x4790)
 
-FRAME = round(709379 / 60)  # PAL clock; the US game counts NTSC frames
+FRAME = round(PAL_CLOCK / 60)  # PAL clock; the US game counts NTSC frames
 
 
 # --- Instruments: rebuilds what the game computes when it starts --------------
@@ -202,18 +217,14 @@ def make_instruments(
 
 # --- Module: the DeliTracker interface around the replayer --------------------
 
-JSR, RTS = 0x4EB9, 0x4E75
-BRA, BNE, BEQ = 0x6000, 0x6600, 0x6700
-SAVE = (0x48E7, 0x3F3E)  # movem.l d2-d7/a2-a6,-(sp)
-RESTORE = (0x4CDF, 0x7CFC)
-CALL_A0 = 0x4E90
-SET_INT_VECTOR = 0xFF5E  # -162(a6)
-
 
 def build_module(program: bytes, instruments: dict[int, list[bytes]]) -> bytes:
     """Return a custom module that plays TUNES as subsongs from 1 up."""
     asm = Assembler()
-    _add_header(asm)
+    add_header(
+        asm, "The Three Stooges (Amiga, 1987), Cinemaware custom module", len(TUNES)
+    )
+    add_setup(asm, FRAME)
     _add_player_functions(asm)
     _add_interrupt(asm)
     _add_variables(asm)
@@ -229,65 +240,8 @@ def build_module(program: bytes, instruments: dict[int, list[bytes]]) -> bytes:
     return asm.executable(CHIP_MEMORY)
 
 
-def _add_header(asm: Assembler) -> None:
-    asm.words(0x70FF, RTS)
-    asm.blob(b"DELIRIUM")
-    asm.words("tags")
-    asm.text("$VER: The Three Stooges (Amiga, 1987), Cinemaware custom module 1.0")
-    asm.label("tags")
-    tags = {
-        5: "player_name",
-        6: "author",
-        10: "interrupt",
-        14: "subsong_count",
-        15: "init_player",
-        16: "end_player",
-        17: "init_sound",
-        18: "end_sound",
-        30: "subsong_range",
-        47: "title_pointer",
-    }
-    asm.words(0x8000, 0x4455, 0, 1)  # DTP_CustomPlayer
-    for tag, name in tags.items():
-        asm.words(0x8000, 0x4454 + tag, name)
-    asm.words(0, 0)
-    asm.label("title_pointer")
-    asm.words("title")
-    asm.label("subsong_range")
-    asm.words(1, 1, len(TUNES))
-    asm.label("subsong_count")
-    asm.words(0x7001, 0x7200 | len(TUNES), RTS)
-
-
 def _add_player_functions(asm: Assembler) -> None:
     """Add what DeliTracker calls with a5 pointing at its globals."""
-    asm.label("init_player")
-    asm.words(*SAVE)
-    asm.words(0x206D, 76, CALL_A0, 0x4A80)  # dtg_AudioAlloc
-    asm.branch(BNE, "init_failed")
-    asm.words(0x3B7C, FRAME, 54)  # dtg_Timer
-    asm.words(0x45F9, "servers", 0x47F9, "old_servers")  # a2, a3
-    asm.words(0x7607)  # d3: number of the first audio interrupt
-    asm.label("next_server")
-    asm.words(0x2003, 0x224A, 0x2C78, 4, 0x4EAE, SET_INT_VECTOR, 0x26C0)
-    asm.words(0x45EA, 22, 0x5283, 0x0C43, 11)
-    asm.branch(BNE, "next_server")
-    asm.words(0x7000)
-    asm.branch(BRA, "init_done")
-    asm.label("init_failed")
-    asm.words(0x70FF)
-    asm.label("init_done")
-    asm.words(*RESTORE, RTS)
-
-    asm.label("end_player")
-    asm.words(*SAVE)
-    asm.words(0x47F9, "old_servers", 0x7607)
-    asm.label("next_old")
-    asm.words(0x2003, 0x225B, 0x2C78, 4, 0x4EAE, SET_INT_VECTOR)
-    asm.words(0x5283, 0x0C43, 11)
-    asm.branch(BNE, "next_old")
-    asm.words(0x206D, 80, CALL_A0, *RESTORE, RTS)  # dtg_AudioFree
-
     asm.label("init_sound")
     asm.words(*SAVE, JSR, f"code{RESET}", 0x4279, "ended")
     asm.words(0x302D, 44, 0x5340, 0xC0FC, 6)  # (dtg_SndNum - 1) * 6
@@ -334,22 +288,12 @@ def _add_variables(asm: Assembler) -> None:
     asm.words(0)
     asm.label("frames_left")
     asm.words(0, 0)
-    asm.label("old_servers")
-    asm.words(*[0] * 8)
-    asm.label("servers")  # struct Interrupt
-    for address in AUDIO_INTERRUPTS:
-        asm.words(0, 0, 0, 0, 0x0200, "player_name", 0, 0, f"code{address}")
+    add_servers(asm, [f"code{address}" for address in AUDIO_INTERRUPTS])
     asm.label("tunes")
     for tune in TUNES:
         frames = tune.ticks * 256 // tune.tempo if tune.ticks else 0
         asm.words(tune.sequence, *divmod(frames, 0x10000))
-    for name, text in (
-        ("player_name", "Three Stooges (Cinemaware)"),
-        ("title", "The Three Stooges"),
-        ("author", "Cinemaware"),
-    ):
-        asm.label(name)
-        asm.text(text)
+    add_texts(asm, "Three Stooges (Cinemaware)", "The Three Stooges", "Cinemaware")
 
 
 def _add_replayer(

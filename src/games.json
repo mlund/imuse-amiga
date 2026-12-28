@@ -317,5 +317,24 @@
     "notes": [
       "Published by Mirrorsoft in Europe (SPS 2122)."
     ]
+  },
+  "boxing": {
+    "title": "4D Sports Boxing",
+    "author": [
+      "Michael J. Sokyrka",
+      "Kris Hatlelid"
+    ],
+    "author_source": "game credits",
+    "year": 1991,
+    "developer": "Distinctive Software",
+    "publisher": "Mindscape",
+    "platform": "Amiga",
+    "format": "Distinctive Software's KMUS, as a DeliTracker custom module",
+    "sps": [
+      "0421"
+    ],
+    "notes": [
+      "The game's credits are for sound and music together, and also name Brian Plank and Frank Barchard."
+    ]
   }
 }

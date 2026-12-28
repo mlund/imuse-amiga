@@ -7,6 +7,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 |---|---|---|---|
 | Monkey Island 2: LeChuck's Revenge | English (SPS 0020) | 84 | `mkimuse.py` |
 | Indiana Jones and the Fate of Atlantis | English 1.06 (SPS 0851), French (SPS 1639) | 36 | `mkimuse.py` |
+| 4D Sports Boxing | SPS 0421 | 4 | `mkboxing.py` |
 | Capone | SPS 2359 | 1 | `mkactionware.py` |
 | Creature | SPS 0846 | 1 | `mkactionware.py` |
 | First Person Pinball | SPS 0418 | 4 | `mkpinball.py` |
@@ -172,6 +173,17 @@ uade123 CUST.ThreeStooges
 - The source is the SPS zip or its Reel 1 `.ipf`.
 - The output is one module with the game's own music code, without speech and effects.
 - It plays at the speed of an NTSC Amiga.
+
+### Distinctive Software: 4D Sports Boxing
+
+```sh
+python3 src/mkboxing.py "4D Sports Boxing.zip" CUST.4DSportsBoxing
+uade123 CUST.4DSportsBoxing
+```
+
+- The source is the SPS zip.
+- The output is one module with the game's own music code, without effects.
+- The theme and the training song loop in the game; here each plays once.
 
 ### David Whittaker: First Person Pinball
 
