@@ -8,6 +8,7 @@ __pycache__/
 *.ims
 CUST.*
 tiny.*
+snx.*
 *.instr
 *.ss
 *.wav

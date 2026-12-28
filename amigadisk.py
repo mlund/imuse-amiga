@@ -187,3 +187,13 @@ def read_reel(source: Path, protected: bool = False, reel: int = 1) -> bytes:
     else:
         ipf = source.read_bytes()
     return ipf_to_adf(ipf, protected)
+
+
+def read_disks(source: Path) -> Iterator[bytes]:
+    """Yield every disk in an SPS zip."""
+    if not zipfile.is_zipfile(source):
+        raise GameError("needs the zip with all disks")
+    with zipfile.ZipFile(source) as z:
+        for name in z.namelist():
+            if name.lower().endswith(".ipf"):
+                yield ipf_to_adf(z.read(name), protected=True)

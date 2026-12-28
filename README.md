@@ -9,6 +9,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Indiana Jones and the Fate of Atlantis | English 1.06 (SPS 0851), French (SPS 1639) | 36 | `mkimuse.py` |
 | It Came from the Desert | SPS 0014; same music in Antheads (SPS 0262) | 17 | `mkdesert.py` |
 | Lords of the Rising Sun | US (SPS 1779), Mirrorsoft (SPS 0133) | 19 | `mklords.py` |
+| Rise of the Dragon | English (SPS 1793), German (SPS 2938) | 59 | `mkdragon.py` |
 | The Games: Winter Edition | SPS 2892, 2893 | 31 | `mkwinter.py` |
 | The Three Stooges | US (SPS 0740) | 13 | `mkstooges.py` |
 | TV Sports: Basketball | Mirrorsoft (SPS 2122) | 1 | `mkbasketball.py` |
@@ -58,6 +59,18 @@ uade123 LordsOfTheRisingSun/tiny.title
 - The source is the SPS zip; the music is on both disks.
 - The output is a file per song. Keep them next to the `Instruments` folder.
 - The game numbers its songs; the names are ours, after the scenes they play in.
+
+### Sonix: Rise of the Dragon
+
+```sh
+python3 mkdragon.py "Rise of the Dragon.zip" RiseOfTheDragon
+uade123 RiseOfTheDragon/snx.rise
+```
+
+- The source is the SPS zip; the music is spread over all ten disks.
+- The output is a file per song, under the game's own names. Keep them next to the
+  `Instruments` folder.
+- Some drum notes are silent. The game has no sample for them either.
 
 ### Sonix: The Games: Winter Edition
 
