@@ -378,5 +378,46 @@
       "Tunes heard during the game carry their names from the disk.",
       "The game plays the three parts of the ending in a row, over and over."
     ]
+  },
+  "champions": {
+    "title": "Champions of Krynn",
+    "author": [
+      "John Halbleib"
+    ],
+    "author_source": "credits in the program",
+    "year": 1990,
+    "developer": "SSI",
+    "publisher": "SSI",
+    "platform": "Amiga",
+    "format": "SMUS, as a DeliTracker custom module",
+    "sps": [
+      "0986"
+    ],
+    "notes": [
+      "Without effects.",
+      "Plays at NTSC speed.",
+      "A few of its lowest notes are only clicks, as in the game: they overflow its replayer."
+    ]
+  },
+  "deathknights": {
+    "title": "Death Knights of Krynn",
+    "author": [
+      "George Sanger",
+      "Dave Govett"
+    ],
+    "author_source": "credits in the program",
+    "year": 1991,
+    "developer": "SSI",
+    "publisher": "SSI",
+    "platform": "Amiga",
+    "format": "SMUS, as a DeliTracker custom module",
+    "sps": [
+      "0987"
+    ],
+    "notes": [
+      "Without effects.",
+      "Plays at NTSC speed.",
+      "The songs carry their names from the disk."
+    ]
   }
 }

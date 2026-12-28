@@ -41,27 +41,12 @@ import struct
 import sys
 import zipfile
 import zlib
-from collections.abc import Iterator
 from pathlib import Path
 from typing import NamedTuple
 
+import soundx
 from amigadisk import GameError, adf_tree, read_disks
-from amigahunk import CHIP_MEMORY, Assembler, load_executable
-from custom import (
-    BEQ,
-    BNE,
-    BRA,
-    CALL_A0,
-    JSR,
-    PAL_CLOCK,
-    RESTORE,
-    RTS,
-    SAVE,
-    add_header,
-    add_servers,
-    add_setup,
-    add_texts,
-)
+from amigahunk import load_executable
 from gameinfo import write_info
 
 
@@ -153,34 +138,6 @@ BEHOLDER2 = Game(
 
 GAMES = (BEHOLDER, BEHOLDER2)
 
-# --- Replayer: its data, the same in both games -------------------------------
-
-LOAD_EXEC = bytes.fromhex("2c7900000004")  # movea.l 4,a6
-
-FRAME = round(PAL_CLOCK / 60)  # PAL clock; the tempo is right on NTSC screens
-
-STATE_BYTES = 0x6C0
-CLOCK_STEP, VOICES, NEW_NOTES = 0x04, 0x94, 0x254
-FREE_REQUESTS, PLAYING = 0x69C, 0x6A0
-FREQUENCIES_POINTER, LENGTHS_POINTER = 0x6A8, 0x6AC
-
-SONG_NODE, INSTRUMENT_NODE = 0x11, 2  # kinds; 0x10 marks it as playing
-NODE_BYTES, SONG_BYTES, TRACK_BYTES = 0x10, 0x6A, 0x16
-TRACKS, TRACK_SLOTS, INSTRUMENT_SLOTS = 4, 8, 16
-WORK_BYTES = STATE_BYTES + NODE_BYTES + SONG_BYTES + TRACKS * TRACK_BYTES
-TEMPO_PER_STEP = 68  # the game turns SMUS tempo into clock steps so
-FULL_VOLUME = 0x40
-
-# --- Sound chip and the system's audio device ---------------------------------
-
-FINISH, PER_VOL = 11, 12  # device commands; any other is a write
-GET_MESSAGE, BEGIN_IO = 0x174, 0x1E  # offsets below the library and device
-JMP = 0x4EF9
-# registers.l, loop start.l, .w each: loop length, period, volume; state, period now
-CHANNEL_BYTES = 18
-IDLE, LOOPING, NEXT_IS_LOOP, STARTED = range(4)
-
-
 Loaded = dict[tuple[bytes, str], bytes]  # an IFF form by type and name
 
 # --- Game files ---------------------------------------------------------------
@@ -239,324 +196,35 @@ def _unpack_lcw(packed: bytes) -> bytes:
     return bytes(out)
 
 
-def chunks(data: bytes, at: int = 0) -> Iterator[tuple[bytes, bytes]]:
-    """Yield (tag, contents) of IFF chunks."""
-    while at + 8 <= len(data):
-        tag, size = struct.unpack_from(">4sI", data, at)
-        yield tag, data[at + 8 : at + 8 + size]
-        at += 8 + size + size % 2
+def _load(files: dict[str, bytes], names: tuple[str, ...]) -> Loaded:
+    """Return the sounds and scores that the game has after loading the files."""
+    loaded = {}
+    for name in names:
+        for _, form in soundx.chunks(unpack(files[name])):
+            title = soundx.read_name(dict(soundx.chunks(form, 4))[b"NAME"])
+            loaded.setdefault((form[:4], title), form)
+    return loaded
 
 
-# --- Module: the DeliTracker interface around the replayer --------------------
+def _read_song(loaded: Loaded, name: str) -> soundx.Song:
+    score = soundx.read_score(loaded[b"SMUS", f"{name}.smus"])
+    instruments = []
+    for instrument in score.instruments:
+        parts = dict(soundx.chunks(loaded[b"INST", instrument], 4))
+        sample = loaded[b"8SVX", soundx.read_name(parts[b"SAMP"])]
+        sound = dict(soundx.chunks(sample, 4))
+        scripts = (parts.get(b"PTCH", b""), parts.get(b"VLUM", b""))
+        instruments.append(soundx.Instrument(*scripts, sound[b"VHDR"], sound[b"BODY"]))
+    return soundx.Song(score.tempo, score.tracks, instruments)
 
 
-def build_module(game: Game, files: dict[str, bytes]) -> bytes:
-    """Return a custom module that plays the game's songs as subsongs from 1 up."""
-    count = len(game.songs)
-    asm = Assembler()
-    version = f"{game.title} (Amiga, {game.year}), Westwood custom module"
-    add_header(asm, version, count)
-    add_setup(asm, FRAME)
-    _add_player_functions(asm)
-    _add_interrupt(asm)
-    _add_device(asm)
-    _add_begin_io(asm)
-    _add_audio_interrupts(asm)
-    asm.label("songs")
-    asm.words(*(f"start{i}" for i in range(count)))
-    asm.label("ended")
-    asm.words(0)
-    add_servers(asm, [f"audio{i}" for i in range(4)])
-    add_texts(asm, "Westwood SMUS", game.title, game.author)
-    _add_replayer(asm, game, files[game.program])
-    forms = {
-        name: [form for _, form in chunks(unpack(files[name]))]
-        for name in {name for song in game.songs for name in song.files}
-    }
-    sounds = _Sounds(asm)
-    for i, song in enumerate(game.songs):
-        loaded = {}
-        for form in (form for name in song.files for form in forms[name]):
-            name = _name(dict(chunks(form, 4))[b"NAME"])
-            loaded.setdefault((form[:4], name), form)
-        _add_song(asm, i, loaded[b"SMUS", f"{song.name}.smus"], sounds, loaded)
-    _add_work_area(asm)
-    return asm.executable(CHIP_MEMORY)
-
-
-def _add_player_functions(asm: Assembler) -> None:
-    """Add what DeliTracker calls with a5 pointing at its globals."""
-    asm.label("init_sound")
-    asm.words(*SAVE, JSR, "silence", 0x4279, "ended")
-    asm.words(0x302D, 44, 0x5340, 0xE548)  # (dtg_SndNum - 1) * 4
-    asm.words(0x41F9, "songs", 0x2070, 0x0000)  # a0: the song as it starts
-    asm.words(0x43F9, "state", 0x303C, WORK_BYTES // 2 - 1)
-    asm.label("copy")
-    asm.words(0x32D8, 0x51C8, 0xFFFC)
-    asm.words(*RESTORE, RTS)
-
-    asm.label("end_sound")
-    asm.words(*SAVE, JSR, "silence", *RESTORE, RTS)
-
-    asm.label("silence")
-    asm.words(0x41F9, 0x00DF, 0xF000, 0x7000)
-    asm.words(0x317C, 0x0780, 0x009A, 0x317C, 0x000F, 0x0096)
-    for volume in (0xA8, 0xB8, 0xC8, 0xD8):
-        asm.words(0x3140, volume)
-    for i in range(4):
-        asm.words(0x33C0, f"channel{i}.state")
-    asm.words(RTS)
-
-
-def _add_interrupt(asm: Assembler) -> None:
-    asm.label("interrupt")
-    asm.words(*SAVE, 0x43F9, "state", 0x4DF9, "device", JSR, "tick")
-    asm.words(0x4A79, "ended")
-    asm.branch(BNE, "tick_done")
-    # The song is over when it has no tracks left and no note still sounds.
-    asm.words(0x41F9, "state", 0x2028, PLAYING)
-    for offset in (NEW_NOTES, *range(VOICES, VOICES + 16, 4)):
-        asm.words(0x80A8, offset)
-    asm.branch(BNE, "tick_done")
-    asm.words(0x33FC, 1, "ended")
-    asm.words(0x206D, 92, CALL_A0)  # dtg_SongEnd
-    asm.label("tick_done")
-    asm.words(*RESTORE, RTS)
-
-
-def _add_device(asm: Assembler) -> None:
-    """Add what the replayer needs of exec.library and audio.device.
-
-    UADE has neither. A note is two writes: the start of its sample once, then
-    the loop forever. The first plays at once, the other waits for it to end.
-    """
-    asm.words(JMP, "get_message")
-    asm.blob(bytes(GET_MESSAGE - BEGIN_IO - 6))
-    asm.words(JMP, "begin_io")
-    asm.blob(bytes(BEGIN_IO - 6))
-    asm.label("device")
-
-    # One request will do, as it is used up before the next is fetched.
-    asm.label("get_message")
-    asm.words(0x203C, "request", RTS)
-    asm.label("request")
-    asm.words(*[0] * 10, "device", *[0] * 22)
-
-
-def _add_begin_io(asm: Assembler) -> None:
-    asm.label("begin_io")  # a1: request
-    asm.words(0x48E7, 0x2020)  # movem.l d2/a2,-(sp)
-    asm.words(0x3029, 0x1A, 0x3400)  # d2: channel's bit
-    asm.words(0x41F9, "channels")
-    asm.label("find_channel")
-    asm.words(0xE248)
-    asm.branch(0x6500, "found_channel")
-    asm.words(0x41E8, CHANNEL_BYTES)
-    asm.branch(BRA, "find_channel")
-    asm.label("found_channel")  # a0: channel, a2: its registers
-    asm.words(0x2450, 0x3029, 0x1C, 0x0C40, FINISH)
-    asm.branch(BEQ, "finish")
-    asm.words(0x0C40, PER_VOL)
-    asm.branch(BEQ, "set_per_vol")
-
-    asm.words(0x0C68, STARTED, 14)
-    asm.branch(BEQ, "write_loop")
-    asm.words(0x24A9, 0x22, 0x2029, 0x26, 0xE288, 0x3540, 4)
-    asm.words(0x2569, 0x2A, 6, 0x3169, 0x2A, 16)  # period and volume
-    asm.words(0x317C, STARTED, 14)
-    asm.words(0x3002, 0xEF48, 0x33C0, 0x00DF, 0xF09C)  # forget old interrupts
-    asm.words(0x0042, 0x8200, 0x33C2, 0x00DF, 0xF096)
-    asm.branch(BRA, "io_done")
-
-    asm.label("set_per_vol")
-    asm.words(0x2569, 0x2A, 6, 0x3169, 0x2A, 16)
-    asm.branch(BRA, "io_done")
-
-    asm.label("write_loop")
-    asm.words(0x2169, 0x22, 4, 0x2029, 0x26, 0xE288, 0x3140, 8)
-    asm.words(0x2169, 0x2A, 10)
-    asm.words(0xEF4A, 0x0042, 0x8000, 0x33C2, 0x00DF, 0xF09A)
-    asm.branch(BRA, "io_done")
-
-    # Drops the loop too: here most notes end before their loop begins.
-    asm.label("finish")
-    asm.words(0x4268, 14, 0x33C2, 0x00DF, 0xF096)
-    asm.words(0xEF4A, 0x33C2, 0x00DF, 0xF09A)
-    # The channel still plays up to four samples. A new note must wait for that,
-    # or it won't start. A line lasts 227 of the clocks that periods count.
-    asm.words(0x7400, 0x3428, 16, 0x84FC, 227 // 4, 0x5242)
-    asm.label("next_line")
-    asm.words(0x1039, 0x00DF, 0xF006)
-    asm.label("same_line")
-    asm.words(0xB039, 0x00DF, 0xF006)
-    asm.branch(BEQ, "same_line")
-    asm.words(0x51CA, 0xFFF0)  # to next_line
-    asm.label("io_done")
-    asm.words(0x4CDF, 0x0404, RTS)
-
-
-def _add_audio_interrupts(asm: Assembler) -> None:
-    """Add the switch from a sample's start to its loop, as the device does it."""
-    for i in range(4):
-        asm.label(f"audio{i}")
-        asm.words(0x43F9, f"channel{i}", 0x323C, 0x80 << i)
-        asm.words(JMP, "audio")
-    asm.label("audio")
-    asm.words(0x33C1, 0x00DF, 0xF09C, 0x2051)
-    asm.words(0x0C69, STARTED, 14)
-    asm.branch(BNE, "loop_begins")
-    asm.words(0x337C, NEXT_IS_LOOP, 14)
-    asm.words(0x20A9, 4, 0x3169, 8, 4, RTS)
-    asm.label("loop_begins")
-    asm.words(0x33C1, 0x00DF, 0xF09A)
-    asm.words(0x0C69, NEXT_IS_LOOP, 14)
-    asm.branch(BNE, "audio_done")
-    asm.words(0x337C, LOOPING, 14)
-    # This undoes any fade so far; the next tick resumes it.
-    asm.words(0x2169, 10, 6)
-    asm.label("audio_done")
-    asm.words(RTS)
-    asm.label("channels")
-    for i in range(4):
-        asm.label(f"channel{i}")
-        asm.words(0x00DF, 0xF0A0 + 16 * i, *[0] * 5)
-        asm.label(f"channel{i}.state")
-        asm.words(IDLE, 0)
-
-
-def _add_replayer(asm: Assembler, game: Game, program: bytes) -> None:
+def _read_replayer(game: Game, program: bytes) -> soundx.Replayer:
     image, pointers = load_executable(program, 0)
     if any(at in part for at in pointers for part in game.tick):
         raise GameError("replayer isn't where it should be")
-    asm.label("tick")
-    code = b"".join(bytes(image[part.start : part.stop]) for part in game.tick)
-    first, *rest = code.split(LOAD_EXEC)
-    asm.blob(first)
-    for part in rest:
-        asm.words(0x4DF9, "device")  # lea device,a6
-        asm.blob(part)
-    for name, table in (("frequencies", game.frequencies), ("lengths", game.lengths)):
-        asm.label(name)
-        asm.blob(image[table.start : table.stop])
-
-
-class _Sounds:
-    """Adds sounds as the game lays them out in memory, each only once.
-
-    Scenes have different sounds under the same name, so labels are numbered.
-    """
-
-    def __init__(self, asm: Assembler) -> None:
-        self._asm = asm
-        self._labels: dict[tuple[bytes, ...], str] = {}
-
-    def add_instrument(self, name: str, loaded: Loaded) -> str:
-        """Add an instrument and its sample; return its label."""
-        form = loaded[b"INST", name]
-        parts = dict(chunks(form, 4))
-        body = loaded[b"8SVX", _name(parts[b"SAMP"])]
-        sample = self._add_sample(body)
-        if (form, body) in self._labels:
-            return self._labels[form, body]
-        asm, label = self._asm, f"instrument{len(self._labels)}"
-        self._labels[form, body] = label
-        asm.label(label)
-        _add_node(asm, f"{label}.voice", INSTRUMENT_NODE)
-        asm.label(f"{label}.voice")
-        scripts = {tag: parts[tag] for tag in (b"PTCH", b"VLUM") if tag in parts}
-        for tag in (b"PTCH", b"VLUM"):
-            asm.words(*([f"{label}.{tag}"] if tag in scripts else [0, 0]))
-        asm.words(sample, *[0] * 6)
-        for tag, script in scripts.items():
-            asm.label(f"{label}.{tag}")
-            asm.blob(script)
-            asm.align(2)
-        return label
-
-    def _add_sample(self, form: bytes) -> str:
-        if (form,) in self._labels:
-            return self._labels[(form,)]
-        asm, label = self._asm, f"sample{len(self._labels)}"
-        self._labels[(form,)] = label
-        parts = dict(chunks(form, 4))
-        attack, loop = struct.unpack_from(">2I", parts[b"VHDR"])
-        if not attack or not loop:
-            raise GameError(f"sample {_name(parts[b'NAME'])} doesn't loop")
-        asm.label(label)
-        asm.blob(parts[b"VHDR"])
-        asm.words(*divmod(len(parts[b"BODY"]), 0x10000), f"{label}.body")
-        asm.label(f"{label}.body")
-        asm.blob(parts[b"BODY"])
-        asm.align(2)
-        return label
-
-
-def _name(text: bytes) -> str:
-    """Return a name from a file; their case varies."""
-    return text.split(b"\0")[0].decode("latin1").lower()
-
-
-def _add_node(asm: Assembler, content: str, kind: int) -> None:
-    asm.words(0, 0, 0, content, 0, 0, kind << 8)
-
-
-def _add_song(
-    asm: Assembler, number: int, score: bytes, sounds: _Sounds, loaded: Loaded
-) -> None:
-    """Add a song as the game has it in memory when it starts.
-
-    Playing changes all of this, so it runs from a copy that the pointers expect.
-    """
-    parts = list(chunks(score, 4))
-    tracks = [part for tag, part in parts if tag == b"TRAK"]
-    instruments = [
-        sounds.add_instrument(_name(part[4:]), loaded)
-        for tag, part in parts
-        if tag == b"INS1"
-    ]
-    (tempo,) = struct.unpack_from(">H", dict(parts)[b"SHDR"])
-    if len(tracks) > TRACKS:
-        raise GameError("song has too many tracks")
-
-    fields = {
-        CLOCK_STEP: (0, tempo // TEMPO_PER_STEP),
-        FREE_REQUESTS: ("request",),
-        PLAYING: ("node",),
-        FREQUENCIES_POINTER: ("frequencies",),
-        LENGTHS_POINTER: ("lengths",),
-    }
-    asm.label(f"start{number}")
-    at = 0
-    for offset, words in fields.items():
-        asm.blob(bytes(offset - at))
-        asm.words(*words)
-        at = offset + 4
-    asm.blob(bytes(STATE_BYTES - at))
-
-    _add_node(asm, "song", SONG_NODE)
-    asm.words(len(tracks), len(instruments))
-    asm.words(*(f"track{i}" for i in range(len(tracks))))
-    asm.blob(bytes(4 * (TRACK_SLOTS - len(tracks))))
-    asm.words(*instruments)
-    asm.blob(bytes(4 * (INSTRUMENT_SLOTS - len(instruments))))
-    # As in the game, the song ends with its last track, whatever the others do.
-    asm.words(FULL_VOLUME, tempo // TEMPO_PER_STEP, 1 << len(tracks) - 1 << 8)
-    for i in range(len(tracks)):
-        notes = f"notes{number}.{i}"
-        asm.words(0, 0, instruments[0], 0x8000, notes, notes, f"{notes}.end")
-    asm.blob(bytes(TRACK_BYTES * (TRACKS - len(tracks))))
-    for i, track in enumerate(tracks):
-        asm.label(f"notes{number}.{i}")
-        asm.blob(track)
-        asm.label(f"notes{number}.{i}.end")
-
-
-def _add_work_area(asm: Assembler) -> None:
-    sizes = {"state": STATE_BYTES, "node": NODE_BYTES, "song": SONG_BYTES}
-    sizes |= {f"track{i}": TRACK_BYTES for i in range(TRACKS)}
-    for name, size in sizes.items():
-        asm.label(name)
-        asm.blob(bytes(size))
+    tick = b"".join(bytes(image[part.start : part.stop]) for part in game.tick)
+    tables = (bytes(image[x.start : x.stop]) for x in (game.frequencies, game.lengths))
+    return soundx.Replayer(tick, *tables, 16, ends_with_last_track=True)
 
 
 def _is_release(files: dict[str, bytes], game: Game) -> bool:
@@ -574,7 +242,13 @@ def main() -> None:
         game = next((game for game in GAMES if _is_release(files, game)), None)
         if not game:
             raise GameError("not an English release of Eye of the Beholder I or II")
-        module = build_module(game, files)
+        module = soundx.build_module(
+            game.title,
+            game.year,
+            game.author,
+            _read_replayer(game, files[game.program]),
+            [_read_song(_load(files, song.files), song.name) for song in game.songs],
+        )
     except (GameError, OSError, zipfile.BadZipFile, zlib.error) as e:
         sys.exit(f"{source}: {e}")
     except (IndexError, KeyError, struct.error) as e:
