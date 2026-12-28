@@ -27,7 +27,8 @@
 # SOFTWARE.
 """Rip the music of Time Race for the Amiga.
 
-usage: mktimerace.py SOURCE OUTDIR    (Python 3.10 or newer, needs amigadisk.py)
+usage: mktimerace.py SOURCE OUTDIR    (Python 3.10 or newer, needs amigadisk.py
+                                       and smus.py)
 
 SOURCE is the SPS zip (2420); the music is on both disks. OUTDIR gets the songs as
 snx.* and an Instruments folder, as UADE and EaglePlayer want them.
@@ -47,25 +48,30 @@ from collections.abc import Iterator
 from dataclasses import dataclass
 from pathlib import Path
 
-from amigadisk import GameError, adf_files, read_disks, u32
+from amigadisk import GameError, adf_files, read_disks
+from smus import (
+    CLOCK,
+    FULL,
+    INSTRUMENT,
+    REST,
+    SET_INSTRUMENT,
+    SET_VOLUME,
+    WAIT,
+    chunk,
+    read_score,
+    to_aiff,
+    to_ticks,
+    write_snx,
+)
 
 INDEX = "mus.tab"  # lists the instruments
 SAMPLES = ("mus.dat", "mus2.dat")
 RECORD = struct.Struct(">38s7I")
 DELTAS = (-34, -21, -13, -8, -5, -3, -2, -1, 0, 1, 2, 3, 5, 8, 13, 21)
-VOICES = 4  # the game ignores any more
-REST, INSTRUMENT, VOLUME = 0x80, 0x81, 0x84  # score events; lower ones are notes
+VOLUME = 0x84  # a score event
 FALLBACK = 4  # the octave played when an instrument lacks the one asked for
 MAX_RESTS = 3  # the game holds a note through this many rests
-NTSC_CLOCK = 3579545  # what the replayer reckons with
 PERIOD = 427  # of the lowest note in each octave
-
-# Replayer events: a wait, or a byte pair
-WAIT = 0xC000
-SET_INSTRUMENT, SET_VOLUME = 0x80, 0x81
-END = b"\xff\xff"
-FULL = 127
-TICKS = (96, 48, 24, 12, 6)  # from whole note to sixteenth
 MAX_TEMPO = 500  # plenty to round to
 SLOWDOWN = 1.0175  # the game reckons in samples, and rounds their rate
 
@@ -102,57 +108,6 @@ def read_samples(files: dict[str, bytes]) -> Samples:
         name = raw.split(b"\0")[0].decode("latin1").lower()
         samples[name][octave] = Sample(attack, loop, unpack(data) if packed else data)
     return samples
-
-
-def chunk(tag: bytes, data: bytes) -> bytes:
-    return tag + struct.pack(">I", len(data)) + data + bytes(len(data) % 2)
-
-
-def to_aiff(sample: Sample, octave: int) -> bytes:
-    """Return a sample as AIFF, for the twelve notes of an octave."""
-    rate = round(NTSC_CLOCK / PERIOD)
-    shift = 16 - rate.bit_length()
-    rate80 = struct.pack(">HHHI", 0x400E - shift, rate << shift, 0, 0)
-    low = 12 * (octave + 1)
-    frames = len(sample.data)
-    loop = (1, 1, 2) if sample.loop else (0, 0, 0)
-    marks = ((1, sample.attack), (2, frames))
-    body = chunk(b"COMM", struct.pack(">HIH", 1, frames, 8) + rate80)
-    body += chunk(
-        b"MARK",
-        struct.pack(">H", 2) + b"".join(struct.pack(">HIH", *m, 0) for m in marks),
-    )
-    body += chunk(
-        b"INST",
-        struct.pack(">6Bh6H", low, 0, low, low + 11, 1, FULL, 0, *loop, 0, 0, 0),
-    )
-    body += chunk(b"SSND", bytes(8) + sample.data)
-    return chunk(b"FORM", b"AIFF" + body)
-
-
-def read_score(score: bytes) -> tuple[int, dict[int, str], list[bytes]]:
-    """Return a score's tempo, its instruments by number, and its voices."""
-    if score[:4] != b"FORM" or score[8:12] != b"SMUS":
-        raise GameError("not a score")
-    tempo, names, voices = 0, {}, []
-    p = 12
-    while p + 8 <= len(score):
-        tag, size = score[p : p + 4], u32(score, p + 4)
-        data = score[p + 8 : p + 8 + size]
-        if tag == b"SHDR":
-            tempo = struct.unpack_from(">H", data)[0]  # quarter notes in 128 minutes
-        elif tag == b"INS1":
-            names[data[0]] = data[4:].split(b"\0")[0].decode("latin1").lower()
-        elif tag == b"TRAK":
-            voices.append(data)
-        p += 8 + size + size % 2
-    return tempo, names, voices[:VOICES]
-
-
-def to_ticks(length: int) -> int:
-    """Return the ticks of a note length, at 24 to the quarter note."""
-    ticks = TICKS[length & 7]
-    return ticks * 3 // 2 if length & 8 else ticks
 
 
 def convert(voice: bytes, scale: int) -> Iterator[bytes]:
@@ -206,21 +161,12 @@ def rip(files: dict[str, bytes]) -> dict[str, bytes]:
             octaves[name].add(octave)
         # The replayer takes whole numbers for tempo, so let it tick faster.
         scale = max(1, MAX_TEMPO * 128 // tempo)
-        # It numbers the instruments in the order named, without gaps.
-        numbers = [names.get(i, names[min(names)]) for i in range(max(names) + 1)]
-        tracks = [
-            bytes((SET_INSTRUMENT, min(names))) + b"".join(convert(voice, scale)) + END
-            for voice in voices
-        ]
-        tracks += [END] * (VOICES - len(tracks))
-        out[f"snx.{file.removesuffix('.smus')}"] = (
-            struct.pack(">4I", *map(len, tracks))
-            + struct.pack(">HH", 0xFF, round(tempo * scale / 128 / SLOWDOWN))
-            + b"".join(tracks)
-            + b"".join(name.encode("latin1") + b"\0" for name in numbers)
-            + b"\0"
+        out[f"snx.{file.removesuffix('.smus')}"] = write_snx(
+            round(tempo * scale / 128 / SLOWDOWN),
+            [b"".join(convert(voice, scale)) for voice in voices],
+            names,
         )
-        for name in numbers:
+        for name in names.values():
             octaves[name]  # the replayer wants the file even if no note does
     if not out:
         raise GameError("no songs found")
@@ -228,10 +174,13 @@ def rip(files: dict[str, bytes]) -> dict[str, bytes]:
         if name not in samples:
             raise GameError(f"missing instrument: {name}")
         have = samples[name]
-        forms = [
-            to_aiff(have.get(octave, have[FALLBACK]), octave)
-            for octave in sorted(wanted or {FALLBACK})
-        ]
+        forms = []
+        for octave in sorted(wanted or {FALLBACK}):
+            sample = have.get(octave, have[FALLBACK])
+            low = 12 * (octave + 1)
+            notes = range(low, low + 12)
+            rate = round(CLOCK / PERIOD)
+            forms.append(to_aiff(sample.data, sample.attack, rate, notes, low))
         data = (
             forms[0] if len(forms) == 1 else chunk(b"LIST", b"AIFF" + b"".join(forms))
         )

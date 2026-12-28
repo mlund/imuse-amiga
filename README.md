@@ -9,6 +9,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Indiana Jones and the Fate of Atlantis | English 1.06 (SPS 0851), French (SPS 1639) | 36 | `mkimuse.py` |
 | It Came from the Desert | SPS 0014; same music in Antheads (SPS 0262) | 17 | `mkdesert.py` |
 | Lords of the Rising Sun | US (SPS 1779), Mirrorsoft (SPS 0133) | 19 | `mklords.py` |
+| P.O.W. | SPS 0080 | 1 | `mkpow.py` |
 | Rise of the Dragon | English (SPS 1793), German (SPS 2938) | 59 | `mkdragon.py` |
 | Spider-Man and Captain America in Dr. Doom's Revenge! | US (SPS 1496) | 2 | `mksonix.py` |
 | Spot: The Computer Game | SPS 1558 | 31 | `mksonix.py` |
@@ -20,8 +21,8 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 
 ## Usage
 
-Clone the repo; the scripts share `amigadisk.py`, `amigahunk.py`, `bolt.py` and
-`sonix.py`. They need only Python 3.10 or newer.
+Clone the repo; the scripts share `amigadisk.py`, `amigahunk.py`, `bolt.py`,
+`smus.py` and `sonix.py`. They need only Python 3.10 or newer.
 
 ### iMUSE: Monkey Island 2, Fate of Atlantis
 
@@ -124,6 +125,19 @@ uade123 TimeRace/snx.gene
 - The songs were written in Sonix, but the game has a player of its own that holds notes
   through rests. The script converts songs and instruments to sound that way in Sonix.
 - Scratchy drums are the game's own; its sample packing is lossy.
+
+### Sonix: P.O.W.
+
+```sh
+python3 mkpow.py P.O.W.zip POW
+uade123 POW/snx.pow
+```
+
+- The source is the SPS zip. The game has a single song, by Mark Shaughnessy.
+- The output is the song and an `Instruments` folder; keep them together.
+- The song was written in Sonix, but the game has its own player and plain samples. The
+  script converts both to sound that way in Sonix.
+- It plays at the speed of an NTSC Amiga; on a PAL one the game is 17% slower.
 
 ### Cinemaware: The Three Stooges
 

@@ -9,6 +9,7 @@ __pycache__/
 CUST.*
 tiny.*
 smus.*
+!smus.py
 snx.*
 *.instr
 *.ss
