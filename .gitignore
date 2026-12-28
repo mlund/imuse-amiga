@@ -11,6 +11,7 @@ tiny.*
 smus.*
 !smus.py
 snx.*
+dw.*
 *.instr
 *.ss
 *.wav

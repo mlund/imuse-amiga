@@ -9,6 +9,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Indiana Jones and the Fate of Atlantis | English 1.06 (SPS 0851), French (SPS 1639) | 36 | `mkimuse.py` |
 | Capone | SPS 2359 | 1 | `mkactionware.py` |
 | Creature | SPS 0846 | 1 | `mkactionware.py` |
+| First Person Pinball | SPS 0418 | 4 | `mkpinball.py` |
 | It Came from the Desert | SPS 0014; same music in Antheads (SPS 0262) | 17 | `mkdesert.py` |
 | Lords of the Rising Sun | US (SPS 1779), Mirrorsoft (SPS 0133) | 19 | `mklords.py` |
 | Moonwalker | SPS 0875 | 3 | `mkmoonwalker.py` |
@@ -167,6 +168,17 @@ uade123 CUST.ThreeStooges
 - The source is the SPS zip or its Reel 1 `.ipf`.
 - The output is one module with the game's own music code, without speech and effects.
 - It plays at the speed of an NTSC Amiga.
+
+### David Whittaker: First Person Pinball
+
+```sh
+python3 mkpinball.py "First Person Pinball.zip" Pinball
+uade123 Pinball/dw.pinball
+```
+
+- The source is the SPS zip.
+- The output is one file with four songs, copied unchanged from the disk. The game plays
+  them at less than half the volume.
 
 ## Development
 
