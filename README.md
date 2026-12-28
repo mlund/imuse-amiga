@@ -10,8 +10,11 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | It Came from the Desert | SPS 0014; same music in Antheads (SPS 0262) | 17 | `mkdesert.py` |
 | Lords of the Rising Sun | US (SPS 1779), Mirrorsoft (SPS 0133) | 19 | `mklords.py` |
 | Rise of the Dragon | English (SPS 1793), German (SPS 2938) | 59 | `mkdragon.py` |
+| Spider-Man and Captain America in Dr. Doom's Revenge! | US (SPS 1496) | 2 | `mksonix.py` |
+| Spot: The Computer Game | SPS 1558 | 31 | `mksonix.py` |
 | The Games: Winter Edition | SPS 2892, 2893 | 31 | `mkwinter.py` |
 | The Three Stooges | US (SPS 0740) | 13 | `mkstooges.py` |
+| The Twilight Zone | US (SPS 1486) | 1 | `mksonix.py` |
 | TV Sports: Basketball | Mirrorsoft (SPS 2122) | 1 | `mkbasketball.py` |
 
 ## Usage
@@ -92,6 +95,20 @@ uade123 TVSportsBasketball/tiny.theme
 
 - The source is the SPS zip or its Reel 2 `.ipf`; the game has only this song.
 - Keep the song next to the `Instruments` folder.
+
+### Sonix: Spot, Dr. Doom's Revenge, The Twilight Zone
+
+```sh
+python3 mksonix.py "Spot - The Computer Game.zip" SpotTheComputerGame
+uade123 SpotTheComputerGame/smus.spotplay
+```
+
+- The source is the SPS zip. These games keep songs and instruments as plain files, so
+  the script may work for others that do.
+- The output is a file per song, under the game's own names. Keep them next to the
+  `Instruments` folder.
+- Most of Spot's songs are jingles of a few seconds. Nine lack settings that UADE needs;
+  the script adds those the game falls back on.
 
 ### Cinemaware: The Three Stooges
 

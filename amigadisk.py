@@ -33,6 +33,9 @@ if sys.version_info < (3, 10):
     sys.exit("This script needs Python 3.10 or newer")
 
 
+FOLDER = 2  # kind of header
+
+
 class GameError(Exception):
     """The source is damaged, incomplete or not a supported release."""
 
@@ -172,6 +175,14 @@ def adf_folder(adf: bytes, folder: str) -> dict[str, bytes]:
         if name == folder:
             return dict(adf_files(adf, u32(header, 4)))
     return {}
+
+
+def adf_tree(adf: bytes, directory: int = OFS_ROOT) -> Iterator[tuple[str, bytes]]:
+    """Yield the files in a directory and all below it, by lower-case name."""
+    yield from adf_files(adf, directory)
+    for _, header in adf_headers(adf, directory):
+        if u32(header, 508) == FOLDER:
+            yield from adf_tree(adf, u32(header, 4))
 
 
 def read_reel(source: Path, protected: bool = False, reel: int = 1) -> bytes:
