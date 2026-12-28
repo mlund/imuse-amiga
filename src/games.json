@@ -419,5 +419,26 @@
       "Plays at NTSC speed.",
       "The songs carry their names from the disk."
     ]
+  },
+  "buckrogers": {
+    "title": "Buck Rogers: Countdown to Doomsday",
+    "author": [
+      "Tom Wahl"
+    ],
+    "author_source": "credits in the program",
+    "year": 1991,
+    "developer": "SSI",
+    "publisher": "SSI",
+    "platform": "Amiga",
+    "format": "SMUS, as a DeliTracker custom module",
+    "sps": [
+      "1994",
+      "0445"
+    ],
+    "notes": [
+      "Without effects.",
+      "Plays at NTSC speed.",
+      "The songs are named after where the story plays them."
+    ]
   }
 }

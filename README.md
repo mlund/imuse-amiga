@@ -12,8 +12,9 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Creature | SPS 0846 | 1 | `mkactionware.py` |
 | Eye of the Beholder | English (SPS 0116) | 3 | `mkbeholder.py` |
 | Eye of the Beholder II | English (SPS 0834) | 39 | `mkbeholder.py` |
-| Champions of Krynn | English (SPS 0986) | 1 | `mkkrynn.py` |
-| Death Knights of Krynn | English (SPS 0987) | 7 | `mkkrynn.py` |
+| Champions of Krynn | English (SPS 0986) | 1 | `mkssi.py` |
+| Death Knights of Krynn | English (SPS 0987) | 7 | `mkssi.py` |
+| Buck Rogers: Countdown to Doomsday | English (SPS 1994), German (SPS 0445) | 7 | `mkssi.py` |
 | First Person Pinball | SPS 0418 | 4 | `mkpinball.py` |
 | It Came from the Desert | SPS 0014; same music in Antheads (SPS 0262) | 17 | `mkdesert.py` |
 | Lords of the Rising Sun | US (SPS 1779), Mirrorsoft (SPS 0133) | 19 | `mklords.py` |
@@ -206,11 +207,12 @@ uade123 rips/CUST.EyeOfTheBeholder
   also has an ending tune that it never plays; that one is left out, as its timpani
   sample is blank on the disks.
 
-### SSI: Champions of Krynn and Death Knights of Krynn
+### SSI: Krynn games and Buck Rogers
 
 ```sh
-python3 src/mkkrynn.py "Champions of Krynn.zip" rips/CUST.ChampionsOfKrynn
-python3 src/mkkrynn.py "Death Knights of Krynn.zip" rips/CUST.DeathKnightsOfKrynn
+python3 src/mkssi.py "Champions of Krynn.zip" rips/CUST.ChampionsOfKrynn
+python3 src/mkssi.py "Death Knights of Krynn.zip" rips/CUST.DeathKnightsOfKrynn
+python3 src/mkssi.py "Buck Rogers.zip" rips/CUST.BuckRogers
 uade123 rips/CUST.ChampionsOfKrynn
 ```
 
@@ -220,6 +222,8 @@ uade123 rips/CUST.ChampionsOfKrynn
 - It plays at the speed of an NTSC Amiga, as the replayer assumes.
 - A few of the lowest notes in Champions of Krynn are only clicks. The game has the same
   fault.
+- The songs in Buck Rogers are named after where the story plays them. Its files `x6`
+  and `x8` repeat other songs and `x9` lacks its instrument, so they are left out.
 
 ### David Whittaker: First Person Pinball
 

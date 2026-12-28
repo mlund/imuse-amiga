@@ -25,12 +25,13 @@
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
-"""Build a DeliTracker/UADE custom module from a Krynn game by SSI for the Amiga.
+"""Build a DeliTracker/UADE custom module from a role-playing game by SSI for the Amiga.
 
-usage: mkkrynn.py SOURCE OUTFILE    (Python 3.10 or newer)
+usage: mkssi.py SOURCE OUTFILE    (Python 3.10 or newer)
 
-SOURCE is the SPS zip of Champions of Krynn (0986) or Death Knights of Krynn
-(0987). Other releases are refused, as the replayer's address differs.
+SOURCE is the SPS zip of Champions of Krynn (0986), Death Knights of Krynn (0987),
+or Buck Rogers: Countdown to Doomsday (1994, or 0445 in German). Other releases are
+refused, as the replayer's address differs.
 
 The replayer is SSI's own code, lifted from the game. The licence above covers
 this script, not the module it builds.
@@ -52,14 +53,45 @@ from gameinfo import write_info
 from imploder import explode
 
 
+def _i16(data: bytes, at: int) -> int:
+    return struct.unpack_from(">h", data, at)[0]
+
+
+def _load_huffman(packed: bytes, base: int) -> tuple[bytearray, dict[int, int]]:
+    """Load a program that the game's installer unpacks: Huffman codes for words."""
+    size, tree, words = struct.unpack_from(">3I", packed)
+    longs = struct.iter_unpack(">I", packed[12:tree])
+    bits = (long >> n & 1 for (long,) in longs for n in range(31, -1, -1))
+
+    def read(count: int) -> bytes:
+        found = b""
+        while len(found) < count:
+            at = tree
+            while step := _i16(packed, at):
+                at += 2 + step * next(bits)
+            leaf = _i16(packed, at + 2)  # a byte if negative, else where its word is
+            at = words + leaf
+            found += packed[at : at + 2] if leaf >= 0 else bytes([leaf & 0xFF])
+        return found
+
+    parts = []
+    left = size
+    while left > 0:
+        repeats, value = read(2)
+        part = bytes([value]) * (2 * repeats) if repeats else read(2 * value)
+        parts.append(part)
+        left -= len(part)
+    return load_executable(b"".join(parts), base)
+
+
 class Game(NamedTuple):
     id: str  # in games.json
     title: str
     year: int
     author: str
-    sha256: str  # of the program
     load: Callable[[bytes, int], tuple[bytearray, dict[int, int]]]
-    tick: int  # where the replayer starts, with the program's hunks from 0
+    ticks: dict[str, int]  # where the replayer starts, by the program's SHA-256
+    tick_bytes: int
     songs: dict[str, str]  # file and scene
 
 
@@ -69,9 +101,11 @@ GAMES = [
         title="Champions of Krynn",
         year=1990,
         author="John Halbleib",
-        sha256="a4e922a1d17686bed2bc6e7d72ab6f6b534348a4bbd6c1ac526e54fb61038803",
         load=load_executable,
-        tick=0x5C98E,
+        ticks={
+            "a4e922a1d17686bed2bc6e7d72ab6f6b534348a4bbd6c1ac526e54fb61038803": 0x5C98E
+        },
+        tick_bytes=0x75A,
         songs={"krynn": "title"},
     ),
     Game(
@@ -79,9 +113,11 @@ GAMES = [
         title="Death Knights of Krynn",
         year=1991,
         author="George Sanger & Dave Govett",
-        sha256="9c9d60837c954fb2c324df6703bbad59dcf360c5647a7c2b8ee09a82a80b263a",
         load=explode,
-        tick=0x56A7A,
+        ticks={
+            "9c9d60837c954fb2c324df6703bbad59dcf360c5647a7c2b8ee09a82a80b263a": 0x56A7A
+        },
+        tick_bytes=0x75A,
         songs={
             "krynn.smu": "title",
             "action.smu": "action",
@@ -92,8 +128,30 @@ GAMES = [
             "victory.smu": "victory",
         },
     ),
+    Game(
+        id="buckrogers",
+        title="Buck Rogers: Countdown to Doomsday",
+        year=1991,
+        author="Tom Wahl",
+        load=_load_huffman,
+        ticks={
+            "34b15bf97d5ac6f788a5913be3d64ed1d03b8a19b059247042b3d7a9cf12da59": 0x4C70A,
+            "67e08f60804ce871b966b04183050ac5c43f0f358f38deb30031e09fb158a365": 0x4C95E,
+        },
+        tick_bytes=0x776,
+        # Named after where the story plays them. x6 and x8 repeat x4 and x7, and x9
+        # lacks its instrument.
+        songs={
+            "x0": "title",
+            "x1": "danger",
+            "x2": "monsters",
+            "x3": "plight",
+            "x4": "triumph",
+            "x5": "success",
+            "x7": "arrival",
+        },
+    ),
 ]
-TICK_BYTES = 0x75A
 FREQUENCY_BYTES, LENGTH_BYTES = 0x200, 0x80  # in the file "periodtable"
 INSTRUMENT_SLOTS = 8
 
@@ -125,14 +183,14 @@ class _Sounds:
         return soundx.Instrument(*scripts, sample[b"VHDR"], sample[b"BODY"])
 
 
-def _read_replayer(game: Game, files: dict[str, bytes]) -> soundx.Replayer:
+def _read_replayer(game: Game, start: int, files: dict[str, bytes]) -> soundx.Replayer:
     image, pointers = game.load(files["game"], 0)
-    end = game.tick + TICK_BYTES
-    if any(game.tick <= at < end for at in pointers):
+    end = start + game.tick_bytes
+    if any(start <= at < end for at in pointers):
         raise GameError("replayer isn't where it should be")
     tables = files["periodtable"]
     return soundx.Replayer(
-        tick=bytes(image[game.tick : end]),
+        tick=bytes(image[start:end]),
         frequencies=tables[:FREQUENCY_BYTES],
         lengths=tables[FREQUENCY_BYTES : FREQUENCY_BYTES + LENGTH_BYTES],
         instrument_slots=INSTRUMENT_SLOTS,
@@ -155,15 +213,15 @@ def main() -> None:
             name: data for adf in read_disks(source) for name, data in adf_tree(adf)
         }
         digest = hashlib.sha256(files.get("game", b"")).hexdigest()
-        game = next((game for game in GAMES if game.sha256 == digest), None)
+        game = next((game for game in GAMES if digest in game.ticks), None)
         if not game:
-            raise GameError("not a known release of a Krynn game")
+            raise GameError("not a known release of these games")
         sounds = _Sounds(files)
         module = soundx.build_module(
             game.title,
             game.year,
             game.author,
-            _read_replayer(game, files),
+            _read_replayer(game, game.ticks[digest], files),
             [_read_song(sounds, name) for name in game.songs],
         )
     except (GameError, OSError, zipfile.BadZipFile, zlib.error) as e:
