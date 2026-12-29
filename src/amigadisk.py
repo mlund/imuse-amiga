@@ -73,32 +73,37 @@ def _ipf_records(ipf: bytes) -> Iterator[tuple[bytes, bytes, bytes]]:
         yield tag, body, payload
 
 
-def ipf_to_adf(ipf: bytes, protected: bool = False) -> bytes:
-    """Decode a disk of standard AmigaDOS tracks.
-
-    Copy protection leaves tracks that aren't; a protected disk has them blank.
-    """
+def ipf_blocks(ipf: bytes) -> Iterator[tuple[int, bytes]]:
+    """Yield the number of a track and what follows a sync on it, MFM decoded."""
     tracks, payloads = [], {}
     for tag, body, payload in _ipf_records(ipf):
         if tag == b"IMGE":
             tracks.append((u32(body, 0) * 2 + u32(body, 4), u32(body, 40), body[52:56]))
         elif tag == b"DATA":
             payloads[body[12:16]] = payload
-    sectors = {}
     for track, blocks, key in tracks:
         for block in range(blocks):
-            raw = _ipf_block(payloads[key], block)
-            if len(raw) < 540:
-                continue
-            mark, on_track, number, _ = _join_odd_even(raw[:4])
-            sector = raw[28:540]
-            if (
-                (mark, on_track) == (0xFF, track)
-                and number < 11
-                and _checksum_ok(raw[20:24], raw[:20])
-                and _checksum_ok(raw[24:28], sector)
-            ):
-                sectors[track * 11 + number] = _join_odd_even(sector)
+            yield track, _ipf_block(payloads[key], block)
+
+
+def ipf_to_adf(ipf: bytes, protected: bool = False) -> bytes:
+    """Decode a disk of standard AmigaDOS tracks.
+
+    Copy protection leaves tracks that aren't; a protected disk has them blank.
+    """
+    sectors = {}
+    for track, raw in ipf_blocks(ipf):
+        if len(raw) < 540:
+            continue
+        mark, on_track, number, _ = _join_odd_even(raw[:4])
+        sector = raw[28:540]
+        if (
+            (mark, on_track) == (0xFF, track)
+            and number < 11
+            and _checksum_ok(raw[20:24], raw[:20])
+            and _checksum_ok(raw[24:28], sector)
+        ):
+            sectors[track * 11 + number] = _join_odd_even(sector)
     if len(sectors) != SECTORS and not protected:
         raise GameError(f"{SECTORS - len(sectors)} unreadable sectors")
     return b"".join(sectors.get(i, bytes(512)) for i in range(SECTORS))
@@ -200,11 +205,17 @@ def read_reel(source: Path, protected: bool = False, reel: int = 1) -> bytes:
     return ipf_to_adf(ipf, protected)
 
 
-def read_disks(source: Path) -> Iterator[bytes]:
-    """Yield every disk in an SPS zip."""
+def read_images(source: Path) -> Iterator[bytes]:
+    """Yield the .ipf image of every disk in an SPS zip."""
     if not zipfile.is_zipfile(source):
         raise GameError("needs the zip with all disks")
     with zipfile.ZipFile(source) as z:
         for name in z.namelist():
             if name.lower().endswith(".ipf"):
-                yield ipf_to_adf(z.read(name), protected=True)
+                yield z.read(name)
+
+
+def read_disks(source: Path) -> Iterator[bytes]:
+    """Yield every disk in an SPS zip."""
+    for ipf in read_images(source):
+        yield ipf_to_adf(ipf, protected=True)

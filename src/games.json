@@ -497,5 +497,55 @@
       "The song is Golliwog's Cakewalk, from Children's Corner.",
       "The game makes every sound from one 8-byte sine wave."
     ]
+  },
+  "hellbent": {
+    "title": "Hellbent",
+    "author": [
+      "Donovan Prince"
+    ],
+    "author_source": "credit in the game",
+    "year": 1989,
+    "developer": "Novagen",
+    "publisher": "Novagen",
+    "platform": "Amiga",
+    "format": "own format, as a DeliTracker custom module",
+    "sps": [
+      "1119"
+    ],
+    "notes": [
+      "The song data is the same as in the Atari ST version. The Amiga imitates the ST's sound chip to play it."
+    ]
+  },
+  "nicklaus": {
+    "title": "Jack Nicklaus' Unlimited Golf & Course Design",
+    "author": null,
+    "author_source": null,
+    "year": 1990,
+    "developer": "Sculptured Software",
+    "publisher": "Accolade",
+    "platform": "Amiga",
+    "format": "Sonix",
+    "sps": [
+      "2007"
+    ],
+    "notes": [
+      "The game and its course designer each have a copy of the same song."
+    ]
+  },
+  "kathedrale": {
+    "title": "Die Kathedrale",
+    "author": null,
+    "author_source": null,
+    "year": 1991,
+    "developer": "Weltenschmiede",
+    "publisher": "Software 2000",
+    "platform": "Amiga",
+    "format": "ProTracker module",
+    "sps": [
+      "0518"
+    ],
+    "notes": [
+      "The publisher's logo has another tune, which Modland has as Dr. Awesome's Software 2000."
+    ]
   }
 }

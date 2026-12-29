@@ -15,9 +15,12 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Champions of Krynn | English (SPS 0986) | 1 | `mkssi.py` |
 | Death Knights of Krynn | English (SPS 0987) | 7 | `mkssi.py` |
 | Buck Rogers: Countdown to Doomsday | English (SPS 1994), German (SPS 0445) | 7 | `mkssi.py` |
+| Die Kathedrale | SPS 0518 | 1 | `mkprotracker.py` |
 | First Person Pinball | SPS 0418 | 4 | `mkpinball.py` |
+| Hellbent | SPS 1119 | 1 | `mkhellbent.py` |
 | It Came from the Desert | SPS 0014; same music in Antheads (SPS 0262) | 17 | `mkdesert.py` |
-| K240 | SPS 1565 | 2 | `mkk240.py` |
+| Jack Nicklaus' Unlimited Golf & Course Design | US (SPS 2007) | 1 | `mkgolf.py` |
+| K240 | SPS 1565 | 2 | `mkprotracker.py` |
 | Lords of the Rising Sun | US (SPS 1779), Mirrorsoft (SPS 0133) | 19 | `mklords.py` |
 | Moonwalker | SPS 0875 | 3 | `mkmoonwalker.py` |
 | Mouse Trap | SPS 0235 | 1 | `mkmousetrap.py` |
@@ -172,6 +175,17 @@ uade123 rips/Moonwalker/snx.shortcriminal
 - The songs are Sonix scores in name only: they repeat recordings of four to five
   seconds. `speed` and `shortcriminal` play on the left channel only, as in the game.
 
+### Sonix: Jack Nicklaus' Unlimited Golf
+
+```sh
+python3 src/mkgolf.py "Jack Nicklaus' Unlimited Golf.zip" rips/JackNicklaus
+uade123 rips/JackNicklaus/tiny.nicklaus
+```
+
+- The source is the SPS zip.
+- The output is the title song, 15 seconds before it repeats. Keep it next to the
+  `Instruments` folder.
+
 ### Cinemaware: The Three Stooges
 
 ```sh
@@ -252,17 +266,31 @@ uade-rs play rips/CUST.Wrangler
 - `uade123` gets a few notes wrong: it sometimes goes on with the previous note's sample.
   uade-rs doesn't.
 
-### ProTracker: K240
+### Novagen: Hellbent
 
 ```sh
-python3 src/mkk240.py "K240.zip" rips/K240
-uade123 "rips/K240/intro 1.mod"
+python3 src/mkhellbent.py "Hellbent.zip" rips/CUST.Hellbent
+uade-rs play rips/CUST.Hellbent
 ```
 
 - The source is the SPS zip.
-- The output is the intro's two modules, unchanged. The game itself has no music.
+- The output is a custom module, played by the game's own code.
+- It is the Atari ST tune: the notes are the same, and the code imitates the ST's sound
+  chip with three square waves and noise.
+
+### ProTracker: K240, Die Kathedrale
+
+```sh
+python3 src/mkprotracker.py "K240.zip" rips/K240
+uade123 "rips/K240/intro 1.mod"
+```
+
+- The source is the SPS zip. The output is the modules, unchanged.
+- K240 has two, both from the intro. The game itself has no music.
 - `intro 1` uses the effects `9xx` and `E9x`, which the intro's own replayer ignores. So
   three notes of `lurch` start later in a player than in the game, and some blips repeat.
+- Die Kathedrale has one. The tune over the publisher's logo is left out: it is archived
+  as Dr. Awesome's `software 2000`.
 
 ### David Whittaker: First Person Pinball
 
