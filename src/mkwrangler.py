@@ -24,7 +24,7 @@
 usage: mkwrangler.py SOURCE OUTFILE    (Python 3.10 or newer)
 
 SOURCE is the SPS zip (2980). OUTFILE gets a custom module with both songs, played by
-the game's own code. By convention its name starts with CUST.
+the game's own code. By convention its name ends in .cus.
 
 The licence above covers this script, not the music.
 """

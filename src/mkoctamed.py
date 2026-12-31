@@ -107,7 +107,7 @@ def main() -> None:
         sys.exit(f"{source}: not a supported release ({e!r})")
     target.mkdir(parents=True, exist_ok=True)
     for song, module in modules.items():
-        path = target / f"{song}.med"
+        path = target / f"{song}.{module[:4].decode().lower()}"
         path.write_bytes(module)
         print(f"{path}: {len(module)} bytes")
     write_info(target, game, modules)

@@ -29,8 +29,8 @@
 
 usage: mkpinball.py SOURCE OUTFILE    (Python 3.10 or newer)
 
-SOURCE is the SPS zip (0418). OUTFILE gets all songs, and its name should start
-with dw. so that players know it.
+SOURCE is the SPS zip (0418). OUTFILE gets all songs, and its name should end in
+.dw so that players know it.
 
 The game keeps its music and David Whittaker's player together in a file of its own,
 which is just what UADE and EaglePlayer want, so it is copied as it is.

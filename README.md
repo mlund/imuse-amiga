@@ -55,20 +55,22 @@ Clone the repo and run the scripts in `src`. They need only Python 3.10 or newer
 The examples write to `rips/`, which git ignores.
 
 Each rip comes with a JSON file of its title, author, year, publisher, songs and notes:
-`info.json` in the folder, or `Name.json` next to a rip that is a single file. Unknown fields are
-`null`, and `author_source` says where the credit is from. The facts are kept in
-`src/games.json`.
+`info.json` in the folder, or the file's name plus `.json` for a rip that is a single
+file. Unknown fields are `null`, and `author_source` says where the credit is from. The
+facts are kept in `src/games.json`.
+
+File names end as on Modland, such as `.cus` for a DeliTracker custom module.
 
 ### iMUSE: Monkey Island 2, Fate of Atlantis
 
 ```sh
-python3 src/mkimuse.py "Monkey Island 2.zip" rips/CUST.MonkeyIsland2
-uade123 rips/CUST.MonkeyIsland2
+python3 src/mkimuse.py "Monkey Island 2.zip" "rips/Monkey Island 2 - LeChuck's Revenge.cus"
+uade123 "rips/Monkey Island 2 - LeChuck's Revenge.cus"
 ```
 
 - The source is the SPS zip, a folder with its 11 `.ipf` images, or a folder with the
   game's files (`monkey2`, `monkey2.000`, `amiga1.ims`, ...).
-- The output is one module with the game's own music code. Keep the `CUST.` prefix;
+- The output is one module with the game's own music code. Keep the `.cus` ending;
   players identify the format by it.
 - The script lists the subsongs by room. *Variations* are parts the game switches to
   during play.
@@ -203,8 +205,8 @@ uade123 rips/JackNicklaus/tiny.nicklaus
 ### Cinemaware: The Three Stooges
 
 ```sh
-python3 src/mkstooges.py "Three Stooges.zip" rips/CUST.ThreeStooges
-uade123 rips/CUST.ThreeStooges
+python3 src/mkstooges.py "Three Stooges.zip" "rips/The Three Stooges.cus"
+uade123 "rips/The Three Stooges.cus"
 ```
 
 - The source is the SPS zip or its Reel 1 `.ipf`.
@@ -214,8 +216,8 @@ uade123 rips/CUST.ThreeStooges
 ### Distinctive Software: 4D Sports Boxing
 
 ```sh
-python3 src/mkboxing.py "4D Sports Boxing.zip" rips/CUST.4DSportsBoxing
-uade123 rips/CUST.4DSportsBoxing
+python3 src/mkboxing.py "4D Sports Boxing.zip" "rips/4D Sports Boxing.cus"
+uade123 "rips/4D Sports Boxing.cus"
 ```
 
 - The source is the SPS zip.
@@ -225,9 +227,9 @@ uade123 rips/CUST.4DSportsBoxing
 ### Westwood: Eye of the Beholder I and II
 
 ```sh
-python3 src/mkbeholder.py "Eye of the Beholder.zip" rips/CUST.EyeOfTheBeholder
-python3 src/mkbeholder.py "Eye of the Beholder II.zip" rips/CUST.EyeOfTheBeholder2
-uade123 rips/CUST.EyeOfTheBeholder
+python3 src/mkbeholder.py "Eye of the Beholder.zip" "rips/Eye of the Beholder.cus"
+python3 src/mkbeholder.py "Eye of the Beholder II.zip" "rips/Eye of the Beholder II.cus"
+uade123 "rips/Eye of the Beholder.cus"
 ```
 
 - The source is the SPS zip. The German releases have the same songs, but the script needs
@@ -241,10 +243,10 @@ uade123 rips/CUST.EyeOfTheBeholder
 ### SSI: Krynn games and Buck Rogers
 
 ```sh
-python3 src/mkssi.py "Champions of Krynn.zip" rips/CUST.ChampionsOfKrynn
-python3 src/mkssi.py "Death Knights of Krynn.zip" rips/CUST.DeathKnightsOfKrynn
-python3 src/mkssi.py "Buck Rogers.zip" rips/CUST.BuckRogers
-uade123 rips/CUST.ChampionsOfKrynn
+python3 src/mkssi.py "Champions of Krynn.zip" "rips/Champions of Krynn.cus"
+python3 src/mkssi.py "Death Knights of Krynn.zip" "rips/Death Knights of Krynn.cus"
+python3 src/mkssi.py "Buck Rogers.zip" "rips/Buck Rogers - Countdown to Doomsday.cus"
+uade123 "rips/Champions of Krynn.cus"
 ```
 
 - The source is the SPS zip.
@@ -259,8 +261,8 @@ uade123 rips/CUST.ChampionsOfKrynn
 ### The Music Studio: Mouse Trap
 
 ```sh
-python3 src/mkmousetrap.py "Mouse Trap.zip" rips/CUST.MouseTrap
-uade-rs play rips/CUST.MouseTrap
+python3 src/mkmousetrap.py "Mouse Trap.zip" "rips/Mouse Trap.cus"
+uade-rs play "rips/Mouse Trap.cus"
 ```
 
 - The source is the SPS zip.
@@ -271,8 +273,8 @@ uade-rs play rips/CUST.MouseTrap
 ### Magnetic Fields: Wrangler
 
 ```sh
-python3 src/mkwrangler.py "Wrangler.zip" rips/CUST.Wrangler
-uade-rs play rips/CUST.Wrangler
+python3 src/mkwrangler.py "Wrangler.zip" rips/Wrangler.cus
+uade-rs play rips/Wrangler.cus
 ```
 
 - The source is the SPS zip.
@@ -283,8 +285,8 @@ uade-rs play rips/CUST.Wrangler
 ### Novagen: Hellbent
 
 ```sh
-python3 src/mkhellbent.py "Hellbent.zip" rips/CUST.Hellbent
-uade-rs play rips/CUST.Hellbent
+python3 src/mkhellbent.py "Hellbent.zip" rips/Hellbent.cus
+uade-rs play rips/Hellbent.cus
 ```
 
 - The source is the SPS zip.
@@ -309,8 +311,8 @@ uade123 "rips/ActionService/action service.dum"
 ### Loriciel: BuilderLand, Crazy Shot, Quadrel
 
 ```sh
-python3 src/mkloriciel.py "BuilderLand.zip" rips/CUST.BuilderLand
-uade123 rips/CUST.BuilderLand
+python3 src/mkloriciel.py "BuilderLand.zip" rips/BuilderLand.cus
+uade123 rips/BuilderLand.cus
 ```
 
 - The source is the SPS zip.
@@ -322,8 +324,8 @@ uade123 rips/CUST.BuilderLand
 ### Sound Images: Aliex, Orbital Destroyer
 
 ```sh
-python3 src/mksoundimages.py "Orbital Destroyer.zip" rips/OrbitalDestroyer.tw
-uade123 rips/OrbitalDestroyer.tw
+python3 src/mksoundimages.py "Orbital Destroyer.zip" "rips/Orbital Destroyer.tw"
+uade123 "rips/Orbital Destroyer.tw"
 ```
 
 - The source is the SPS zip.
@@ -334,7 +336,7 @@ uade123 rips/OrbitalDestroyer.tw
 
 ```sh
 python3 src/mkoctamed.py "SimLife.zip" rips/SimLife
-uade123 "rips/SimLife/simlife 1.med"
+uade123 "rips/SimLife/simlife 1.mmd1"
 ```
 
 - The source is the SPS zip.
@@ -344,7 +346,7 @@ uade123 "rips/SimLife/simlife 1.med"
 
 ```sh
 python3 src/mkprotracker.py "K240.zip" rips/K240
-python3 src/mkprotracker.py "Die Kathedrale.zip" rips/DieKathedrale.mod
+python3 src/mkprotracker.py "Die Kathedrale.zip" "rips/Die Kathedrale.mod"
 uade123 "rips/K240/intro 1.mod"
 ```
 
@@ -358,8 +360,8 @@ uade123 "rips/K240/intro 1.mod"
 ### David Whittaker: First Person Pinball
 
 ```sh
-python3 src/mkpinball.py "First Person Pinball.zip" rips/dw.Pinball
-uade123 rips/dw.Pinball
+python3 src/mkpinball.py "First Person Pinball.zip" "rips/First Person Pinball.dw"
+uade123 "rips/First Person Pinball.dw"
 ```
 
 - The source is the SPS zip.

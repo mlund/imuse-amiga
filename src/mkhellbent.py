@@ -24,7 +24,7 @@
 usage: mkhellbent.py SOURCE OUTFILE    (Python 3.10 or newer)
 
 SOURCE is the SPS zip (1119). OUTFILE gets a custom module with the game's one song,
-played by the game's own code. By convention its name starts with CUST.
+played by the game's own code. By convention its name ends in .cus.
 
 The licence above covers this script, not the music.
 """
