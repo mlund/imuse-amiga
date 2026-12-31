@@ -9,8 +9,11 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Indiana Jones and the Fate of Atlantis | English 1.06 (SPS 0851), French (SPS 1639) | 36 | `mkimuse.py` |
 | 4D Sports Boxing | SPS 0421 | 4 | `mkboxing.py` |
 | Action Service | SPS 1949, 1950 | 1 | `mkinfogrames.py` |
+| Aliex | SPS 2961 | 6 | `mksoundimages.py` |
+| BuilderLand | SPS 1923 | 5 | `mkloriciel.py` |
 | Capone | SPS 2359 | 1 | `mkactionware.py` |
 | Combat Course | US (SPS 2316) | 1 | `mkinfogrames.py` |
+| Crazy Shot | SPS 2404 | 1 | `mkloriciel.py` |
 | Creature | SPS 0846 | 1 | `mkactionware.py` |
 | Eye of the Beholder | English (SPS 0116) | 3 | `mkbeholder.py` |
 | Eye of the Beholder II | English (SPS 0834) | 39 | `mkbeholder.py` |
@@ -22,13 +25,18 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Hellbent | SPS 1119 | 1 | `mkhellbent.py` |
 | It Came from the Desert | SPS 0014; same music in Antheads (SPS 0262) | 17 | `mkdesert.py` |
 | Jack Nicklaus' Unlimited Golf & Course Design | US (SPS 2007) | 1 | `mkgolf.py` |
+| Jonathan: The Next Artventure | SPS 0515 | 43 | `mkoctamed.py` |
 | K240 | SPS 1565 | 2 | `mkprotracker.py` |
 | Lords of the Rising Sun | US (SPS 1779), Mirrorsoft (SPS 0133) | 19 | `mklords.py` |
 | Moonwalker | SPS 0875 | 3 | `mkmoonwalker.py` |
 | Mouse Trap | SPS 0235 | 1 | `mkmousetrap.py` |
+| Orbital Destroyer | SPS 2230 | 5 | `mksoundimages.py` |
 | P.O.W. | SPS 0080 | 1 | `mkactionware.py` |
+| Quadrel | SPS 0380, 2407 | 1 | `mkloriciel.py` |
 | Recognize Me | SPS 1916 | 1 | `mkinfogrames.py` |
 | Rise of the Dragon | English (SPS 1793), German (SPS 2938) | 59 | `mkdragon.py` |
+| SimLife | SPS 0576, 0889, 2379, 2380, 2585, 2587 | 8 | `mkoctamed.py` |
+| Solitaire's Journey | SPS 1975 | 6 | `mkoctamed.py` |
 | Spider-Man and Captain America in Dr. Doom's Revenge! | US (SPS 1496) | 2 | `mksonix.py` |
 | Spot: The Computer Game | SPS 1558 | 31 | `mksonix.py` |
 | The Games: Winter Edition | SPS 2892, 2893 | 31 | `mkwinter.py` |
@@ -47,7 +55,7 @@ Clone the repo and run the scripts in `src`. They need only Python 3.10 or newer
 The examples write to `rips/`, which git ignores.
 
 Each rip comes with a JSON file of its title, author, year, publisher, songs and notes:
-`info.json` in the folder, or `CUST.Name.json` next to a single module. Unknown fields are
+`info.json` in the folder, or `Name.json` next to a rip that is a single file. Unknown fields are
 `null`, and `author_source` says where the credit is from. The facts are kept in
 `src/games.json`.
 
@@ -298,10 +306,45 @@ uade123 "rips/ActionService/action service.dum"
 - The jingles of Recognize Me are left out: the game starts their phrases one by one, so
   the file is silent by itself.
 
+### Loriciel: BuilderLand, Crazy Shot, Quadrel
+
+```sh
+python3 src/mkloriciel.py "BuilderLand.zip" rips/CUST.BuilderLand
+uade123 rips/CUST.BuilderLand
+```
+
+- The source is the SPS zip.
+- The module has the game's own player. Checked against the game's: the same notes, pitches,
+  volumes and tempo in every song.
+- The game's waits, which are loops, are timed by the display here, so that they last as long
+  on any computer.
+
+### Sound Images: Aliex, Orbital Destroyer
+
+```sh
+python3 src/mksoundimages.py "Orbital Destroyer.zip" rips/OrbitalDestroyer.tw
+uade123 rips/OrbitalDestroyer.tw
+```
+
+- The source is the SPS zip.
+- The output is the game's own file, unchanged: player, songs and samples in one. The songs
+  are subsongs.
+
+### OctaMED: Jonathan, SimLife, Solitaire's Journey
+
+```sh
+python3 src/mkoctamed.py "SimLife.zip" rips/SimLife
+uade123 "rips/SimLife/simlife 1.med"
+```
+
+- The source is the SPS zip.
+- The output is the game's modules, unchanged. Those of SimLife have no names in the game.
+
 ### ProTracker: K240, Die Kathedrale
 
 ```sh
 python3 src/mkprotracker.py "K240.zip" rips/K240
+python3 src/mkprotracker.py "Die Kathedrale.zip" rips/DieKathedrale.mod
 uade123 "rips/K240/intro 1.mod"
 ```
 
@@ -315,8 +358,8 @@ uade123 "rips/K240/intro 1.mod"
 ### David Whittaker: First Person Pinball
 
 ```sh
-python3 src/mkpinball.py "First Person Pinball.zip" rips/Pinball
-uade123 rips/Pinball/dw.pinball
+python3 src/mkpinball.py "First Person Pinball.zip" rips/dw.Pinball
+uade123 rips/dw.Pinball
 ```
 
 - The source is the SPS zip.

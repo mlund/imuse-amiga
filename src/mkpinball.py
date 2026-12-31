@@ -27,9 +27,10 @@
 # SOFTWARE.
 """Rip the music of First Person Pinball for the Amiga.
 
-usage: mkpinball.py SOURCE OUTDIR    (Python 3.10 or newer)
+usage: mkpinball.py SOURCE OUTFILE    (Python 3.10 or newer)
 
-SOURCE is the SPS zip (0418). OUTDIR gets dw.pinball, with all songs in one file.
+SOURCE is the SPS zip (0418). OUTFILE gets all songs, and its name should start
+with dw. so that players know it.
 
 The game keeps its music and David Whittaker's player together in a file of its own,
 which is just what UADE and EaglePlayer want, so it is copied as it is.
@@ -69,10 +70,10 @@ def main() -> None:
         module = read_module(source)
     except (GameError, OSError, zipfile.BadZipFile, zlib.error) as e:
         sys.exit(f"{source}: {e}")
-    target.mkdir(parents=True, exist_ok=True)
-    (target / "dw.pinball").write_bytes(module)
-    write_info(target, "pinball", ["dw.pinball"])
-    print(f"{target}: 4 songs in dw.pinball")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(module)
+    write_info(target, "pinball", [target.name])
+    print(f"{target}: 4 songs")
 
 
 if __name__ == "__main__":

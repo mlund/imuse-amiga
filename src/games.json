@@ -639,5 +639,139 @@
     "notes": [
       "The intro song is left out, as Modland has it as rh-bobo.fil."
     ]
+  },
+  "jonathan": {
+    "title": "Jonathan: The Next Artventure",
+    "author": null,
+    "author_source": null,
+    "year": 1993,
+    "developer": "Software 2000",
+    "publisher": "Software 2000",
+    "platform": "Amiga",
+    "format": "OctaMED",
+    "sps": [
+      "0515"
+    ],
+    "notes": [
+      "Most modules are loops of about eight seconds, and some are only sounds."
+    ]
+  },
+  "simlife": {
+    "title": "SimLife",
+    "author": "Steve Hales, Russell Lieblich",
+    "author_source": "Credits on the Amiga disk",
+    "year": 1993,
+    "developer": "Maxis",
+    "publisher": "Mindscape",
+    "platform": "Amiga",
+    "format": "OctaMED",
+    "sps": [
+      "0576",
+      "0889",
+      "2379",
+      "2380",
+      "2585",
+      "2587"
+    ],
+    "notes": [
+      "The song names are ours. Songs 3 and 7 differ in a few bytes between releases."
+    ]
+  },
+  "solitaire": {
+    "title": "Solitaire's Journey",
+    "author": null,
+    "author_source": null,
+    "year": 1992,
+    "developer": "Quantum Quality Productions",
+    "publisher": "Quantum Quality Productions",
+    "platform": "Amiga",
+    "format": "OctaMED",
+    "sps": [
+      "1975"
+    ],
+    "notes": [
+      "Disk credit: \"Music and Artwork Converted by Michael Hiebert\"."
+    ]
+  },
+  "aliex": {
+    "title": "Aliex",
+    "author": "Tony Williams",
+    "author_source": "\"SONIX BY TONY WILLIAMS\" in the program",
+    "year": 1990,
+    "developer": null,
+    "publisher": "Trojan",
+    "platform": "Amiga",
+    "format": "Sound Images",
+    "sps": [
+      "2961"
+    ],
+    "notes": [
+      "The file has 6 songs."
+    ]
+  },
+  "orbitaldestroyer": {
+    "title": "Orbital Destroyer",
+    "author": "Tony Williams",
+    "author_source": "\"SONIX BY TONY WILLIAMS\" in the program",
+    "year": 1990,
+    "developer": null,
+    "publisher": "Trojan",
+    "platform": "Amiga",
+    "format": "Sound Images",
+    "sps": [
+      "2230"
+    ],
+    "notes": [
+      "The file has 5 songs."
+    ]
+  },
+  "builderland": {
+    "title": "BuilderLand",
+    "author": null,
+    "author_source": null,
+    "year": 1991,
+    "developer": "Loriciel",
+    "publisher": "Loriciel",
+    "platform": "Amiga",
+    "format": "Loriciel's own, as a DeliTracker custom module",
+    "sps": [
+      "1923"
+    ],
+    "notes": [
+      "The song names are ours. \"drone\" is a sound more than a song."
+    ]
+  },
+  "crazyshot": {
+    "title": "Crazy Shot",
+    "author": null,
+    "author_source": null,
+    "year": 1989,
+    "developer": "Loriciel",
+    "publisher": "Loriciel",
+    "platform": "Amiga",
+    "format": "Loriciel's own, as a DeliTracker custom module",
+    "sps": [
+      "2404"
+    ],
+    "notes": [
+      "The song name is ours."
+    ]
+  },
+  "quadrel": {
+    "title": "Quadrel",
+    "author": null,
+    "author_source": null,
+    "year": 1990,
+    "developer": "Loriciel",
+    "publisher": "Loriciel",
+    "platform": "Amiga",
+    "format": "Loriciel's own, as a DeliTracker custom module",
+    "sps": [
+      "0380",
+      "2407"
+    ],
+    "notes": [
+      "The song name is ours. Both releases have the same music."
+    ]
   }
 }

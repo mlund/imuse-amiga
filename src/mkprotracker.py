@@ -27,9 +27,10 @@
 # SOFTWARE.
 """Extract the ProTracker modules of K240 and Die Kathedrale for the Amiga.
 
-usage: mkprotracker.py SOURCE OUTDIR    (Python 3.10 or newer)
+usage: mkprotracker.py SOURCE OUT    (Python 3.10 or newer)
 
-SOURCE is the SPS zip (1565 or 0518).
+SOURCE is the SPS zip (1565 or 0518). OUT is a folder for K240, and a file for
+Die Kathedrale, which has a single module.
 
 The licence above covers this script, not the music.
 """
@@ -92,9 +93,13 @@ def main() -> None:
         sys.exit(f"{source}: {e}")
     except (IndexError, KeyError, StopIteration, ValueError) as e:
         sys.exit(f"{source}: not a supported release ({e!r})")
-    target.mkdir(parents=True, exist_ok=True)
-    for song, module in modules.items():
-        path = target / f"{song}.mod"
+    if len(modules) == 1:
+        target.parent.mkdir(parents=True, exist_ok=True)
+        paths = [target]
+    else:
+        target.mkdir(parents=True, exist_ok=True)
+        paths = [target / f"{song}.mod" for song in modules]
+    for path, module in zip(paths, modules.values(), strict=True):
         path.write_bytes(module)
         print(f"{path}: {len(module)} bytes")
     write_info(target, game, modules)
