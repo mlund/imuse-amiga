@@ -562,5 +562,82 @@
       "1950"
     ],
     "notes": []
+  },
+  "combatcourse": {
+    "title": "Combat Course",
+    "author": null,
+    "author_source": null,
+    "year": 1989,
+    "developer": null,
+    "publisher": "Mindscape",
+    "platform": "Amiga",
+    "format": "Infogrames",
+    "sps": [
+      "2316"
+    ],
+    "notes": []
+  },
+  "lightcorridor": {
+    "title": "The Light Corridor",
+    "author": "Frédéric Mentzen",
+    "author_source": "Atarimania, for the Atari ST version",
+    "year": 1990,
+    "developer": "Infogrames",
+    "publisher": "Infogrames",
+    "platform": "Amiga",
+    "format": "Infogrames",
+    "sps": [
+      "0526"
+    ],
+    "notes": []
+  },
+  "recognizeme": {
+    "title": "Recognize Me",
+    "author": null,
+    "author_source": null,
+    "year": 1989,
+    "developer": null,
+    "publisher": "Carraz",
+    "platform": "Amiga",
+    "format": "Infogrames",
+    "sps": [
+      "1916"
+    ],
+    "notes": [
+      "The jingles in brerecon.dum are left out: the game starts their phrases one by one, so the file is silent by itself."
+    ]
+  },
+  "timebird": {
+    "title": "The Quest for the Time-Bird",
+    "author": "Charles Callet",
+    "author_source": "French National Library catalogue; Atarimania, for the Atari ST version",
+    "year": 1989,
+    "developer": "Infogrames",
+    "publisher": "Infogrames",
+    "platform": "Amiga",
+    "format": "Infogrames",
+    "sps": [
+      "0564",
+      "2343"
+    ],
+    "notes": [
+      "The French release, La Quête de l'Oiseau du Temps, has the same music."
+    ]
+  },
+  "toyottes": {
+    "title": "The Toyottes",
+    "author": null,
+    "author_source": null,
+    "year": 1990,
+    "developer": "Infogrames",
+    "publisher": "Infogrames",
+    "platform": "Amiga",
+    "format": "Infogrames",
+    "sps": [
+      "2623"
+    ],
+    "notes": [
+      "The intro song is left out, as Modland has it as rh-bobo.fil."
+    ]
   }
 }

@@ -10,6 +10,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | 4D Sports Boxing | SPS 0421 | 4 | `mkboxing.py` |
 | Action Service | SPS 1949, 1950 | 1 | `mkinfogrames.py` |
 | Capone | SPS 2359 | 1 | `mkactionware.py` |
+| Combat Course | US (SPS 2316) | 1 | `mkinfogrames.py` |
 | Creature | SPS 0846 | 1 | `mkactionware.py` |
 | Eye of the Beholder | English (SPS 0116) | 3 | `mkbeholder.py` |
 | Eye of the Beholder II | English (SPS 0834) | 39 | `mkbeholder.py` |
@@ -26,11 +27,15 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Moonwalker | SPS 0875 | 3 | `mkmoonwalker.py` |
 | Mouse Trap | SPS 0235 | 1 | `mkmousetrap.py` |
 | P.O.W. | SPS 0080 | 1 | `mkactionware.py` |
+| Recognize Me | SPS 1916 | 1 | `mkinfogrames.py` |
 | Rise of the Dragon | English (SPS 1793), German (SPS 2938) | 59 | `mkdragon.py` |
 | Spider-Man and Captain America in Dr. Doom's Revenge! | US (SPS 1496) | 2 | `mksonix.py` |
 | Spot: The Computer Game | SPS 1558 | 31 | `mksonix.py` |
 | The Games: Winter Edition | SPS 2892, 2893 | 31 | `mkwinter.py` |
+| The Light Corridor | SPS 0526 | 1 | `mkinfogrames.py` |
+| The Quest for the Time-Bird | SPS 0564, French (SPS 2343) | 9 | `mkinfogrames.py` |
 | The Three Stooges | US (SPS 0740) | 13 | `mkstooges.py` |
+| The Toyottes | SPS 2623 | 1 | `mkinfogrames.py` |
 | The Twilight Zone | US (SPS 1486) | 1 | `mksonix.py` |
 | Time Race | SPS 2420 | 16 | `mktimerace.py` |
 | TV Sports: Basketball | Mirrorsoft (SPS 2122) | 1 | `mkbasketball.py` |
@@ -279,7 +284,7 @@ uade-rs play rips/CUST.Hellbent
 - It is the Atari ST tune: the notes are the same, and the code imitates the ST's sound
   chip with three square waves and noise.
 
-### Infogrames: Action Service
+### Infogrames: Action Service, Combat Course, The Light Corridor, Recognize Me, The Toyottes, Time-Bird
 
 ```sh
 python3 src/mkinfogrames.py "Action Service.zip" rips/ActionService
@@ -287,8 +292,11 @@ uade123 "rips/ActionService/action service.dum"
 ```
 
 - The source is the SPS zip.
-- The output is the song, unpacked, and its instruments (`.ins`), unchanged. Keep the two
-  together.
+- The output is each song and its instruments (`.ins`), unpacked but otherwise unchanged.
+  Keep the two together.
+- The intro song of The Toyottes is left out, as it is on Modland (`rh-bobo.fil`).
+- The jingles of Recognize Me are left out: the game starts their phrases one by one, so
+  the file is silent by itself.
 
 ### ProTracker: K240, Die Kathedrale
 

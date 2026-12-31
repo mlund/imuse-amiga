@@ -23,7 +23,7 @@
 
 usage: mkinfogrames.py SOURCE OUTDIR    (Python 3.10 or newer)
 
-SOURCE is the SPS zip of Action Service (1949 or 1950). OUTDIR gets each song as a .dum
+SOURCE is the SPS zip of a game in the README's list. OUTDIR gets each song as a .dum
 file, with its instruments in an .ins file of the same name, as UADE wants them.
 
 The licence above covers this script, not the music.
@@ -38,9 +38,24 @@ from pathlib import Path
 from amigadisk import GameError, adf_tree, read_disks
 from gameinfo import write_info
 
-# By game: the songs' names here, and their files
-SONGS = {"actionservice": {"action service": ("sa.hip", "sa.ins")}}
+# By game: a file to know it by; the songs' names here, and their files
+GAMES = {
+    # Action Service has no file of its own, so it must come after Combat Course
+    "combatcourse": ("jingle.hip", {"combat course": ("sa.hip", "sa.ins")}),
+    "actionservice": ("sa.hip", {"action service": ("sa.hip", "sa.ins")}),
+    "lightcorridor": ("cor.am2", {"light corridor": ("music.dum", "music.ins")}),
+    # Its brerecon.dum is no song, but phrases that the game starts one by one
+    "recognizeme": ("forme.dum", {"forme": ("forme.dum", "forme.ins")}),
+    "timebird": (
+        "facea.dum",
+        {name: (f"{name}.dum", f"{name}.ins") for name in ("facea", *"023589")}
+        | {name: (f"{name}.dum", "faceb.ins") for name in ("good", "bad")},
+    ),
+    # Its other song, intro.dum, is on Modland as "rh-bobo.fil"
+    "toyottes": ("toyot.dum", {"toyottes": ("toyot.dum", "toyot.ins")}),
+}
 
+DIRECTORY, ENTRY = 0x400, struct.Struct(">12s2I")
 FILE_HEADER, PASSES = 16, 15
 BLOCK_HEADER = 6  # size and method, which the game leaves in front of the data
 RUNS, CODES = 1, 2
@@ -95,9 +110,30 @@ def _expand_codes(block: bytes, size: int) -> bytes:
     return bytes(out)
 
 
+def _own_files(disk: bytes) -> dict[str, bytes]:
+    """Read a disk with Infogrames' directory: name, position and size of each file."""
+    files, at = {}, DIRECTORY
+    while disk[at]:
+        name, start, size = ENTRY.unpack_from(disk, at)
+        files[name.split(b"\0")[0].decode("latin-1").lower()] = disk[start:][:size]
+        at += ENTRY.size
+    return files
+
+
+def _files(source: Path) -> dict[str, bytes]:
+    files = {}
+    for disk in read_disks(source):
+        try:
+            found = dict(adf_tree(disk))
+        except GameError:
+            found = {}
+        files |= found or _own_files(disk)
+    return files
+
+
 def _find_game(files: dict[str, bytes]) -> str:
-    for game, songs in SONGS.items():
-        if all(name in files for names in songs.values() for name in names):
+    for game, (mark, _) in GAMES.items():
+        if mark in files:
             return game
     raise GameError("not a supported game")
 
@@ -107,13 +143,14 @@ def main() -> None:
         sys.exit(__doc__)
     source, target = map(Path, sys.argv[1:])
     try:
-        files = {
-            name: data for adf in read_disks(source) for name, data in adf_tree(adf)
-        }
+        files = _files(source)
         game = _find_game(files)
         out = {}
-        for song, (score, instruments) in SONGS[game].items():
-            out[f"{song}.dum"] = unpack(files[score])[BLOCK_HEADER:]
+        for song, (score, instruments) in GAMES[game][1].items():
+            data = files[score]
+            if score.endswith(".hip"):
+                data = unpack(data)[BLOCK_HEADER:]
+            out[f"{song}.dum"] = data
             out[f"{song}.ins"] = files[instruments]
     except (GameError, OSError, zipfile.BadZipFile, zlib.error) as e:
         sys.exit(f"{source}: {e}")
