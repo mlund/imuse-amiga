@@ -547,5 +547,20 @@
     "notes": [
       "The publisher's logo has another tune, which Modland has as Dr. Awesome's Software 2000."
     ]
+  },
+  "actionservice": {
+    "title": "Action Service",
+    "author": null,
+    "author_source": null,
+    "year": 1989,
+    "developer": "Cobra Soft",
+    "publisher": "Infogrames",
+    "platform": "Amiga",
+    "format": "Infogrames",
+    "sps": [
+      "1949",
+      "1950"
+    ],
+    "notes": []
   }
 }

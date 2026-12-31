@@ -8,6 +8,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Monkey Island 2: LeChuck's Revenge | English (SPS 0020) | 84 | `mkimuse.py` |
 | Indiana Jones and the Fate of Atlantis | English 1.06 (SPS 0851), French (SPS 1639) | 36 | `mkimuse.py` |
 | 4D Sports Boxing | SPS 0421 | 4 | `mkboxing.py` |
+| Action Service | SPS 1949, 1950 | 1 | `mkinfogrames.py` |
 | Capone | SPS 2359 | 1 | `mkactionware.py` |
 | Creature | SPS 0846 | 1 | `mkactionware.py` |
 | Eye of the Beholder | English (SPS 0116) | 3 | `mkbeholder.py` |
@@ -277,6 +278,17 @@ uade-rs play rips/CUST.Hellbent
 - The output is a custom module, played by the game's own code.
 - It is the Atari ST tune: the notes are the same, and the code imitates the ST's sound
   chip with three square waves and noise.
+
+### Infogrames: Action Service
+
+```sh
+python3 src/mkinfogrames.py "Action Service.zip" rips/ActionService
+uade123 "rips/ActionService/action service.dum"
+```
+
+- The source is the SPS zip.
+- The output is the song, unpacked, and its instruments (`.ins`), unchanged. Keep the two
+  together.
 
 ### ProTracker: K240, Die Kathedrale
 
