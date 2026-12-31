@@ -773,5 +773,21 @@
     "notes": [
       "The song name is ours. Both releases have the same music."
     ]
+  },
+  "ebonstar": {
+    "title": "EbonStar",
+    "author": null,
+    "author_source": null,
+    "year": 1988,
+    "developer": "The Dreamers Guild",
+    "publisher": "MicroIllusions",
+    "platform": "Amiga",
+    "format": "own format, as a DeliTracker custom module",
+    "sps": [
+      "0915"
+    ],
+    "notes": [
+      "The game puts its music together at random from ten tracks. This is one run of about five minutes."
+    ]
   }
 }

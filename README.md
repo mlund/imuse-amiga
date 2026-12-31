@@ -15,6 +15,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Combat Course | US (SPS 2316) | 1 | `mkinfogrames.py` |
 | Crazy Shot | SPS 2404 | 1 | `mkloriciel.py` |
 | Creature | SPS 0846 | 1 | `mkactionware.py` |
+| EbonStar | SPS 0915 | 1 | `mkebonstar.py` |
 | Eye of the Beholder | English (SPS 0116) | 3 | `mkbeholder.py` |
 | Eye of the Beholder II | English (SPS 0834) | 39 | `mkbeholder.py` |
 | Champions of Krynn | English (SPS 0986) | 1 | `mkssi.py` |
@@ -320,6 +321,21 @@ uade123 rips/BuilderLand.cus
   volumes and tempo in every song.
 - The game's waits, which are loops, are timed by the display here, so that they last as long
   on any computer.
+
+### EbonStar
+
+```sh
+python3 src/mkebonstar.py "EbonStar.zip" rips/EbonStar.cus
+uade123 rips/EbonStar.cus
+```
+
+- The source is the SPS zip.
+- The game has ten tracks, not songs. It plays four at a time, and about every 36 seconds it
+  picks four others at random, with random waveforms. The module has the game's own code
+  and does the same.
+- The random numbers start from a fixed seed, so the music is the same on every play. The
+  song ends after eight parts, in which all ten tracks are heard.
+- It plays at the speed of an NTSC Amiga.
 
 ### Sound Images: Aliex, Orbital Destroyer
 
