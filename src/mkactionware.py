@@ -212,7 +212,7 @@ def main() -> None:
     for name, data in files.items():
         (target / name).write_bytes(data)
     song = next(name for name in files if name.startswith("snx."))
-    write_info(target, song.removeprefix("snx."), [song])
+    write_info(target, source, song.removeprefix("snx."), [song])
     print(f"{target}: 1 song, instrument files: {len(files) - 1}")
 
 

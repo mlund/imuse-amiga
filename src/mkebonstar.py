@@ -280,7 +280,18 @@ def main() -> None:
         sys.exit(f"{source}: not a supported release ({e!r})")
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_bytes(module)
-    write_info(target, "ebonstar", ["EbonStar"])
+    write_info(
+        target,
+        source,
+        "ebonstar",
+        ["EbonStar"],
+        program=PROGRAM,
+        code=[range(*PLAYER), range(*RANDOM)],
+        add_track=ADD_TRACK,
+        tick=TICK,
+        audio_interrupt=CHANNEL_INTERRUPT,
+        data_register_a4=A4,
+    )
     print(f"{target}: {len(module)} bytes")
 
 

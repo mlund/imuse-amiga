@@ -87,7 +87,7 @@ def main() -> None:
     for name, data in files.items():
         (target / name).write_bytes(data)
     songs = [name for name in files if name.startswith("tiny.")]
-    write_info(target, "basketball", songs)
+    write_info(target, source, "basketball", songs)
     print(f"{target}: {len(songs)} song, {len(files) - len(songs)} instrument files")
 
 

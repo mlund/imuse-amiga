@@ -324,7 +324,16 @@ def main() -> None:
         sys.exit(f"{source}: not a supported release ({e!r})")
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_bytes(module)
-    write_info(target, key, GAMES[key].songs)
+    game = GAMES[key]
+    write_info(
+        target,
+        source,
+        key,
+        game.songs,
+        code=[range(*block) for block in game.blocks],
+        prepare=game.prepare,
+        play=game.play,
+    )
     print(f"{target}: {len(GAMES[key].songs)} songs")
 
 

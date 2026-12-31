@@ -60,6 +60,9 @@ Each rip comes with a JSON file of its title, author, year, publisher, songs and
 file. Unknown fields are `null`, and `author_source` says where the credit is from. The
 facts are kept in `src/games.json`.
 
+Its `rip` part says how the rip was made: the script and disk image, the game's files, any
+packing, and where the player is in the game's program.
+
 File names end as on Modland, such as `.cus` for a DeliTracker custom module.
 
 ### iMUSE: Monkey Island 2, Fate of Atlantis

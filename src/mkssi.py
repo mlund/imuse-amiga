@@ -230,7 +230,16 @@ def main() -> None:
         sys.exit(f"{source}: damaged game data ({e!r})")
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_bytes(module)
-    write_info(target, game.id, game.songs.values())
+    start = game.ticks[digest]
+    write_info(
+        target,
+        source,
+        game.id,
+        game.songs.values(),
+        program="game",
+        code=range(start, start + game.tick_bytes),
+        tick=start,
+    )
     print(f"{target}: {len(module)} bytes, {len(game.songs)} subsongs")
     for n, scene in enumerate(game.songs.values(), 1):
         print(f"{n:3}  {scene}")

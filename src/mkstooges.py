@@ -355,7 +355,18 @@ def main() -> None:
         sys.exit(f"{source}: damaged game data ({e!r})")
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_bytes(module)
-    write_info(target, "stooges", (tune.scene for tune in TUNES))
+    write_info(
+        target,
+        source,
+        "stooges",
+        (tune.scene for tune in TUNES),
+        program="3s",
+        code=CODE,
+        play=PLAY,
+        tick=TICK,
+        audio_interrupts=AUDIO_INTERRUPTS,
+        data_hunk=DATA,
+    )
     print(f"{target}: {len(module)} bytes, {len(TUNES)} subsongs")
     for n, tune in enumerate(TUNES, 1):
         print(f"{n:3}  {tune.scene}")

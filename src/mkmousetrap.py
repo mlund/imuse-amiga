@@ -182,7 +182,17 @@ def main() -> None:
         sys.exit(f"{source}: not a supported release ({e!r})")
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_bytes(module)
-    write_info(target, "mousetrap", ["Golliwog's Cakewalk"])
+    write_info(
+        target,
+        source,
+        "mousetrap",
+        ["Golliwog's Cakewalk"],
+        program=PROGRAM,
+        code=[range(PLAYER, SCORE), range(*START_CODE)],
+        start=START_VOICES,
+        tick=TICK,
+        score=SCORE,
+    )
     print(f"{target}: 1 song")
 
 

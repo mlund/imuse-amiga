@@ -226,7 +226,17 @@ def main() -> None:
         sys.exit(f"{source}: not a supported release ({e!r})")
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_bytes(module)
-    write_info(target, "wrangler", [name.removesuffix(".smus") for name in SONGS])
+    write_info(
+        target,
+        source,
+        "wrangler",
+        [name.removesuffix(".smus") for name in SONGS],
+        program=PROGRAM,
+        code=[range(*PLAYER), range(*START_CODE)],
+        start=STARTS,
+        tick=TICK,
+        audio_interrupt=SAMPLE_ENDED,
+    )
     print(f"{target}: {len(SONGS)} songs")
 
 

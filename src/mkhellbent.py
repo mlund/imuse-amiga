@@ -201,7 +201,20 @@ def main() -> None:
         sys.exit(f"{source}: not a supported release ({e!r})")
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_bytes(module)
-    write_info(target, "hellbent", ["Hellbent"])
+    write_info(
+        target,
+        source,
+        "hellbent",
+        ["Hellbent"],
+        program=f"loaded at {PROGRAM:#x} from tracks {PROGRAM_TRACKS.start}-"
+        f"{PROGRAM_TRACKS.stop - 1}",
+        code=range(*PLAYER),
+        start=START,
+        song_tick=SONG_TICK,
+        chip_tick=CHIP_TICK,
+        song=range(*SONG),
+        noise=range(*NOISE),
+    )
     print(f"{target}: 1 song")
 
 

@@ -110,7 +110,7 @@ def main() -> None:
         path = target / f"{song}.{module[:4].decode().lower()}"
         path.write_bytes(module)
         print(f"{path}: {len(module)} bytes")
-    write_info(target, game, modules)
+    write_info(target, source, game, modules)
 
 
 if __name__ == "__main__":

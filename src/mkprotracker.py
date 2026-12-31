@@ -102,7 +102,7 @@ def main() -> None:
     for path, module in zip(paths, modules.values(), strict=True):
         path.write_bytes(module)
         print(f"{path}: {len(module)} bytes")
-    write_info(target, game, modules)
+    write_info(target, source, game, modules)
 
 
 if __name__ == "__main__":

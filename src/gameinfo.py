@@ -22,17 +22,39 @@
 """Describe a finished rip in a JSON file, as the music formats have no room for it."""
 
 import json
+import sys
 from collections.abc import Iterable
 from pathlib import Path
 
 GAMES = Path(__file__).with_name("games.json")
 
 
-def write_info(target: Path, game: str, songs: Iterable[str]) -> None:
-    """Write what is known about a game next to its music, in a file or folder."""
+def write_info(
+    target: Path, source: Path, game: str, songs: Iterable[str], **player: object
+) -> None:
+    """Write what is known about a game next to its music, in a file or folder.
+
+    The rest says where the player is in the game's program. It comes from the script
+    itself, so that it holds for the release at hand.
+    """
     info = json.loads(GAMES.read_text(encoding="utf-8"))[game]
     info["songs"] = list(songs)
+    rip = info.pop("rip")
+    info["rip"] = {"script": Path(sys.argv[0]).name, "source": source.name, **rip}
+    if player:
+        info["rip"]["player"] = {name: _in_hex(at) for name, at in player.items()}
     path = target / "info.json" if target.is_dir() else Path(f"{target}.json")
     path.write_text(
         json.dumps(info, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
+
+
+def _in_hex(place: object) -> object:
+    """Write addresses as people do; a range includes its last byte."""
+    if isinstance(place, int):
+        return f"{place:#x}"
+    if isinstance(place, range):
+        return f"{place.start:#x}-{place.stop - 1:#x}"
+    if isinstance(place, (list, tuple)):
+        return [_in_hex(part) for part in place]
+    return place

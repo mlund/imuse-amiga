@@ -794,7 +794,20 @@ def main() -> None:
         variation = f", variation {subsong.track}" if subsong.track else ""
         names.append(f"{song.room}{variation}")
         print(f"{n:3}  sound {song.sound:3}  {names[-1]}")
-    write_info(target, game.release.files, names)
+    engine = game.release.engine
+    write_info(
+        target,
+        source,
+        game.release.files,
+        names,
+        program=game.release.files,
+        base=Engine.BASE,
+        code=range(engine.start, engine.end),
+        init=engine.init,
+        start_sound=engine.start_sound,
+        tick_sequencer=engine.tick_sequencer,
+        tick_paula=engine.tick_paula,
+    )
 
 
 if __name__ == "__main__":

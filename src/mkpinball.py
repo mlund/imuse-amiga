@@ -72,7 +72,7 @@ def main() -> None:
         sys.exit(f"{source}: {e}")
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_bytes(module)
-    write_info(target, "pinball", [target.name])
+    write_info(target, source, "pinball", [target.name])
     print(f"{target}: 4 songs")
 
 

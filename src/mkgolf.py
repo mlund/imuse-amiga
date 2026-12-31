@@ -86,7 +86,7 @@ def main() -> None:
     (target / "Instruments").mkdir(parents=True, exist_ok=True)
     for name, data in files.items():
         (target / name).write_bytes(data)
-    write_info(target, "nicklaus", ["tiny.nicklaus"])
+    write_info(target, source, "nicklaus", ["tiny.nicklaus"])
     print(f"{target}: 1 song, {len(files) - 1} instrument files")
 
 

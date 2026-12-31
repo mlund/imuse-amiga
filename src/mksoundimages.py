@@ -74,7 +74,7 @@ def main() -> None:
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_bytes(music)
     print(f"{target}: {len(music)} bytes")
-    write_info(target, game, [target.name])
+    write_info(target, source, game, [target.name])
 
 
 if __name__ == "__main__":

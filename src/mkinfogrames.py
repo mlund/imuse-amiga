@@ -160,7 +160,7 @@ def main() -> None:
     for name, data in out.items():
         (target / name).write_bytes(data)
         print(f"{target / name}: {len(data)} bytes")
-    write_info(target, game, [name for name in out if name.endswith(".dum")])
+    write_info(target, source, game, [name for name in out if name.endswith(".dum")])
 
 
 if __name__ == "__main__":

@@ -18,7 +18,18 @@
     "notes": [
       "Amiga arrangement by J. Anthony White and Robin Goldstein.",
       "Some songs start with silence or have a beep for instruments missing from the disks."
-    ]
+    ],
+    "rip": {
+      "method": "The game's own player and songs, in a module",
+      "files": [
+        "monkey2",
+        "monkey2.000",
+        "monkey2.001-011",
+        "amiga1-11.ims"
+      ],
+      "packing": "None; the game's data is XORed with 0x69",
+      "addresses": "As the linker lays the hunks out from the base"
+    }
   },
   "atlantis": {
     "title": "Indiana Jones and the Fate of Atlantis",
@@ -41,7 +52,18 @@
       "Indiana Jones theme by John Williams.",
       "Amiga conversion by Robin Goldstein.",
       "The French release (SPS 1639) is from 1993."
-    ]
+    ],
+    "rip": {
+      "method": "The game's own player and songs, in a module",
+      "files": [
+        "atlantis",
+        "atlantis.000",
+        "atlantis.001-011",
+        "amiga1-11.ims"
+      ],
+      "packing": "None; the game's data is XORed with 0x69",
+      "addresses": "As the linker lays the hunks out from the base"
+    }
   },
   "capone": {
     "title": "Capone",
@@ -59,7 +81,14 @@
       "The game has a player of its own; the rip is adapted to sound the same in Sonix.",
       "The game calls the song \"maple\" and plays it with a bare square wave.",
       "Plays at NTSC speed."
-    ]
+    ],
+    "rip": {
+      "method": "Scores and instruments converted for the Sonix replayer",
+      "files": [
+        "maple.smus"
+      ],
+      "packing": null
+    }
   },
   "creature": {
     "title": "Creature",
@@ -78,7 +107,15 @@
     "notes": [
       "The game has a player of its own; the rip is adapted to sound the same in Sonix.",
       "Plays at NTSC speed."
-    ]
+    ],
+    "rip": {
+      "method": "Scores and instruments converted for the Sonix replayer",
+      "files": [
+        "song.smus",
+        "music"
+      ],
+      "packing": "None; music is an archive"
+    }
   },
   "pow": {
     "title": "P.O.W.",
@@ -97,7 +134,15 @@
     "notes": [
       "The game has a player of its own; the rip is adapted to sound the same in Sonix.",
       "Plays at NTSC speed."
-    ]
+    ],
+    "rip": {
+      "method": "Scores and instruments converted for the Sonix replayer",
+      "files": [
+        "song.smus",
+        "8SVX instruments"
+      ],
+      "packing": null
+    }
   },
   "pinball": {
     "title": "First Person Pinball",
@@ -116,7 +161,14 @@
     "notes": [
       "One file with four songs, copied unchanged from the disk.",
       "The game plays the music at less than half the volume."
-    ]
+    ],
+    "rip": {
+      "method": "Files copied unchanged",
+      "files": [
+        "rrpbcode"
+      ],
+      "packing": null
+    }
   },
   "desert": {
     "title": "It Came from the Desert",
@@ -137,7 +189,20 @@
     "notes": [
       "The sequel, Antheads (SPS 0262, 1990), has the same music.",
       "The WAV files are samples from the game, not songs."
-    ]
+    ],
+    "rip": {
+      "method": "Songs and instruments taken out of the game's files",
+      "files": [
+        "dshell",
+        "scores",
+        "insts",
+        "sfx/o.rff",
+        "sfx/o.ss",
+        "sfx/voice1 or voice2",
+        "rs"
+      ],
+      "packing": "Archives without packing; some samples have one octave of three"
+    }
   },
   "lords": {
     "title": "Lords of the Rising Sun",
@@ -157,7 +222,14 @@
     "notes": [
       "Published by Mirrorsoft in Europe (SPS 0133).",
       "The game numbers its songs; the names are ours, after the scenes they play in."
-    ]
+    ],
+    "rip": {
+      "method": "Songs and instruments taken out of the game's files",
+      "files": [
+        "*.bolt"
+      ],
+      "packing": "Cinemaware's .bolt archives, with run-length packing"
+    }
   },
   "moonwalker": {
     "title": "Moonwalker",
@@ -175,7 +247,14 @@
     ],
     "notes": [
       "Repeats recordings of Speed Demon, Bad and Smooth Criminal. Who made the Amiga version is unknown."
-    ]
+    ],
+    "rip": {
+      "method": "Scores and instruments converted for the Sonix replayer",
+      "files": [
+        "No files: blocks tagged EMSN on both disks"
+      ],
+      "packing": null
+    }
   },
   "dragon": {
     "title": "Rise of the Dragon",
@@ -195,7 +274,15 @@
     ],
     "notes": [
       "Some drum notes are silent, as in the game."
-    ]
+    ],
+    "rip": {
+      "method": "Songs and instruments taken out of the game's files",
+      "files": [
+        "volume.rmf",
+        "volume.001-010"
+      ],
+      "packing": "Archives without packing"
+    }
   },
   "doom": {
     "title": "The Amazing Spider-Man and Captain America in Dr. Doom's Revenge!",
@@ -211,7 +298,16 @@
     ],
     "notes": [
       "SPS dates this release to 1990."
-    ]
+    ],
+    "rip": {
+      "method": "Songs and instruments taken out of the game's files",
+      "files": [
+        "SMUS songs",
+        "*.instr",
+        "*.ss"
+      ],
+      "packing": null
+    }
   },
   "spot": {
     "title": "Spot: The Computer Game",
@@ -227,7 +323,16 @@
     ],
     "notes": [
       "Nine songs lack settings that UADE needs; the rip adds those the game falls back on."
-    ]
+    ],
+    "rip": {
+      "method": "Songs and instruments taken out of the game's files",
+      "files": [
+        "SMUS songs",
+        "*.instr",
+        "*.ss"
+      ],
+      "packing": null
+    }
   },
   "winter": {
     "title": "The Games: Winter Edition",
@@ -247,7 +352,19 @@
     ],
     "notes": [
       "Has 15 tunes and 16 national anthems."
-    ]
+    ],
+    "rip": {
+      "method": "Songs and instruments taken out of the game's files",
+      "files": [
+        "winteredition",
+        "*.mu",
+        "*.tiny",
+        "*.sy",
+        "*.ss",
+        "*.rf"
+      ],
+      "packing": null
+    }
   },
   "stooges": {
     "title": "The Three Stooges",
@@ -266,7 +383,20 @@
     "notes": [
       "Without speech and effects.",
       "Plays at NTSC speed."
-    ]
+    ],
+    "rip": {
+      "method": "The game's own player and songs, in a module",
+      "files": [
+        "3s",
+        "z/tw",
+        "z/waa",
+        "z/wal",
+        "z/wsa",
+        "z/wsl"
+      ],
+      "packing": "The waveforms in z/tw, by the game's own packer",
+      "addresses": "Code addresses count from the code hunk, data_hunk from the data hunk"
+    }
   },
   "twilight": {
     "title": "The Twilight Zone",
@@ -280,7 +410,16 @@
     "sps": [
       "1486"
     ],
-    "notes": []
+    "notes": [],
+    "rip": {
+      "method": "Songs and instruments taken out of the game's files",
+      "files": [
+        "SMUS songs",
+        "*.instr",
+        "*.ss"
+      ],
+      "packing": null
+    }
   },
   "timerace": {
     "title": "Time Race",
@@ -298,7 +437,17 @@
       "SPS dates this release to 1992.",
       "The game has a player of its own; the rip is adapted to sound the same in Sonix.",
       "Scratchy drums are the game's own."
-    ]
+    ],
+    "rip": {
+      "method": "Scores and instruments converted for the Sonix replayer",
+      "files": [
+        "*.smus",
+        "mus.tab",
+        "mus.dat",
+        "mus2.dat"
+      ],
+      "packing": "Samples as steps of 4 bits, which loses detail"
+    }
   },
   "basketball": {
     "title": "TV Sports: Basketball",
@@ -316,7 +465,14 @@
     ],
     "notes": [
       "Published by Mirrorsoft in Europe (SPS 2122)."
-    ]
+    ],
+    "rip": {
+      "method": "Songs and instruments taken out of the game's files",
+      "files": [
+        "fluff.bolt"
+      ],
+      "packing": "Cinemaware's .bolt archives, with run-length packing"
+    }
   },
   "boxing": {
     "title": "4D Sports Boxing",
@@ -335,7 +491,18 @@
     ],
     "notes": [
       "The game's credits are for sound and music together, and also name Brian Plank and Frank Barchard."
-    ]
+    ],
+    "rip": {
+      "method": "The game's own player and songs, in a module",
+      "files": [
+        "4dboxing",
+        "boxms.vce",
+        "boxnew.slb",
+        "*.kms"
+      ],
+      "packing": null,
+      "addresses": "Addresses count from 0, with the program's hunks laid end to end"
+    }
   },
   "beholder": {
     "title": "Eye of the Beholder",
@@ -355,7 +522,16 @@
       "Without effects.",
       "Plays at NTSC speed.",
       "The songs play once; they don't loop."
-    ]
+    ],
+    "rip": {
+      "method": "The game's own player and songs, in a module",
+      "files": [
+        "eob1",
+        "*.cps"
+      ],
+      "packing": "Westwood's CPS files: LCW (format 80) or run-length packing",
+      "addresses": "Addresses count from 0, with the program's hunks laid end to end"
+    }
   },
   "beholder2": {
     "title": "Eye of the Beholder II: The Legend of Darkmoon",
@@ -377,7 +553,18 @@
       "The songs play once; they don't loop.",
       "Tunes heard during the game carry their names from the disk.",
       "The game plays the three parts of the ending in a row, over and over."
-    ]
+    ],
+    "rip": {
+      "method": "The game's own player and songs, in a module",
+      "files": [
+        "eobii",
+        "*.cps",
+        "*.sam",
+        "*.out"
+      ],
+      "packing": "Westwood's CPS files: LCW (format 80) or run-length packing",
+      "addresses": "Addresses count from 0, with the program's hunks laid end to end"
+    }
   },
   "champions": {
     "title": "Champions of Krynn",
@@ -397,7 +584,18 @@
       "Without effects.",
       "Plays at NTSC speed.",
       "A few of its lowest notes are only clicks, as in the game: they overflow its replayer."
-    ]
+    ],
+    "rip": {
+      "method": "The game's own player and songs, in a module",
+      "files": [
+        "game",
+        "sounddata",
+        "periodtable",
+        "krynn"
+      ],
+      "packing": null,
+      "addresses": "Addresses count from 0, with the program's hunks laid end to end"
+    }
   },
   "deathknights": {
     "title": "Death Knights of Krynn",
@@ -418,7 +616,18 @@
       "Without effects.",
       "Plays at NTSC speed.",
       "The songs carry their names from the disk."
-    ]
+    ],
+    "rip": {
+      "method": "The game's own player and songs, in a module",
+      "files": [
+        "game",
+        "sounddata",
+        "periodtable",
+        "*.smu"
+      ],
+      "packing": "The program, with Imploder",
+      "addresses": "Addresses count from 0, with the program's hunks laid end to end, after unpacking"
+    }
   },
   "buckrogers": {
     "title": "Buck Rogers: Countdown to Doomsday",
@@ -439,7 +648,19 @@
       "Without effects.",
       "Plays at NTSC speed.",
       "The songs are named after where the story plays them."
-    ]
+    ],
+    "rip": {
+      "method": "The game's own player and songs, in a module",
+      "files": [
+        "game",
+        "sounddata",
+        "periodtable",
+        "x0-x5",
+        "x7"
+      ],
+      "packing": "The program: runs, then Huffman codes for words",
+      "addresses": "Addresses count from 0, with the program's hunks laid end to end, after unpacking"
+    }
   },
   "k240": {
     "title": "K240",
@@ -459,7 +680,15 @@
       "The intro's sound effects are part of the music.",
       "The game itself has no music.",
       "Intro 1 uses effects 9xx and E9x, which the intro's own replayer ignores."
-    ]
+    ],
+    "rip": {
+      "method": "Modules unpacked and cut out",
+      "files": [
+        "data1.bin",
+        "data2.bin"
+      ],
+      "packing": "Crunch-Mania"
+    }
   },
   "wrangler": {
     "title": "Wrangler",
@@ -477,7 +706,21 @@
     ],
     "notes": [
       "The Amiga conversion and sound effects are credited to Michelangelo."
-    ]
+    ],
+    "rip": {
+      "method": "The game's own player and songs, in a module",
+      "files": [
+        "rcode.prg",
+        "finalmix2.smus",
+        "founts4.smus",
+        "bass2",
+        "bassguitar",
+        "snare",
+        "acoustic_guitar"
+      ],
+      "packing": null,
+      "addresses": "Addresses count from 0, with the program's hunks laid end to end"
+    }
   },
   "mousetrap": {
     "title": "Mouse Trap",
@@ -496,7 +739,17 @@
     "notes": [
       "The song is Golliwog's Cakewalk, from Children's Corner.",
       "The game makes every sound from one 8-byte sine wave."
-    ]
+    ],
+    "rip": {
+      "method": "The game's own player and songs, in a module",
+      "files": [
+        "mousetrap",
+        "cakewalk.sng",
+        "soudata.bin"
+      ],
+      "packing": null,
+      "addresses": "Addresses count from 0, with the program's hunks laid end to end"
+    }
   },
   "hellbent": {
     "title": "Hellbent",
@@ -514,7 +767,15 @@
     ],
     "notes": [
       "The song data is the same as in the Atari ST version. The Amiga imitates the ST's sound chip to play it."
-    ]
+    ],
+    "rip": {
+      "method": "The game's own player and songs, in a module",
+      "files": [
+        "No files: one block of 0x1800 bytes per track"
+      ],
+      "packing": null,
+      "addresses": "As the game has them in memory"
+    }
   },
   "nicklaus": {
     "title": "Jack Nicklaus' Unlimited Golf & Course Design",
@@ -530,7 +791,14 @@
     ],
     "notes": [
       "The game and its course designer each have a copy of the same song."
-    ]
+    ],
+    "rip": {
+      "method": "Songs and instruments taken out of the game's files",
+      "files": [
+        "gmusic.dat"
+      ],
+      "packing": null
+    }
   },
   "kathedrale": {
     "title": "Die Kathedrale",
@@ -546,7 +814,14 @@
     ],
     "notes": [
       "The publisher's logo has another tune, which Modland has as Dr. Awesome's Software 2000."
-    ]
+    ],
+    "rip": {
+      "method": "Module cut to its length",
+      "files": [
+        "mod.kathedrale-sound"
+      ],
+      "packing": null
+    }
   },
   "actionservice": {
     "title": "Action Service",
@@ -561,7 +836,15 @@
       "1949",
       "1950"
     ],
-    "notes": []
+    "notes": [],
+    "rip": {
+      "method": "Files unpacked",
+      "files": [
+        "sa.hip",
+        "sa.ins"
+      ],
+      "packing": "Infogrames' own: runs and prefix codes, up to 15 times over"
+    }
   },
   "combatcourse": {
     "title": "Combat Course",
@@ -575,7 +858,15 @@
     "sps": [
       "2316"
     ],
-    "notes": []
+    "notes": [],
+    "rip": {
+      "method": "Files unpacked",
+      "files": [
+        "sa.hip",
+        "sa.ins"
+      ],
+      "packing": "Infogrames' own: runs and prefix codes, up to 15 times over"
+    }
   },
   "lightcorridor": {
     "title": "The Light Corridor",
@@ -589,7 +880,15 @@
     "sps": [
       "0526"
     ],
-    "notes": []
+    "notes": [],
+    "rip": {
+      "method": "Files copied unchanged",
+      "files": [
+        "music.dum",
+        "music.ins"
+      ],
+      "packing": null
+    }
   },
   "recognizeme": {
     "title": "Recognize Me",
@@ -605,7 +904,15 @@
     ],
     "notes": [
       "The jingles in brerecon.dum are left out: the game starts their phrases one by one, so the file is silent by itself."
-    ]
+    ],
+    "rip": {
+      "method": "Files copied unchanged",
+      "files": [
+        "forme.dum",
+        "forme.ins"
+      ],
+      "packing": null
+    }
   },
   "timebird": {
     "title": "The Quest for the Time-Bird",
@@ -622,7 +929,15 @@
     ],
     "notes": [
       "The French release, La Quête de l'Oiseau du Temps, has the same music."
-    ]
+    ],
+    "rip": {
+      "method": "Files copied unchanged",
+      "files": [
+        "*.dum",
+        "*.ins"
+      ],
+      "packing": null
+    }
   },
   "toyottes": {
     "title": "The Toyottes",
@@ -638,7 +953,15 @@
     ],
     "notes": [
       "The intro song is left out, as Modland has it as rh-bobo.fil."
-    ]
+    ],
+    "rip": {
+      "method": "Files copied unchanged",
+      "files": [
+        "toyot.dum",
+        "toyot.ins"
+      ],
+      "packing": null
+    }
   },
   "jonathan": {
     "title": "Jonathan: The Next Artventure",
@@ -654,7 +977,14 @@
     ],
     "notes": [
       "Most modules are loops of about eight seconds, and some are only sounds."
-    ]
+    ],
+    "rip": {
+      "method": "Files copied unchanged",
+      "files": [
+        "Files that start with MMD0"
+      ],
+      "packing": null
+    }
   },
   "simlife": {
     "title": "SimLife",
@@ -675,7 +1005,14 @@
     ],
     "notes": [
       "The song names are ours. Songs 3 and 7 differ in a few bytes between releases."
-    ]
+    ],
+    "rip": {
+      "method": "Modules cut out of a file of resources",
+      "files": [
+        "res2, res4 or res6, by release"
+      ],
+      "packing": null
+    }
   },
   "solitaire": {
     "title": "Solitaire's Journey",
@@ -691,7 +1028,16 @@
     ],
     "notes": [
       "Disk credit: \"Music and Artwork Converted by Michael Hiebert\"."
-    ]
+    ],
+    "rip": {
+      "method": "Files copied unchanged",
+      "files": [
+        "bow",
+        "solmusic",
+        "q1music-q4music"
+      ],
+      "packing": null
+    }
   },
   "aliex": {
     "title": "Aliex",
@@ -707,7 +1053,14 @@
     ],
     "notes": [
       "The file has 6 songs."
-    ]
+    ],
+    "rip": {
+      "method": "Files copied unchanged",
+      "files": [
+        "muz0.dat"
+      ],
+      "packing": null
+    }
   },
   "orbitaldestroyer": {
     "title": "Orbital Destroyer",
@@ -723,7 +1076,14 @@
     ],
     "notes": [
       "The file has 5 songs."
-    ]
+    ],
+    "rip": {
+      "method": "Files copied unchanged",
+      "files": [
+        "muz0"
+      ],
+      "packing": null
+    }
   },
   "builderland": {
     "title": "BuilderLand",
@@ -739,7 +1099,16 @@
     ],
     "notes": [
       "The song names are ours. \"drone\" is a sound more than a song."
-    ]
+    ],
+    "rip": {
+      "method": "The game's own player and songs, in a module",
+      "files": [
+        "musique",
+        "music.all"
+      ],
+      "packing": null,
+      "addresses": "Addresses count from 0, with the program's hunks laid end to end"
+    }
   },
   "crazyshot": {
     "title": "Crazy Shot",
@@ -755,7 +1124,16 @@
     ],
     "notes": [
       "The song name is ours."
-    ]
+    ],
+    "rip": {
+      "method": "The game's own player and songs, in a module",
+      "files": [
+        "fora.ln",
+        "music.all"
+      ],
+      "packing": null,
+      "addresses": "Addresses count from 0, with the program's hunks laid end to end"
+    }
   },
   "quadrel": {
     "title": "Quadrel",
@@ -772,7 +1150,15 @@
     ],
     "notes": [
       "The song name is ours. Both releases have the same music."
-    ]
+    ],
+    "rip": {
+      "method": "The game's own player and songs, in a module",
+      "files": [
+        "No files: program at 0xbb000 on the disk, music at 0x1c600"
+      ],
+      "packing": null,
+      "addresses": "As the game has them in memory"
+    }
   },
   "ebonstar": {
     "title": "EbonStar",
@@ -788,6 +1174,17 @@
     ],
     "notes": [
       "The game puts its music together at random from ten tracks. This is one run of about five minutes."
-    ]
+    ],
+    "rip": {
+      "method": "The game's own player and songs, in a module",
+      "files": [
+        "es",
+        "score",
+        "soundeffects",
+        "wavememory"
+      ],
+      "packing": null,
+      "addresses": "Addresses count from 0, with the program's hunks laid end to end"
+    }
   }
 }

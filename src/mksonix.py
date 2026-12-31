@@ -162,7 +162,7 @@ def main() -> None:
         (target / name).write_bytes(data)
     songs = [name for name in files if name.startswith("smus.")]
     if game := next((GAMES[name] for name in songs if name in GAMES), None):
-        write_info(target, game, songs)
+        write_info(target, source, game, songs)
     print(f"{target}: songs: {len(songs)}, instrument files: {len(files) - len(songs)}")
 
 

@@ -178,7 +178,7 @@ def main() -> None:
     for name, data in files.items():
         (target / name).write_bytes(data)
     songs = [name for name in files if name.startswith("tiny.")]
-    write_info(target, "desert", songs)
+    write_info(target, source, "desert", songs)
     sounds = [name for name in files if name.endswith(".wav")]
     instruments = len(files) - len(songs) - len(sounds)
     print(f"{target}: {len(songs)} songs, {instruments} instrument files")
