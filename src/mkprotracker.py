@@ -25,12 +25,13 @@
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
-"""Extract the ProTracker modules of Crown, Detroit, K240 and Die Kathedrale.
+"""Extract the ProTracker modules of five Amiga games.
 
 usage: mkprotracker.py SOURCE OUT    (Python 3.10 or newer)
 
-SOURCE is the SPS zip: 1090, 1861 (or 2215, in German), 1565 or 0518. OUT is a folder,
-but a file for Die Kathedrale, which has a single module.
+SOURCE is the SPS zip of Crown (1090), Detroit (1861, or 2215 in German), K240 (1565),
+Die Kathedrale (0518) or Nathan Never (2667). OUT is a folder, but a file for Die
+Kathedrale, which has a single module.
 
 The licence above covers this script, not the music.
 """
@@ -43,6 +44,7 @@ from pathlib import Path
 from amigadisk import GameError, adf_tree, read_disks, u32
 from crunchmania import decrunch
 from gameinfo import write_info
+from imploder import explode_with_library
 from propack import unpack
 
 # The songs' files on the first disk
@@ -60,6 +62,31 @@ CROWN = {
     "arabia": (1, 0x69721),
 }
 TITLE_BYTES = 20
+# Nathan Never's songs for the levels are files, by disk. The rest are in programs.
+NEVER_PROGRAMS = {
+    "metallica": "nathan-track",
+    "masterofpuppets": "never-atmo2",
+    "blackdeathavenger": "atmo-level1",
+    "vietvodao": "nevertunnel",
+    "bequick": "never failure",
+    "postatomic": "never-ending",
+}
+NEVER_LEVELS = {
+    2: {
+        "music01": "lev1-area1.1",
+        "music06": "lev1-area1.1 (2)",  # another song with the same name
+        "music02": "lev1-area2",
+        "music03": "lev1-area4",
+        "music04": "lev1-area5",
+        "music05": "lev1-area6",
+    },
+    1: {
+        "music01": "lev2-area1",
+        "music02": "lev2-area3",
+        "music03": "lev2-area4",
+        "music04": "lev2-area5",
+    },
+}
 DETROIT = "mod.intro", "mod.detroit"  # one on each disk
 DETROIT_PACKED = b"LZWH"
 MODULE_POINTER = 8  # in K240's unpacked files
@@ -89,11 +116,26 @@ def _find_modules(source: Path) -> tuple[str, dict[str, bytes]]:
         intro, tunes = (unpack(files[name], DETROIT_PACKED) for name in DETROIT)
         # The game loads the second over the first, which has the rest of it.
         return "detroit", {"intro": intro, "detroit": tunes + intro[len(tunes) :]}
+    if NEVER_PROGRAMS.keys() <= files.keys():
+        return "nathannever", _find_never_modules(disks, files)
     game = next((g for g, songs in SONGS.items() if songs.keys() <= files.keys()), "")
     if not game:
         raise GameError("not a supported game")
     unpacker = _unpack_k240 if game == "k240" else bytes
     return game, {song: unpacker(files[name]) for name, song in SONGS[game].items()}
+
+
+def _find_never_modules(
+    disks: list[bytes], files: dict[str, bytes]
+) -> dict[str, bytes]:
+    modules = {}
+    for name, song in NEVER_PROGRAMS.items():
+        image, _ = explode_with_library(files[name], files["explode.library"], 0)
+        modules[song] = bytes(image[image.index(b"M.K.") - TAG :])
+    for disk, songs in NEVER_LEVELS.items():
+        files = dict(adf_tree(disks[disk]))
+        modules |= {song: files[name] for name, song in songs.items()}
+    return modules
 
 
 def _read_module(module: bytes) -> bytes:

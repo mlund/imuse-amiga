@@ -33,6 +33,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Lords of the Rising Sun | US (SPS 1779), Mirrorsoft (SPS 0133) | 19 | `mklords.py` |
 | Moonwalker | SPS 0875 | 3 | `mkmoonwalker.py` |
 | Mouse Trap | SPS 0235 | 1 | `mkmousetrap.py` |
+| Nathan Never | SPS 2667 | 16 | `mkprotracker.py` |
 | Orbital Destroyer | SPS 2230 | 5 | `mksoundimages.py` |
 | P.O.W. | SPS 0080 | 1 | `mkactionware.py` |
 | Quadrel | SPS 0380, 2407 | 1 | `mkloriciel.py` |
@@ -378,13 +379,14 @@ uade123 "rips/SimLife/simlife 1.mmd1"
 - The source is the SPS zip.
 - The output is the game's modules, unchanged. Those of SimLife have no names in the game.
 
-### ProTracker: Crown, Detroit, K240, Die Kathedrale
+### ProTracker: Crown, Detroit, K240, Die Kathedrale, Nathan Never
 
 ```sh
 python3 src/mkprotracker.py "Crown.zip" rips/Crown
 python3 src/mkprotracker.py "Detroit.zip" rips/Detroit
 python3 src/mkprotracker.py "K240.zip" rips/K240
 python3 src/mkprotracker.py "Die Kathedrale.zip" "rips/Die Kathedrale.mod"
+python3 src/mkprotracker.py "Nathan Never.zip" "rips/Nathan Never"
 uade123 "rips/K240/intro 1.mod"
 ```
 
@@ -400,6 +402,7 @@ uade123 "rips/K240/intro 1.mod"
   three notes of `lurch` start later in a player than in the game, and some blips repeat.
 - Die Kathedrale has one. The tune over the publisher's logo is left out: it is archived
   as Dr. Awesome's `software 2000`.
+- Nathan Never has 16: ten for the levels, and six from the intro, the ending and between.
 
 ### David Whittaker: First Person Pinball
 

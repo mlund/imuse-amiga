@@ -1262,5 +1262,36 @@
       ],
       "packing": "ProPack, method 2"
     }
+  },
+  "nathannever": {
+    "title": "Nathan Never",
+    "author": "Marco Filippini",
+    "author_source": "credits in the game",
+    "year": 1993,
+    "developer": null,
+    "publisher": "Genias",
+    "platform": "Amiga",
+    "format": "ProTracker module",
+    "sps": [
+      "2667"
+    ],
+    "notes": [
+      "Two songs for the first level are both called lev1-area1.1. The second has rain and thunder."
+    ],
+    "rip": {
+      "method": "Modules copied from files, and cut out of unpacked programs",
+      "files": [
+        "metallica",
+        "masterofpuppets",
+        "blackdeathavenger",
+        "vietvodao",
+        "bequick",
+        "postatomic",
+        "explode.library",
+        "music01-06",
+        "music01-04"
+      ],
+      "packing": "Imploder, with explode.library (the programs)"
+    }
   }
 }
