@@ -2280,5 +2280,271 @@
       ],
       "packing": "LZW"
     }
+  },
+  "conflict-europe": {
+    "title": "Conflict: Europe",
+    "author": null,
+    "year": 1989,
+    "developer": null,
+    "publisher": "PSS",
+    "platform": "Amiga",
+    "format": "Own player, as a DeliTracker custom module",
+    "sps": [
+      "0307",
+      "2648"
+    ],
+    "notes": [
+      "The game repeats the song.",
+      "Both releases have the same file."
+    ],
+    "rip": {
+      "method": "The game's own player and song, in a module",
+      "files": [
+        "ce.msc"
+      ],
+      "packing": null
+    }
+  },
+  "renegade": {
+    "title": "Renegade",
+    "author": "Tim Follin",
+    "author_source": "credits in the program",
+    "year": 1989,
+    "developer": "Software Creations",
+    "publisher": "Imagine",
+    "platform": "Amiga",
+    "format": "Tim Follin's own player, as a DeliTracker custom module",
+    "sps": [
+      "1966"
+    ],
+    "notes": [
+      "The song has three voices; the game keeps the fourth for its effects.",
+      "The game repeats the song."
+    ],
+    "rip": {
+      "method": "The game's own player and song, in a module",
+      "files": [
+        "renegade"
+      ],
+      "packing": null,
+      "addresses": "Addresses count from the start of the loaded program"
+    }
+  },
+  "autoduel": {
+    "title": "AutoDuel",
+    "author": null,
+    "year": 1988,
+    "developer": "Origin Systems",
+    "publisher": "Origin Systems",
+    "platform": "Amiga",
+    "format": "Own format, as in Moebius; a DeliTracker custom module",
+    "sps": [
+      "0916"
+    ],
+    "notes": [
+      "The songs are numbered as in the game, which has no names for them. The longest come first.",
+      "The noise differs each time the game starts. Here it is always the same."
+    ],
+    "rip": {
+      "method": "The songs' notes, worked out by the rules of the game's own player, and the game's waves",
+      "files": [
+        "autoduel.slb"
+      ],
+      "packing": null
+    }
+  },
+  "windwalker": {
+    "title": "Windwalker",
+    "author": null,
+    "year": 1989,
+    "developer": "Origin Systems",
+    "publisher": "Origin Systems",
+    "platform": "Amiga",
+    "format": "Own format, as in Moebius; a DeliTracker custom module",
+    "sps": [
+      "1391"
+    ],
+    "notes": [
+      "The songs are numbered as in the game, which has no names for them. The longest come first."
+    ],
+    "rip": {
+      "method": "The songs' notes, worked out by the rules of the game's own player, and the game's waves",
+      "files": [
+        "windwalk.slb"
+      ],
+      "packing": null
+    }
+  },
+  "starflight": {
+    "title": "Starflight",
+    "author": null,
+    "year": 1986,
+    "developer": "Binary Systems",
+    "publisher": "Electronic Arts",
+    "platform": "Amiga",
+    "format": "Own format, as in Moebius; a DeliTracker custom module",
+    "sps": [
+      "0855"
+    ],
+    "notes": [
+      "The songs are numbered as in the game, which has no names for them. The longest come first.",
+      "Starflight II has the same file of songs."
+    ],
+    "rip": {
+      "method": "The songs' notes, worked out by the rules of the game's own player, and the game's waves",
+      "files": [
+        "starflt.slb"
+      ],
+      "packing": null
+    }
+  },
+  "curse-azure-bonds": {
+    "title": "Curse of the Azure Bonds",
+    "author": null,
+    "year": 1991,
+    "developer": "SSI",
+    "publisher": "SSI",
+    "platform": "Amiga",
+    "format": "Own format, as in Moebius; a DeliTracker custom module",
+    "sps": [
+      "0982"
+    ],
+    "notes": [
+      "The songs are numbered as in the game, which has no names for them. The longest come first."
+    ],
+    "rip": {
+      "method": "The songs' notes, worked out by the rules of the game's own player, and the game's waves",
+      "files": [
+        "curse.slb"
+      ],
+      "packing": null
+    }
+  },
+  "gateway-savage-frontier": {
+    "title": "Gateway to the Savage Frontier",
+    "author": null,
+    "year": 1991,
+    "developer": null,
+    "publisher": "SSI",
+    "platform": "Amiga",
+    "format": "Own format, as in Moebius; a DeliTracker custom module",
+    "sps": [
+      "2160"
+    ],
+    "notes": [
+      "The songs are numbered as in the game, which has no names for them. The longest come first."
+    ],
+    "rip": {
+      "method": "The songs' notes, worked out by the rules of the game's own player, and the game's waves",
+      "files": [
+        "gateway.slb"
+      ],
+      "packing": null
+    }
+  },
+  "treasures-savage-frontier": {
+    "title": "Treasures of the Savage Frontier",
+    "author": null,
+    "year": 1992,
+    "developer": null,
+    "publisher": "U.S. Gold",
+    "platform": "Amiga",
+    "format": "Own format, as in Moebius; a DeliTracker custom module",
+    "sps": [
+      "0992"
+    ],
+    "notes": [
+      "The songs are numbered as in the game, which has no names for them. The longest come first."
+    ],
+    "rip": {
+      "method": "The songs' notes, worked out by the rules of the game's own player, and the game's waves",
+      "files": [
+        "treasure.slb"
+      ],
+      "packing": null
+    }
+  },
+  "ultima4": {
+    "title": "Ultima IV: Quest of the Avatar",
+    "author": null,
+    "year": 1988,
+    "developer": "Origin Systems",
+    "publisher": "Origin Systems",
+    "platform": "Amiga",
+    "format": "Origin's own, as a DeliTracker custom module",
+    "sps": [
+      "1390"
+    ],
+    "notes": [
+      "The names say where the game plays the songs, or are those of the files.",
+      "Plays at NTSC speed: the game counts screens.",
+      "The game looks for its one sound at a fixed address instead of where it loaded it, so what it plays depends on what is there. These songs use the sound in the file.",
+      "That sound is partly overwritten on the disk, mostly in the middle octaves. The songs marked as intact have it from Ultima III.",
+      "Of the six voices in the scores, the game plays the first three."
+    ],
+    "rip": {
+      "method": "The game's own player, scores and sound, in a module",
+      "files": [
+        "avatar",
+        "5 mus files",
+        "snds.bin"
+      ],
+      "packing": null,
+      "addresses": "Addresses count from 0, with the program's hunks laid end to end"
+    }
+  },
+  "ultima3": {
+    "title": "Ultima III: Exodus",
+    "author": null,
+    "year": 1986,
+    "developer": "Origin Systems",
+    "publisher": "Origin Systems",
+    "platform": "Amiga",
+    "format": "Origin's own, as a DeliTracker custom module",
+    "sps": [
+      "2800"
+    ],
+    "notes": [
+      "The names are the songs' numbers in the game. Song 9 and those after 11 are silence.",
+      "Plays at NTSC speed: the game counts screens."
+    ],
+    "rip": {
+      "method": "The game's own player, scores and sound, in a module",
+      "files": [
+        "exodus",
+        "mdta.bin",
+        "6 acc files"
+      ],
+      "packing": null,
+      "addresses": "Addresses count from 0, with the program's hunks laid end to end"
+    }
+  },
+  "championraj": {
+    "title": "Champion of the Raj",
+    "author": null,
+    "year": 1991,
+    "developer": "Level 9",
+    "publisher": "PSS",
+    "platform": "Amiga",
+    "format": "MIDI files with the game's own player, as a DeliTracker custom module",
+    "sps": [
+      "2300"
+    ],
+    "notes": [
+      "The first 17 songs are as in the game, which can't find its drums. The corrected versions have them.",
+      "The corrected versions also move notes without a pitch by octaves, and don't miss notes.",
+      "The songs jungle and tiger are the same as fight, and ghurka is the same as mogulemp."
+    ],
+    "rip": {
+      "method": "The game's own player, songs and sounds, in a module",
+      "files": [
+        "raj.prg",
+        "instr.dat",
+        "10 sp7 files",
+        "17 mid files"
+      ],
+      "packing": null,
+      "addresses": "Addresses count from the start of the loaded program"
+    }
   }
 }

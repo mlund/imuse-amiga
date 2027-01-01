@@ -5,51 +5,56 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 
 | Game | Release | Songs | Script |
 |---|---|---|---|
-| 4th & Inches | SPS 1230 | 7 | `mkfourthinches.py` |
-| Breach 2 | SPS 1195 | 3 | `mkomnitrend.py` |
-| Carlos | SPS 2299 | 7 | `mkcarlos.py` |
-| Centrefold Squares | SPS 0467 | 1 | `mkcds.py` |
-| Conan: The Cimmerian | SPS 2657 | 25 | `mkwff.py` |
-| Deluxe Strip Poker | SPS 1022 | 1 | `mkcds.py` |
-| DragonStrike | SPS 1479 | 5 | `mkdragonstrike.py` |
-| Dreadnoughts | SPS 0861 | 1 | `mkdreadnoughts.py` |
-| GFL Championship Baseball | SPS 2571 | 1 | `mkbaseball.py` |
-| Gunship | SPS 0658, SPS 1489 | 2 | `mkgunship.py` |
-| High Steel | SPS 1397 | 1 | `mkhighsteel.py` |
-| Hoversprint | SPS 2109 | 1 | `mkhoversprint.py` |
-| Hoyle's Book of Games 3 | SPS 2085 | 13 | `mkhoyle3.py` |
-| Les Manley in: Search for the King | SPS 2671 | 15 | `mkmanley.py` |
-| Moebius | SPS 1385 | 31 | `mkmoebius.py` |
-| Monkey Island 2: LeChuck's Revenge | English (SPS 0020) | 84 | `mkimuse.py` |
-| Indiana Jones and the Fate of Atlantis | English 1.06 (SPS 0851), French (SPS 1639) | 36 | `mkimuse.py` |
 | 4D Sports Boxing | SPS 0421 | 4 | `mkboxing.py` |
+| 4th & Inches | SPS 1230 | 7 | `mkfourthinches.py` |
 | Action Service | SPS 1949, 1950 | 1 | `mkinfogrames.py` |
 | Aliex | SPS 2961 | 6 | `mksoundimages.py` |
+| AutoDuel | SPS 0916 | 6 | `mkslb.py` |
+| Breach 2 | SPS 1195 | 3 | `mkomnitrend.py` |
+| Buck Rogers: Countdown to Doomsday | English (SPS 1994), German (SPS 0445) | 7 | `mkssi.py` |
 | BuilderLand | SPS 1923 | 5 | `mkloriciel.py` |
 | Capone | SPS 2359 | 1 | `mkactionware.py` |
+| Carlos | SPS 2299 | 7 | `mkcarlos.py` |
 | Cattivik: The Videogame | SPS 2752 | 8 | `mkprotracker.py` |
+| Centrefold Squares | SPS 0467 | 1 | `mkcds.py` |
+| Champion of the Raj | SPS 2300 | 32 | `mkchampionraj.py` |
+| Champions of Krynn | English (SPS 0986) | 1 | `mkssi.py` |
 | Combat Course | US (SPS 2316) | 1 | `mkinfogrames.py` |
+| Conan: The Cimmerian | SPS 2657 | 25 | `mkwff.py` |
+| Conflict: Europe | SPS 0307, 2648 | 1 | `mkconflicteurope.py` |
 | Crazy Shot | SPS 2404 | 1 | `mkloriciel.py` |
 | Creature | SPS 0846 | 1 | `mkactionware.py` |
 | Crown | SPS 1090 | 6 | `mkprotracker.py` |
+| Curse of the Azure Bonds | SPS 0982 | 3 | `mkslb.py` |
+| Death Knights of Krynn | English (SPS 0987) | 7 | `mkssi.py` |
+| Deluxe Strip Poker | SPS 1022 | 1 | `mkcds.py` |
 | Detroit | English (SPS 1861), German (Rüsselsheim, SPS 2215) | 8 | `mkprotracker.py` |
+| Die Kathedrale | SPS 0518 | 1 | `mkprotracker.py` |
+| DragonStrike | SPS 1479 | 5 | `mkdragonstrike.py` |
+| Dreadnoughts | SPS 0861 | 1 | `mkdreadnoughts.py` |
 | EbonStar | SPS 0915 | 1 | `mkebonstar.py` |
 | Eye of the Beholder | English (SPS 0116) | 3 | `mkbeholder.py` |
 | Eye of the Beholder II | English (SPS 0834) | 39 | `mkbeholder.py` |
-| Champions of Krynn | English (SPS 0986) | 1 | `mkssi.py` |
-| Death Knights of Krynn | English (SPS 0987) | 7 | `mkssi.py` |
-| Buck Rogers: Countdown to Doomsday | English (SPS 1994), German (SPS 0445) | 7 | `mkssi.py` |
-| Die Kathedrale | SPS 0518 | 1 | `mkprotracker.py` |
 | First Person Pinball | SPS 0418 | 4 | `mkpinball.py` |
+| Gateway to the Savage Frontier | SPS 2160 | 3 | `mkslb.py` |
+| GFL Championship Baseball | SPS 2571 | 1 | `mkbaseball.py` |
+| Gunship | SPS 0658, SPS 1489 | 2 | `mkgunship.py` |
 | HardBall! | SPS 0490 | 4 | `mkhardball.py` |
 | Hellbent | SPS 1119 | 1 | `mkhellbent.py` |
+| High Steel | SPS 1397 | 1 | `mkhighsteel.py` |
+| Hoversprint | SPS 2109 | 1 | `mkhoversprint.py` |
+| Hoyle's Book of Games 3 | SPS 2085 | 13 | `mkhoyle3.py` |
+| Indiana Jones and the Fate of Atlantis | English 1.06 (SPS 0851), French (SPS 1639) | 36 | `mkimuse.py` |
 | It Came from the Desert | SPS 0014; same music in Antheads (SPS 0262) | 17 | `mkdesert.py` |
 | Jack Nicklaus' Unlimited Golf & Course Design | US (SPS 2007) | 1 | `mkgolf.py` |
 | Jonathan: The Next Artventure | SPS 0515 | 43 | `mkoctamed.py` |
 | K240 | SPS 1565 | 2 | `mkprotracker.py` |
+| Les Manley in: Search for the King | SPS 2671 | 15 | `mkmanley.py` |
 | Little Computer People | SPS 0912, 0913 | 22 | `mklittlecomputer.py` |
 | Lords of the Rising Sun | US (SPS 1779), Mirrorsoft (SPS 0133) | 19 | `mklords.py` |
 | Match Pairs | SPS 2341 | 13 | `mkmatchpairs.py` |
+| Moebius | SPS 1385 | 31 | `mkmoebius.py` |
+| Monkey Island 2: LeChuck's Revenge | English (SPS 0020) | 84 | `mkimuse.py` |
 | Moonwalker | SPS 0875 | 3 | `mkmoonwalker.py` |
 | Mouse Trap | SPS 0235 | 1 | `mkmousetrap.py` |
 | Nathan Never | SPS 2667 | 16 | `mkprotracker.py` |
@@ -59,6 +64,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Phantom Fighter | SPS 2995 | 1 | `mkmusicmachine.py` |
 | Quadrel | SPS 0380, 2407 | 1 | `mkloriciel.py` |
 | Recognize Me | SPS 1916 | 1 | `mkinfogrames.py` |
+| Renegade | SPS 1966 | 1 | `mkrenegade.py` |
 | Rise of the Dragon | English (SPS 1793), German (SPS 2938) | 59 | `mkdragon.py` |
 | Rules of Engagement | SPS 1463, 2940 | 1 | `mkomnitrend.py` |
 | SimLife | SPS 0576, 0889, 2379, 2380, 2585, 2587 | 8 | `mkoctamed.py` |
@@ -68,6 +74,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Spider-Man and Captain America in Dr. Doom's Revenge! | US (SPS 1496) | 2 | `mksonix.py` |
 | Spot: The Computer Game | SPS 1558 | 31 | `mksonix.py` |
 | Star Wars | SPS 0403, 2926, 0939 | 1 | `mkstarwars.py` |
+| Starflight | SPS 0855 | 14 | `mkslb.py` |
 | Superstar Ice Hockey | SPS 0088 | 5 | `mksuperstar.py` |
 | Tass Times in Tonetown | SPS 0390 | 3 | `mktasstimes.py` |
 | Test Drive | SPS 0089; same music in SPS 2094 | 5 | `mktestdrive.py` |
@@ -81,13 +88,17 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | The Twilight Zone | US (SPS 1486) | 1 | `mksonix.py` |
 | Time Race | SPS 2420 | 16 | `mktimerace.py` |
 | Times of Lore | SPS 2777 | 11 | `mktimesoflore.py` |
+| Treasures of the Savage Frontier | SPS 0992 | 1 | `mkslb.py` |
 | TV Sports: Basketball | Mirrorsoft (SPS 2122) | 1 | `mkbasketball.py` |
+| Ultima III: Exodus | US (SPS 2800) | 10 | `mkultima4.py` |
+| Ultima IV: Quest of the Avatar | US (SPS 1390) | 26 | `mkultima4.py` |
 | UMS II - Nations at War | SPS 2137 | 3 | `mkums2.py` |
 | Vigilante | SPS 1188 | 1 | `mkmusicmachine.py` |
 | Waxworks | SPS 1229, 2274, 2394 | 27 | `mkwaxworks.py` |
 | Wayne Gretzky Hockey II | SPS 1317 | 1 | `mkgretzky.py` |
 | Welltris | SPS 1622 | 8 | `mkwelltris.py` |
 | Wembley International Soccer | SPS 1704 | 1 | `mkwembley.py` |
+| Windwalker | SPS 1391 | 6 | `mkslb.py` |
 | Wolfpack | SPS 0255 | 3 | `mkwolfpack.py` |
 | Wrangler | SPS 2980 | 2 | `mkwrangler.py` |
 
@@ -794,6 +805,94 @@ uade123 "rips/Les Manley.cus"
 - Most songs never end in the game, as two repeats share one counter. The module ends such
   a song where it goes back after all of it has been heard.
 
+### Origin, SSI and Starflight: the `.slb` songs
+
+```sh
+python3 src/mkslb.py "Starflight.zip" "rips/Starflight.cus"
+uade123 -s 1 "rips/Starflight.cus"
+```
+
+- The source is the SPS zip of AutoDuel, Windwalker, Starflight, Curse of the Azure
+  Bonds, Gateway to the Savage Frontier or Treasures of the Savage Frontier. The script
+  tells which it is.
+- The output is a custom module. The games share their format with Moebius, and a player
+  that differs in small ways from game to game and needs the system. So the script works
+  out the notes by that player's rules.
+- The songs have no names and go by the games' numbers. The longest come first.
+- The two Savage Frontier games skip the first track of each song, and so do their rips.
+- The games look at the clock about a hundred times a second, and play what is due. The
+  rips keep the score's exact times.
+- AutoDuel's noise differs each time the game starts. Here it is always the same.
+
+### Conflict: Europe
+
+```sh
+python3 src/mkconflicteurope.py "Conflict - Europe.zip" "rips/Conflict - Europe.cus"
+uade123 "rips/Conflict - Europe.cus"
+```
+
+- The source is the SPS zip. The English and French releases have the same music.
+- The output is a custom module with the game's own player, which comes in one file with
+  its song. The game repeats the song, and the module ends after one pass.
+
+### Renegade
+
+```sh
+python3 src/mkrenegade.py "Renegade.zip" "rips/Renegade.cus"
+uade123 "rips/Renegade.cus"
+```
+
+- The source is the SPS zip of the first release, not the later budget one.
+- The output is a custom module with Tim Follin's player and song, taken from the game's
+  program. The song has three voices, as the game keeps the fourth for its effects.
+- The game repeats the song, and the module ends after one pass.
+
+### Ultima III and IV
+
+```sh
+python3 src/mkultima4.py "Ultima IV.zip" "rips/Ultima IV.cus" "Ultima III.zip"
+python3 src/mkultima4.py "Ultima III.zip" "rips/Ultima III.cus"
+uade123 "rips/Ultima IV.cus"
+```
+
+- The sources are the SPS zips.
+- The output is a custom module with the games' own player, which both share. The games
+  repeat the songs, and the module ends each after one pass.
+- They play at the speed of an NTSC Amiga, as the games count screens.
+- Ultima IV looks for its one sound at a fixed address, not where it loaded it, so what it
+  plays depends on what is there. The module uses the sound from the file.
+- That sound is damaged on the disk, mostly in the middle octaves. Ultima III has it
+  intact, so songs 14 to 26 are the same again with that. Leave out the second zip to
+  have only the first 13.
+- Ultima IV's scores have six voices, of which the game plays three. Four short songs,
+  `musb 2` to `musb 5`, are in the files, but we found no place where the game plays them.
+
+### Level 9: Champion of the Raj
+
+```sh
+python3 src/mkchampionraj.py "Champion of the Raj.zip" "rips/Champion of the Raj.cus"
+uade123 "rips/Champion of the Raj.cus"
+```
+
+- The source is the SPS zip.
+- The output is a custom module with 17 songs, and after them corrected versions of 15. The
+  songs are MIDI files, and the module runs the game's own player, which writes to the sound
+  chip itself. Three of the 20 files are copies: jungle and tiger are fight, and ghurka is
+  mogulemp.
+- The player looks for a drum in a list that begins with the piano, and gives up there. So
+  the game has no drums, and its title song starts with eight seconds of silence, which UADE
+  skips. In the corrected versions the drums come first in the list. The player then takes
+  the snare for any drum but the bass drum; it seems made for that, as it leaves out some
+  that wouldn't suit, like cymbals. That this is what was meant is our guess.
+- The player also ignores the ends of notes, so each sound plays to its end or until the
+  next note of its voice. We keep that in all versions.
+- Notes too high or low for the table of pitches come out as a rumble, or not at all. The
+  corrected versions move them by octaves.
+- The player starts a note without waiting for the last one to stop, so some are missed,
+  mostly in Palace. The corrected versions wait.
+- Some parts use an instrument that isn't there. The player then keeps the channel's last
+  one. We take those that the title song leaves behind, as the game plays that first.
+
 ### Sound Images: Aliex, Orbital Destroyer
 
 ```sh
@@ -878,6 +977,9 @@ Developed with [Ghidra](https://github.com/NationalSecurityAgency/ghidra) and Cl
 uv run ruff format
 uv run ruff check
 ```
+
+`tools/` has what helped to find the music and to check the rips. Each tool says at its
+top what it is for.
 
 ## License
 
