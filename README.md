@@ -26,6 +26,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Buck Rogers: Countdown to Doomsday | English (SPS 1994), German (SPS 0445) | 7 | `mkssi.py` |
 | Die Kathedrale | SPS 0518 | 1 | `mkprotracker.py` |
 | First Person Pinball | SPS 0418 | 4 | `mkpinball.py` |
+| HardBall! | SPS 0490 | 4 | `mkhardball.py` |
 | Hellbent | SPS 1119 | 1 | `mkhellbent.py` |
 | It Came from the Desert | SPS 0014; same music in Antheads (SPS 0262) | 17 | `mkdesert.py` |
 | Jack Nicklaus' Unlimited Golf & Course Design | US (SPS 2007) | 1 | `mkgolf.py` |
@@ -410,6 +411,19 @@ uade123 "rips/Space Ranger.cus"
   but the game sets the tempo itself, and plays the notes left and right in turn.
 - Each song is a single line for bass guitar. The disk also has a trumpet and a vibraphone,
   which no song uses.
+- It plays at the speed of an NTSC Amiga.
+
+### HardBall!
+
+```sh
+python3 src/mkhardball.py "HardBall.zip" rips/HardBall.cus
+uade123 rips/HardBall.cus
+```
+
+- The source is the SPS zip.
+- The output is a custom module, played by the game's own code. The songs are Sonix scores,
+  but the game sets the tempo itself, and plays every one with an organ and a drum,
+  whatever instruments the score names.
 - It plays at the speed of an NTSC Amiga.
 
 ### Sound Images: Aliex, Orbital Destroyer

@@ -1440,5 +1440,35 @@
       "packing": null,
       "addresses": "Addresses count from 0, with the program's hunks laid end to end"
     }
+  },
+  "hardball": {
+    "title": "HardBall!",
+    "author": "Ed Bogas",
+    "author_source": "title screen of the game",
+    "year": 1987,
+    "developer": "Distinctive Software",
+    "publisher": "Accolade",
+    "platform": "Amiga",
+    "format": "IFF SMUS, as a DeliTracker custom module",
+    "sps": [
+      "0490"
+    ],
+    "notes": [
+      "The names are those of the files. The original, for the Commodore 64, is from 1985."
+    ],
+    "rip": {
+      "method": "The game's own player, songs and sounds, in a module",
+      "files": [
+        "hardball",
+        "organ",
+        "drum",
+        "title.sng",
+        "impatient.sng",
+        "charge1.sng",
+        "charge2.sng"
+      ],
+      "packing": null,
+      "addresses": "Addresses count from 0, with the program's hunks laid end to end"
+    }
   }
 }
