@@ -2693,5 +2693,213 @@
       ],
       "packing": "LZW"
     }
+  },
+  "spacequest1": {
+    "title": "Space Quest I: Roger Wilco in the Sarien Encounter",
+    "composer": [
+      "Ken Allen",
+      "Mark Seibert",
+      "Orpheus Hanley"
+    ],
+    "composer_source": "credits in the game",
+    "author": null,
+    "year": 1992,
+    "developer": "Sierra On-Line",
+    "publisher": "Sierra On-Line",
+    "platform": "Amiga",
+    "format": "Sierra SCI, as a DeliTracker custom module",
+    "sps": [
+      "2222"
+    ],
+    "notes": [
+      "The numbers are those of the game's sound resources.",
+      "Without recordings, short effects and background noises.",
+      "The theme is based on Mark Crowe's, from the first version of the game.",
+      "The credits name nobody for the music of the Amiga version."
+    ],
+    "rip": {
+      "method": "The songs, the instruments, the game's own sound driver and the part of its interpreter that reads songs",
+      "files": [
+        "71 sounds in the resource files",
+        "prog",
+        "amigasnd.drv",
+        "9.pat"
+      ],
+      "packing": "LZW"
+    }
+  },
+  "kingsquest5": {
+    "title": "King's Quest V: Absence Makes the Heart Go Yonder",
+    "composer": [
+      "Mark Seibert",
+      "Ken Allen"
+    ],
+    "composer_source": "credits in the game",
+    "author": [
+      "Paul Aleman"
+    ],
+    "author_source": "credits in the game",
+    "year": 1991,
+    "developer": "Sierra On-Line",
+    "publisher": "Sierra On-Line",
+    "platform": "Amiga",
+    "format": "Sierra SCI, as a DeliTracker custom module",
+    "sps": [
+      "0348"
+    ],
+    "notes": [
+      "The numbers are those of the game's sound resources.",
+      "Without recordings, short effects and background noises."
+    ],
+    "rip": {
+      "method": "The songs, the instruments, the game's own sound driver and the part of its interpreter that reads songs",
+      "files": [
+        "123 sounds in the resource files",
+        "prog",
+        "amigasnd.drv",
+        "9.pat"
+      ],
+      "packing": "LZW"
+    }
+  },
+  "policequest3": {
+    "title": "Police Quest III: The Kindred",
+    "composer": [
+      "Rob Atesalp",
+      "Mark Seibert"
+    ],
+    "composer_source": "credits in the game",
+    "author": [
+      "Dan Kehler"
+    ],
+    "author_source": "credits in the game",
+    "year": 1992,
+    "developer": "Sierra On-Line",
+    "publisher": "Sierra On-Line",
+    "platform": "Amiga",
+    "format": "Sierra SCI, as a DeliTracker custom module",
+    "sps": [
+      "1341"
+    ],
+    "notes": [
+      "The numbers are those of the game's sound resources.",
+      "Without recordings, short effects and background noises."
+    ],
+    "rip": {
+      "method": "The songs, the instruments, the game's own sound driver and the part of its interpreter that reads songs",
+      "files": [
+        "57 sounds in the resource files",
+        "prog",
+        "amigasnd.drv",
+        "9.pat"
+      ],
+      "packing": "LZW"
+    }
+  },
+  "larry5": {
+    "title": "Leisure Suit Larry 5: Passionate Patti Does a Little Undercover Work",
+    "composer": [
+      "Craig Safan",
+      "Chris Braymen",
+      "Al Lowe"
+    ],
+    "composer_source": "credits in the game",
+    "author": null,
+    "year": 1991,
+    "developer": "Sierra On-Line",
+    "publisher": "Sierra On-Line",
+    "platform": "Amiga",
+    "format": "Sierra SCI, as a DeliTracker custom module",
+    "sps": [
+      "2244"
+    ],
+    "notes": [
+      "The numbers are those of the game's sound resources.",
+      "Without recordings, short effects and background noises.",
+      "Al Lowe wrote the theme, and Chris Braymen additional music.",
+      "The credits name nobody for the music of the Amiga version."
+    ],
+    "rip": {
+      "method": "The songs, the instruments, the game's own sound driver and the part of its interpreter that reads songs",
+      "files": [
+        "64 sounds in the resource files",
+        "prog",
+        "amigasnd.drv",
+        "9.pat"
+      ],
+      "packing": "LZW"
+    }
+  },
+  "longbow": {
+    "title": "The Legend of Robin Hood: Conquests of the Longbow",
+    "composer": [
+      "Mark Seibert",
+      "Aubrey Hodges",
+      "Chris Braymen",
+      "Ken Allen",
+      "Orpheus Hanley"
+    ],
+    "composer_source": "credits in the game",
+    "author": null,
+    "year": 1992,
+    "developer": "Sierra On-Line",
+    "publisher": "Sierra On-Line",
+    "platform": "Amiga",
+    "format": "Sierra SCI, as a DeliTracker custom module",
+    "sps": [
+      "1968"
+    ],
+    "notes": [
+      "The numbers are those of the game's sound resources.",
+      "Without recordings, short effects and background noises.",
+      "The credits name nobody for the music of the Amiga version."
+    ],
+    "rip": {
+      "method": "The songs, the instruments, the game's own sound driver and the part of its interpreter that reads songs",
+      "files": [
+        "71 sounds in the resource files",
+        "prog",
+        "amigasnd.drv",
+        "9.pat"
+      ],
+      "packing": "LZW"
+    }
+  },
+  "drbrain": {
+    "title": "Castle of Dr. Brain",
+    "composer": [
+      "Ken Allen",
+      "Mark Seibert",
+      "Chris Braymen",
+      "Rob Atesalp",
+      "Orpheus Hanley"
+    ],
+    "composer_source": "credits in the game",
+    "author": [
+      "Aubrey Hodges"
+    ],
+    "author_source": "credits in the game",
+    "year": 1992,
+    "developer": "Sierra On-Line",
+    "publisher": "Sierra On-Line",
+    "platform": "Amiga",
+    "format": "Sierra SCI, as a DeliTracker custom module",
+    "sps": [
+      "1287"
+    ],
+    "notes": [
+      "The numbers are those of the game's sound resources.",
+      "Without recordings, short effects and background noises."
+    ],
+    "rip": {
+      "method": "The songs, the instruments, the game's own sound driver and the part of its interpreter that reads songs",
+      "files": [
+        "18 sounds in the resource files",
+        "prog",
+        "amigasnd.drv",
+        "9.pat"
+      ],
+      "packing": "LZW"
+    }
   }
 }

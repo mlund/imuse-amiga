@@ -15,6 +15,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | BuilderLand | SPS 1923 | 5 | `mkloriciel.py` |
 | Capone | SPS 2359 | 1 | `mkactionware.py` |
 | Carlos | SPS 2299 | 7 | `mkcarlos.py` |
+| Castle of Dr. Brain | US (SPS 1287) | 18 | `mksci.py` |
 | Cattivik: The Videogame | SPS 2752 | 8 | `mkprotracker.py` |
 | Centrefold Squares | SPS 0467 | 1 | `mkcds.py` |
 | Champion of the Raj | SPS 2300 | 32 | `mkchampionraj.py` |
@@ -22,6 +23,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Combat Course | US (SPS 2316) | 1 | `mkinfogrames.py` |
 | Conan: The Cimmerian | SPS 2657 | 25 | `mkwff.py` |
 | Conflict: Europe | SPS 0307, 2648 | 1 | `mkconflicteurope.py` |
+| Conquests of the Longbow | SPS 1968 | 71 | `mksci.py` |
 | Crazy Shot | SPS 2404 | 1 | `mkloriciel.py` |
 | Creature | SPS 0846 | 1 | `mkactionware.py` |
 | Crown | SPS 1090 | 6 | `mkprotracker.py` |
@@ -50,6 +52,8 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Jack Nicklaus' Unlimited Golf & Course Design | US (SPS 2007) | 1 | `mkgolf.py` |
 | Jonathan: The Next Artventure | SPS 0515 | 43 | `mkoctamed.py` |
 | K240 | SPS 1565 | 2 | `mkprotracker.py` |
+| King's Quest V | SPS 0348 | 123 | `mksci.py` |
+| Leisure Suit Larry 5 | SPS 2244 | 64 | `mksci.py` |
 | Les Manley in: Search for the King | SPS 2671 | 15 | `mkmanley.py` |
 | Little Computer People | SPS 0912, 0913 | 22 | `mklittlecomputer.py` |
 | Lords of the Rising Sun | US (SPS 1779), Mirrorsoft (SPS 0133) | 19 | `mklords.py` |
@@ -64,6 +68,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Orbital Destroyer | SPS 2230 | 5 | `mksoundimages.py` |
 | P.O.W. | SPS 0080 | 1 | `mkactionware.py` |
 | Phantom Fighter | SPS 2995 | 1 | `mkmusicmachine.py` |
+| Police Quest III | US (SPS 1341) | 57 | `mksci.py` |
 | Quadrel | SPS 0380, 2407 | 1 | `mkloriciel.py` |
 | Recognize Me | SPS 1916 | 1 | `mkinfogrames.py` |
 | Renegade | SPS 1966 | 1 | `mkrenegade.py` |
@@ -72,6 +77,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | SimLife | SPS 0576, 0889, 2379, 2380, 2585, 2587 | 8 | `mkoctamed.py` |
 | Slip Stream | SPS 1629 | 1 | `mkslipstream.py` |
 | Solitaire's Journey | SPS 1975 | 6 | `mkoctamed.py` |
+| Space Quest I (remake) | SPS 2222 | 71 | `mksci.py` |
 | Space Quest IV | US (SPS 1177) | 68 | `mksci.py` |
 | Space Ranger | SPS 0763 | 3 | `mkspaceranger.py` |
 | Spider-Man and Captain America in Dr. Doom's Revenge! | US (SPS 1496) | 2 | `mksonix.py` |
@@ -562,7 +568,7 @@ uade123 rips/Waxworks/theme.mod
 - The game plays three channels and keeps the fourth for effects. Only the title song has
   notes there.
 
-### Sierra: Hoyle's Book of Games 3 and Space Quest IV
+### Sierra: Space Quest I and IV, King's Quest V, Police Quest III, Larry 5, Longbow, Dr. Brain and Hoyle 3
 
 ```sh
 python3 src/mksci.py "Space Quest IV.zip" "rips/Space Quest IV.cus"
@@ -570,7 +576,8 @@ python3 src/mksci.py "Hoyle's Book of Games Volume 3.zip" "rips/Hoyle Book of Ga
 uade123 "rips/Space Quest IV.cus"
 ```
 
-- The source is the SPS zip.
+- The source is the SPS zip. The script knows each game by its files, so the command is the
+  same for all eight.
 - The output is a custom module, played by the game's own code: its sound driver, and the
   part of Sierra's interpreter that reads songs. Later Sierra adventures share both.
 - The songs have the numbers of the game's sound resources. Recordings, short signals and
