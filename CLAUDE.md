@@ -32,6 +32,7 @@ Aim for music that isn't from a tracker and isn't archived yet.
 | `tools/unpack.py`, `triage.py` | a game's files, and which of them may have music |
 | `tools/peek.py`, `disasm.py` | read them. Offsets in a program count without its header |
 | `tools/emulate.py` | run the game's own code and record what it has the sound chip do |
+| `tools/watch.py` | play a disk in the Copperline emulator; records the sound chip and the memory |
 | `tools/compare.py` | compare that, or the steps for `steps.py`, with what UADE plays |
 | `ancient` (Homebrew) | unpack most packers, to check ours against |
 | `tools/rebuild.py` | build the rips again after a change to shared code |
