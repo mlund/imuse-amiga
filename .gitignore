@@ -24,3 +24,5 @@ info.json
 *.instr
 *.ss
 *.wav
+
+.DS_Store
