@@ -4049,5 +4049,220 @@
       "packing": "The program's bytes are rotated and inverted; the file is enciphered",
       "addresses": "As the game has them in memory"
     }
+  },
+  "princeofpersia": {
+    "title": "Prince of Persia",
+    "author": "Tom Rettig",
+    "author_source": "The manual (Domark): Amiga Version, \"Music Arrangement and sound effects by Tom Rettig\"",
+    "composer": [
+      "Francis Mechner"
+    ],
+    "composer_source": "The manual: \"Music Composed by Francis Mechner\"",
+    "year": 1991,
+    "developer": null,
+    "publisher": "Domark",
+    "platform": "Amiga",
+    "format": "MIDI files with the game's own player, as a DeliTracker custom module",
+    "sps": [
+      "0082",
+      "1407",
+      "1823",
+      "2290"
+    ],
+    "notes": [
+      "The manual names Dan Gorlin as the programmer of the Amiga version. Its copyright is 1989 and 1990; 1991 is the year in the names of the disks.",
+      "Brøderbund published the German release. Prince de Perse is the French one.",
+      "The manual says that each theme stands for a person or an idea: prince, princess, Jaffar, danger, sword, shadow, death, time and magic."
+    ],
+    "rip": {
+      "method": "The game's own player and instruments, and its MIDI files, in a module",
+      "files": [
+        "the program, in tracks 2 to 48",
+        "the songs, at the end of the program and in tracks 49 to 83"
+      ],
+      "packing": "the six longest songs: runs of new bytes, and copies from up to 1 KB back",
+      "addresses": "In memory, for the British release (1823), where the program loads at 0x1000; the others differ by a few bytes"
+    }
+  },
+  "darkspyre": {
+    "title": "DarkSpyre",
+    "author": "Justin Scharvona",
+    "author_source": "credits in the game: \"AMIGA music by JUSTIN SCHARVONA.\"",
+    "year": 1991,
+    "developer": "Event Horizon",
+    "publisher": "Electronic Zoo",
+    "platform": "Amiga",
+    "format": "ProTracker module",
+    "sps": [
+      "0111"
+    ],
+    "rip": {
+      "method": "The modules as the game has them",
+      "files": [
+        "the disk has no files: it is read by its tracks, in a format of its own"
+      ],
+      "packing": "none"
+    }
+  },
+  "trainedassassin": {
+    "title": "Trained Assassin",
+    "author": null,
+    "year": 1989,
+    "developer": null,
+    "publisher": "Digital Magic",
+    "platform": "Amiga",
+    "format": "Soundtracker module, with 15 instruments",
+    "sps": [
+      "2792"
+    ],
+    "rip": {
+      "method": "The modules as the game has them",
+      "files": [
+        "the disk has no files: it is read by its tracks, in a format of its own"
+      ],
+      "packing": "none"
+    }
+  },
+  "europeansoccer": {
+    "title": "European Soccer Challenge",
+    "author": null,
+    "year": 1990,
+    "developer": null,
+    "publisher": "Smash 16",
+    "platform": "Amiga",
+    "format": "ProTracker module",
+    "sps": [
+      "2906"
+    ],
+    "rip": {
+      "method": "The modules as the game has them",
+      "files": [
+        "the disk has no files: it is read by its tracks, in a format of its own"
+      ],
+      "packing": "none"
+    }
+  },
+  "startrash": {
+    "title": "Star Trash",
+    "author": "Don DZ",
+    "author_source": "text in the module: \"betagauze #1,written in 1989 by DON DZ !!!\"",
+    "year": 1989,
+    "developer": null,
+    "publisher": "Rainbow Arts",
+    "platform": "Amiga",
+    "format": "Soundtracker module, with 15 instruments",
+    "sps": [
+      "0695"
+    ],
+    "rip": {
+      "method": "The modules as the game has them",
+      "files": [
+        "the disk has no files: it is read by its tracks, in a format of its own"
+      ],
+      "packing": "none"
+    }
+  },
+  "eurosoccer": {
+    "title": "Euro Soccer",
+    "author": "Sean Connolly",
+    "author_source": "text in the module: \"composed by sean connolly of sonix systems in may of 1992.\"",
+    "year": 1992,
+    "developer": null,
+    "publisher": "Flair",
+    "platform": "Amiga",
+    "format": "ProTracker module",
+    "sps": [
+      "2905"
+    ],
+    "rip": {
+      "method": "The modules as the game has them",
+      "files": [
+        "the disk has no files: it is read by its tracks, in a format of its own"
+      ],
+      "packing": "ByteKiller"
+    }
+  },
+  "helicoptermission": {
+    "title": "Helicopter Mission",
+    "author": "Thomas Detert",
+    "author_source": "text in the modules: \"composed by t.detert!\", \"thomas detert 1993!\"",
+    "year": 1993,
+    "developer": null,
+    "publisher": "Rauser",
+    "platform": "Amiga",
+    "format": "ProTracker module",
+    "sps": [
+      "0491"
+    ],
+    "rip": {
+      "method": "The modules as the game has them",
+      "files": [
+        "title.mod, hiscore.mod and misscomp.mod"
+      ],
+      "packing": "Pack-Ice"
+    }
+  },
+  "snapperazzi": {
+    "title": "Snapperazzi",
+    "author": null,
+    "year": 1993,
+    "developer": null,
+    "publisher": "Alternative",
+    "platform": "Amiga",
+    "format": "ProTracker module",
+    "sps": [
+      "2534"
+    ],
+    "rip": {
+      "method": "The modules as the game has them",
+      "files": [
+        "level_1.mod to level_7.mod, subgame.mod"
+      ],
+      "packing": "Pack-Ice"
+    }
+  },
+  "eishockeymanager": {
+    "title": "Eishockey Manager",
+    "author": "Sven Appel",
+    "author_source": "text in the module: \"music by sven appel\"",
+    "year": 1993,
+    "developer": null,
+    "publisher": "Software 2000",
+    "platform": "Amiga",
+    "format": "ProTracker module",
+    "sps": [
+      "0472",
+      "2062"
+    ],
+    "rip": {
+      "method": "The modules as the game has them",
+      "files": [
+        "229"
+      ],
+      "packing": "Imploder"
+    }
+  },
+  "hoppodertop": {
+    "title": "Hopp oder Top",
+    "author": "M. Steffens",
+    "author_source": "text in a module: \"melody watched by m.steffens\"",
+    "year": 1992,
+    "developer": null,
+    "publisher": "PCSL",
+    "platform": "Amiga",
+    "format": "ProTracker module",
+    "sps": [
+      "2686"
+    ],
+    "notes": [
+      "The text goes on \"just a melodyremix!!!\": the tune is probably from the television show."
+    ],
+    "rip": {
+      "method": "The modules as the game has them",
+      "files": [
+        "a and g, which are programs"
+      ],
+      "packing": "PowerPacker"
+    }
   }
 }

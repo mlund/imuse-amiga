@@ -34,6 +34,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Creature | SPS 0846 | 1 | `mkactionware.py` |
 | Crown | SPS 1090 | 6 | `mkprotracker.py` |
 | Curse of the Azure Bonds | SPS 0982 | 3 | `mkslb.py` |
+| DarkSpyre | SPS 0111 | 1 | `mktrackmods.py` |
 | Das Boot | SPS 1996 | 1 | `mkartech.py` |
 | Death Knights of Krynn | English (SPS 0987) | 7 | `mkssi.py` |
 | Deluxe Strip Poker | SPS 1022 | 1 | `mkcds.py` |
@@ -43,6 +44,9 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | DragonStrike | SPS 1479 | 5 | `mkdragonstrike.py` |
 | Dreadnoughts | SPS 0861 | 1 | `mkdreadnoughts.py` |
 | EbonStar | SPS 0915 | 1 | `mkebonstar.py` |
+| Eishockey Manager | SPS 2062, Limited Edition (0472) | 1 | `mktrackmods.py` |
+| Euro Soccer | SPS 2905 | 1 | `mktrackmods.py` |
+| European Soccer Challenge | SPS 2906 | 1 | `mktrackmods.py` |
 | European Superleague | SPS 0868 | 1 | `mksuperleague.py` |
 | EuroSoccer '88 | SPS 0679 | 1 | `mksource.py` |
 | Eye of the Beholder | English (SPS 0116) | 3 | `mkbeholder.py` |
@@ -54,9 +58,11 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | GFL Championship Baseball | SPS 2571 | 1 | `mkbaseball.py` |
 | Gunship | SPS 0658, SPS 1489 | 2 | `mkgunship.py` |
 | HardBall! | SPS 0490 | 4 | `mkhardball.py` |
+| Helicopter Mission | SPS 0491 | 3 | `mktrackmods.py` |
 | Hellbent | SPS 1119 | 1 | `mkhellbent.py` |
 | Hero's Quest | SPS 0795 | 40 | `mksci0.py` |
 | High Steel | SPS 1397 | 1 | `mkhighsteel.py` |
+| Hopp oder Top | SPS 2686 | 2 | `mktrackmods.py` |
 | Hoversprint | SPS 2109 | 1 | `mkhoversprint.py` |
 | Hoyle's Book of Games 1 | SPS 2084 | 24 | `mksci0.py` |
 | Hoyle's Book of Games 2 | SPS 2539 | 6 | `mksci0.py` |
@@ -92,6 +98,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Police Quest II | SPS 1849 | 29 | `mksci0.py` |
 | Police Quest III | US (SPS 1341) | 57 | `mksci.py` |
 | Power Boat USA | SPS 1852 | 2 | `mkartech.py` |
+| Prince of Persia, Prince de Perse | SPS 0082, 1407, 1823, 2290 | 22 | `mkpersia.py` |
 | Quadrel | SPS 0380, 2407 | 1 | `mkloriciel.py` |
 | Quest for Glory II | SPS 1868 | 65 | `mksci.py` |
 | Recognize Me | SPS 1916 | 1 | `mkinfogrames.py` |
@@ -102,6 +109,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | SimLife | SPS 0576, 0889, 2379, 2380, 2585, 2587 | 8 | `mkoctamed.py` |
 | Skweek | SPS 2401 | 4 | `mkloriciel.py` |
 | Slip Stream | SPS 1629 | 1 | `mkslipstream.py` |
+| Snapperazzi | SPS 2534 | 8 | `mktrackmods.py` |
 | Solitaire's Journey | SPS 1975 | 6 | `mkoctamed.py` |
 | Space Quest I (remake) | SPS 2222 | 71 | `mksci.py` |
 | Space Quest III | English (SPS 0292) | 20 | `mksci0.py` |
@@ -110,6 +118,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Space Ranger | SPS 0763 | 3 | `mkspaceranger.py` |
 | Spider-Man and Captain America in Dr. Doom's Revenge! | US (SPS 1496) | 2 | `mksonix.py` |
 | Spot: The Computer Game | SPS 1558 | 31 | `mksonix.py` |
+| Star Trash | SPS 0695 | 1 | `mktrackmods.py` |
 | Star Wars | SPS 0403, 2926, 0939 | 1 | `mkstarwars.py` |
 | Starflight | SPS 0855 | 14 | `mkslb.py` |
 | Superstar Ice Hockey | SPS 0088 | 5 | `mksuperstar.py` |
@@ -137,6 +146,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Time Race | SPS 2420 | 16 | `mktimerace.py` |
 | Times of Lore | SPS 2777 | 11 | `mktimesoflore.py` |
 | Tracers | SPS 2990 | 15 | `mktracers.py` |
+| Trained Assassin | SPS 2792 | 1 | `mktrackmods.py` |
 | Treasures of the Savage Frontier | SPS 0992 | 1 | `mkslb.py` |
 | Trivial Pursuit | German and French (SPS 0595, 2147) | 74, 67 | `mktrivial.py` |
 | Trivial Pursuit - A New Beginning | English (SPS 1785) | 111 | `mktrivial.py` |
@@ -1265,6 +1275,40 @@ uade123 "rips/EuroSoccer '88.cus"
 - The player's pause before a new note is too short for UADE, which would lose about one
   note in twenty. The module waits a little longer; the tempo stays the same.
 - The games credit the music to Source, a software house, and name no person.
+
+### Prince of Persia
+
+```sh
+python3 src/mkpersia.py "Prince of Persia.zip" "rips/Prince of Persia.cus"
+uade123 "rips/Prince of Persia.cus"
+```
+
+- The source is the SPS zip. All four releases have the same songs, also the French Prince de
+  Perse. The American one (1407) plays them at half the volume, and so does its module.
+- The songs are MIDI files. The output is one module with the game's own player, which makes
+  its instruments from random numbers, the same each time, and changes them as they sound.
+- The module has the 22 songs from the intro, the story, the levels and the ending, each
+  played once as in the game. The names are ours. The digital sounds are left out.
+- Two songs, for the sword or a victory and for the victory over Jaffar, leave some
+  instruments as the song before set them. The module has them as after the songs of the first
+  level and of meeting Jaffar. Elsewhere in the game the first of them can sound different.
+- The player sets its timer anew for each note, so the tempo depends a little on the speed of
+  the processor. In UADE the songs are about 1 % slower than written, and short ones up to 2 %.
+
+### Trackers: DarkSpyre, Snapperazzi and seven others
+
+```sh
+python3 src/mktrackmods.py "DarkSpyre.zip" rips/DarkSpyre.mod
+uade123 rips/DarkSpyre.mod
+```
+
+- The source is the SPS zip of DarkSpyre, Eishockey Manager, Euro Soccer, European Soccer
+  Challenge, Helicopter Mission, Hopp oder Top, Snapperazzi, Star Trash or Trained Assassin.
+- The output is a tracker module as the game has it, or a folder with one for each song. Star
+  Trash's and Trained Assassin's are from Soundtracker, with 15 instruments.
+- Five of the games have disks with tracks in a format of their own, which the script reads.
+- Euro Soccer's disk also names tunes for a match won and lost, which the script doesn't find.
+  Hopp oder Top's effects, also a module, are left out.
 
 ### Sound Images: Aliex, Orbital Destroyer
 

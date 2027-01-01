@@ -93,6 +93,7 @@ DETROIT_PACKED = b"LZWH"
 MODULE_POINTER = 8  # in K240's unpacked files
 SAMPLES, SAMPLE_BYTES = 31, 30
 ORDER, ORDER_BYTES, TAG = 952, 128, 1080
+TAGS = b"M.K.", b"FLT4"  # the second is Startrekker's, for the same format
 PATTERNS, PATTERN_BYTES = 1084, 1024
 
 
@@ -142,9 +143,9 @@ def _find_never_modules(
     return modules
 
 
-def _read_module(module: bytes) -> bytes:
+def read_module(module: bytes) -> bytes:
     """Return the module without what follows it."""
-    if module[TAG:PATTERNS] != b"M.K.":
+    if module[TAG:PATTERNS] not in TAGS:
         raise GameError("no ProTracker module where it should be")
     size = PATTERNS + PATTERN_BYTES * (max(module[ORDER : ORDER + ORDER_BYTES]) + 1)
     for i in range(SAMPLES):
@@ -161,7 +162,7 @@ def main() -> None:
     source, target = map(Path, sys.argv[1:])
     try:
         game, found = _find_modules(source)
-        modules = {song: _read_module(module) for song, module in found.items()}
+        modules = {song: read_module(module) for song, module in found.items()}
     except (GameError, OSError, zipfile.BadZipFile, zlib.error) as e:
         sys.exit(f"{source}: {e}")
     except (IndexError, KeyError, ValueError) as e:

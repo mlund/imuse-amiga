@@ -19,11 +19,12 @@
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
-"""Unpack files that were packed with Pack-Ice, version 2.3 or later."""
+"""Unpack files that were packed with Pack-Ice, version 2.0 or later."""
 
 from amigadisk import GameError, u32
 
 SIGNATURE = b"Ice!"
+LATER = b"ICE!"  # from version 2.31, which reads the bits by the byte
 HEADER = 12
 # How many bytes follow as they are: bits to read, and what to add. All ones in those
 # bits means to try the next.
@@ -37,15 +38,20 @@ SHORT_DISTANCES = ((6, 0), (9, 64))  # for matches of two bytes
 class _Bits:
     """Reads the packed data from its end to its start, as the packer meant it to."""
 
-    def __init__(self, data: bytes) -> None:
-        self.data, self.at = data, len(data) - 4
-        self.bits = u32(data, self.at)
+    def __init__(self, data: bytes, size: int) -> None:
+        self.data, self.at, self.size = data, len(data), size
+        self.bits = self.more()
+
+    def more(self) -> int:
+        """Return the next byte or long, with its first bit highest."""
+        self.at -= self.size
+        more = self.data[self.at : self.at + self.size]
+        return int.from_bytes(more, "big") << 32 - 8 * self.size
 
     def one(self) -> int:
         self.bits <<= 1
         if not self.bits & 0xFFFFFFFF:  # that was the mark after the last
-            self.at -= 4
-            self.bits = u32(self.data, self.at) << 1 | 1
+            self.bits = self.more() << 1 | 1 << 32 - 8 * self.size
         bit = self.bits >> 32 & 1
         self.bits &= 0xFFFFFFFF
         return bit
@@ -70,9 +76,10 @@ class _Bits:
 
 
 def unpack(packed: bytes) -> bytes:
-    if packed[:4] != SIGNATURE:
+    if packed[:4] not in (SIGNATURE, LATER):
         raise GameError("not packed with Pack-Ice")
-    bits = _Bits(packed[: u32(packed, 4)])
+    later = packed[:4] == LATER
+    bits = _Bits(packed[: u32(packed, 4)], 1 if later else 4)
     size = u32(packed, 8)
     out = bytearray()  # back to front
     while True:
@@ -82,8 +89,11 @@ def unpack(packed: bytes) -> bytes:
             break
         length = bits.choose(LENGTHS)
         back = bits.choose(SHORT_DISTANCES if length == 2 else DISTANCES)
+        distance = back + length
+        if later:
+            distance = distance - 1 if back else 1
         for _ in range(length):
-            out.append(out[-back - length])
+            out.append(out[-distance])
     if bits.at < HEADER or bits.one():
         raise GameError("damaged, or a picture")  # which would need another step
     return bytes(out[size - 1 :: -1])

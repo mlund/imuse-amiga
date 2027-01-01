@@ -41,6 +41,10 @@ SPARE_BYTES, SETTINGS = 5, 0x1C  # in the program's own code
 LIBRARY_DISTANCE_BITS = 12  # from LITERAL_BASES; twelve for each choice
 FAR_BY_ONE = 0x80000000  # flag: far distances start one lower
 
+# A packed file that isn't a program
+FILE_TAG, FILE_DISTANCE_BITS = b"IMP!", 34
+FILE_LITERAL_BITS = bytes((2, 3, 3, 4, 4, 5, 7, 14))
+
 
 class _Packing(NamedTuple):
     """How a program was packed. Lists are by match length, then how far it is."""
@@ -113,6 +117,28 @@ def explode_with_library(
     return _link(stream, sizes[:-2], base)
 
 
+def unpack(data: bytes) -> bytes:
+    """Unpack a data file. Its start was moved to after the packed bytes."""
+    if data[:4] != FILE_TAG:
+        raise GameError("not packed with Imploder")
+    size, end = struct.unpack_from(">2I", data, 4)
+    third, second, first, literals, odd, bits, *reach = struct.unpack_from(
+        ">4s4s4sI2B8H", data, end
+    )
+    packing = _Packing(
+        end=end if odd & 0x80 else end - 1,
+        literals=literals,
+        first=bits,
+        left=-1,  # not counted: the size says where it ends
+        literal_bases=LITERAL_BASES,
+        short_literal_bits=FILE_LITERAL_BITS[:4],
+        long_literal_bits=FILE_LITERAL_BITS[4:],
+        distances=[0, 0, 0, 0, *reach],
+        distance_bits=data[end + FILE_DISTANCE_BITS :][:12],
+    )
+    return _unpack(first + second + third + data[12:end], packing, size)[::-1]
+
+
 def _packed_hunks(exe: bytes, at: int) -> tuple[bytes, bytes]:
     """Return the unpacker and what it unpacks, the last two hunks with contents."""
     found = []
@@ -181,17 +207,19 @@ def _read_library_packing(code: bytes, library: bytes, size: int) -> _Packing:
     )
 
 
-def _unpack(data: bytes, packing: _Packing) -> bytes:
+def _unpack(data: bytes, packing: _Packing, size: int = -1) -> bytes:
     bits = _Bits(data, packing.end, packing.first)
     literals, left = packing.literals, packing.left
     out = bytearray()
     while True:
         out += bytes(bits.byte() for _ in range(literals))
         left -= 1
-        if not left:
+        if not left or len(out) == size:
             return bytes(out)
         ones = bits.ones(5)
-        size = ones + 2 if ones < 4 else bits.bits(3) + 6 if ones == 4 else bits.byte()
+        length = (
+            ones + 2 if ones < 4 else bits.bits(3) + 6 if ones == 4 else bits.byte()
+        )
         kind = min(ones, 3)
         if not bits.bits(1):
             literals = bits.bits(1)
@@ -203,8 +231,8 @@ def _unpack(data: bytes, packing: _Packing) -> bytes:
         which = 4 * bits.ones(2) + kind
         width = packing.distance_bits[which]
         high = bits.byte() if width & WHOLE_BYTE else 0
-        distance = 1 + packing.distances[which] + bits.bits(width & 0xF, high)
-        for _ in range(size):  # may overlap what it writes
+        distance = 1 + packing.distances[which] + bits.bits(width & ~WHOLE_BYTE, high)
+        for _ in range(length):  # may overlap what it writes
             out.append(out[-distance])
 
 
