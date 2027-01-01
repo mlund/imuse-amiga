@@ -500,7 +500,8 @@ uade123 "rips/Conan.cus"
   system. So the script works out the notes by its rules, and a small player of our own
   plays them, at the speed of an NTSC Amiga.
 - When the sustained part of a sound begins, the game takes it from the octave of the next
-  note, or from the lowest before a rest. So some long notes drop by octaves. We keep that.
+  note, or from the lowest before a rest. So some long notes drop by octaves. We keep that,
+  and add corrected versions of the songs it affects, after the others.
 - Most instruments of The Third Courier's short songs are not on its disks. The game plays
   a plain chip sound instead, and so do we.
 

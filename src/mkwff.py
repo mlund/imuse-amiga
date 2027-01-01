@@ -35,6 +35,9 @@ convention its name ends in .cus.
 The player is part of the program, which needs the system. So this script works out the
 notes by its rules, and the module has a small player for those.
 
+The player has a bug that makes some long notes drop by octaves. The songs are as the
+game plays them, and those with such notes follow again without the bug.
+
 The licence above is for this script only. The music and samples stay with their owners.
 """
 
@@ -116,6 +119,7 @@ class Event(NamedTuple):
 class Voice:
     events: list[Event]
     instrument: list[Octave] = field(default_factory=list)
+    octave: int = 0  # of the note that plays
     volume: int = 0
     left: int = 0  # frames until the next event
     loop_in: int = 0  # frames until the loop takes over
@@ -173,9 +177,12 @@ def read_score(score: bytes) -> tuple[list[str], list[Voice]]:
 class Performance:
     """Plays a score as the game does, to find out which notes start and stop when."""
 
-    def __init__(self, voices: list[Voice], instruments: list[list[Octave]]) -> None:
+    def __init__(
+        self, voices: list[Voice], instruments: list[list[Octave]], *, corrected: bool
+    ) -> None:
         self.voices = voices
         self.instruments = instruments
+        self.corrected = corrected
         self.samples: dict[str, bytes] = {}  # that only this song needs
         self.step = Step(1, FRAME - 1)
 
@@ -220,11 +227,12 @@ class Performance:
             self._start(channel, voice, event)
 
     def _find_loop(self, voice: Voice) -> Octave:
-        """Return the octave a note loops in: that of the next event, as in the game."""
-        octave = voice.events[voice.next].octave
+        """Return the octave a note loops in. The game takes that of the next event."""
+        octave = voice.octave if self.corrected else voice.events[voice.next].octave
         return voice.instrument[min(octave, len(voice.instrument) - 1)]
 
     def _start(self, channel: int, voice: Voice, event: Event) -> None:
+        voice.octave = event.octave
         now = voice.instrument[min(event.octave, len(voice.instrument) - 1)]
         voice.loop_in = min(event.value, _attack_frames(now, event.pitch))
         period = event.pitch // now.wave
@@ -267,12 +275,14 @@ def read_files(source: Path) -> tuple[Game, dict[str, bytes]]:
     raise GameError("not a supported release")
 
 
-def build(game: Game, files: dict[str, bytes]) -> bytes:
+def build(game: Game, files: dict[str, bytes]) -> tuple[bytes, list[str]]:
+    """Return the module and the titles of its songs."""
     samples = dict(CHIP_SAMPLES)
     missing = [CHIP_HIGHEST] + [CHIP] * (game.octaves - 1)
-    songs = []
+    songs, corrections = {}, {}
     for song in game.songs:
-        names, voices = read_score(files[f"{song.lower()}.wff"])
+        score = files[f"{song.lower()}.wff"]
+        names, _ = read_score(score)
         instruments = []
         for name in names:
             if name in files:
@@ -281,8 +291,19 @@ def build(game: Game, files: dict[str, bytes]) -> bytes:
             else:
                 found = missing
             instruments.append(found)
-        songs.append(list(Performance(voices, instruments).steps(samples)))
-    return build_module(game.credits, songs, samples)
+        played, corrected = (
+            list(
+                Performance(read_score(score)[1], instruments, corrected=fix).steps(
+                    samples
+                )
+            )
+            for fix in (False, True)
+        )
+        songs[song] = played
+        if corrected != played:
+            corrections[f"{song} (corrected)"] = corrected
+    songs |= corrections
+    return build_module(game.credits, list(songs.values()), samples), list(songs)
 
 
 def main() -> None:
@@ -291,15 +312,15 @@ def main() -> None:
     source, target = map(Path, sys.argv[1:])
     try:
         game, files = read_files(source)
-        module = build(game, files)
+        module, songs = build(game, files)
     except (GameError, OSError, zipfile.BadZipFile, zlib.error) as e:
         sys.exit(f"{source}: {e}")
     except (IndexError, KeyError, StopIteration, ValueError, struct.error) as e:
         sys.exit(f"{source}: not a supported release ({e!r})")
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_bytes(module)
-    write_info(target, source, game.key, list(game.songs))
-    print(f"{target}: {len(module)} bytes, {len(game.songs)} songs")
+    write_info(target, source, game.key, songs)
+    print(f"{target}: {len(module)} bytes, {len(songs)} songs")
 
 
 if __name__ == "__main__":

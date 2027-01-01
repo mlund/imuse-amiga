@@ -1561,7 +1561,8 @@
       "0593"
     ],
     "notes": [
-      "The names are those of the files. All but the intro ask for instruments that are not on the disk, and play on a plain chip sound, as in the game."
+      "The names are those of the files. All but the intro ask for instruments that are not on the disk, and play on a plain chip sound, as in the game.",
+      "The last song is the intro again, without a bug in the game that makes some long notes drop by octaves."
     ],
     "rip": {
       "method": "The songs' notes, worked out by the rules of the game's own player, and the game's sounds",
@@ -1585,7 +1586,8 @@
       "2657"
     ],
     "notes": [
-      "The names are those in the program."
+      "The names are those in the program.",
+      "The last 17 songs are earlier ones again, without a bug in the game that makes some long notes drop by octaves."
     ],
     "rip": {
       "method": "The songs' notes, worked out by the rules of the game's own player, and the game's sounds",
