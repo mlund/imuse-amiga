@@ -10,6 +10,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Action Service | SPS 1949, 1950 | 1 | `mkinfogrames.py` |
 | Aliex | SPS 2961 | 6 | `mksoundimages.py` |
 | Altered Destiny | SPS 0237 | 30 | `mkmanley.py` |
+| Archer Maclean's Pool | SPS 1096 | 2 | `mkpool.py` |
 | AutoDuel | SPS 0916 | 6 | `mkslb.py` |
 | Bill Elliott's NASCAR Challenge | SPS 1676 | 5 | `mknascar.py` |
 | Blue Angels | SPS 1467 | 4 | `mkartech.py` |
@@ -47,6 +48,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Falcon | The game and both mission disks, European and US (SPS 0268, 0269, 0368, 1197, 1205, 1206, 1271, 1754) | 1 | `mkfalcon.py` |
 | First Person Pinball | SPS 0418 | 4 | `mkpinball.py` |
 | Gateway to the Savage Frontier | SPS 2160 | 3 | `mkslb.py` |
+| GBA Championship Basketball: Two-on-Two | SPS 2948 | 1 | `mkgba.py` |
 | GFL Championship Baseball | SPS 2571 | 1 | `mkbaseball.py` |
 | Gunship | SPS 0658, SPS 1489 | 2 | `mkgunship.py` |
 | HardBall! | SPS 0490 | 4 | `mkhardball.py` |
@@ -54,15 +56,19 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Hero's Quest | SPS 0795 | 40 | `mksci0.py` |
 | High Steel | SPS 1397 | 1 | `mkhighsteel.py` |
 | Hoversprint | SPS 2109 | 1 | `mkhoversprint.py` |
+| Hoyle's Book of Games 1 | SPS 2084 | 24 | `mksci0.py` |
 | Hoyle's Book of Games 2 | SPS 2539 | 6 | `mksci0.py` |
 | Hoyle's Book of Games 3 | SPS 2085 | 13 | `mksci.py` |
 | Indiana Jones and the Fate of Atlantis | English 1.06 (SPS 0851), French (SPS 1639) | 36 | `mkimuse.py` |
 | It Came from the Desert | SPS 0014; same music in Antheads (SPS 0262) | 17 | `mkdesert.py` |
 | Jack Nicklaus' Unlimited Golf & Course Design | US (SPS 2007) | 1 | `mkgolf.py` |
+| Jimmy White's 'Whirlwind' Snooker | SPS 2467 | 2 | `mkpool.py` |
 | Jonathan: The Next Artventure | SPS 0515 | 43 | `mkoctamed.py` |
 | K240 | SPS 1565 | 2 | `mkprotracker.py` |
 | King's Quest I (remake) | SPS 1436 | 50 | `mksci.py` |
+| King's Quest IV | SPS 0822 | 70 | `mksci0.py` |
 | King's Quest V | SPS 0348 | 123 | `mksci.py` |
+| Leisure Suit Larry 1 (remake) | SPS 2838 | 39 | `mksci.py` |
 | Leisure Suit Larry 2 | SPS 0193 | 19 | `mksci0.py` |
 | Leisure Suit Larry 3 | SPS 0690 | 59 | `mksci0.py` |
 | Leisure Suit Larry 5 | SPS 2244 | 64 | `mksci.py` |
@@ -106,6 +112,8 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Sword of Aragon | SPS 2277 | 2 | `mkssi.py` |
 | Tass Times in Tonetown | SPS 0390 | 3 | `mktasstimes.py` |
 | Tee Off! | SPS 1710 | 1 | `mkteeoff.py` |
+| Tennis Cup | SPS 1638 | 17 | `mkloriciel.py` |
+| Tennis Cup II | SPS 0738 | 16 | `mkloriciel.py` |
 | Test Drive | SPS 0089; same music in SPS 2094 | 5 | `mktestdrive.py` |
 | The Adventures of Willy Beamish | SPS 1814 | 110 | `mkdynamix.py` |
 | The Colonel's Bequest | SPS 0796 | 50 | `mksci0.py` |
@@ -113,12 +121,14 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | The Fool's Errand | SPS 1025 | 2 | `mkwff.py` |
 | The Games: Winter Edition | SPS 2892, 2893 | 31 | `mkwinter.py` |
 | The Light Corridor | SPS 0526 | 1 | `mkinfogrames.py` |
+| The Magician | SPS 2417 | 2 | `mkloriciel.py` |
 | The Quest for the Time-Bird | SPS 0564, French (SPS 2343) | 9 | `mkinfogrames.py` |
 | The Third Courier | SPS 0593 | 6 | `mkwff.py` |
 | The Three Stooges | US (SPS 0740) | 13 | `mkstooges.py` |
 | The Toyottes | SPS 2623 | 1 | `mkinfogrames.py` |
 | The Twilight Zone | US (SPS 1486) | 1 | `mksonix.py` |
 | Theme Park | SPS 0153 (AGA) | 21 | `mkthemepark.py` |
+| Thunder Burner | SPS 2412 | 2 | `mkloriciel.py` |
 | Time Race | SPS 2420 | 16 | `mktimerace.py` |
 | Times of Lore | SPS 2777 | 11 | `mktimesoflore.py` |
 | Tracers | SPS 2990 | 15 | `mktracers.py` |
@@ -456,18 +466,24 @@ uade123 "rips/ActionService/action service.dum"
 - The jingles of Recognize Me are left out: the game starts their phrases one by one, so
   the file is silent by itself.
 
-### Loriciel: BuilderLand, Crazy Shot, Quadrel
+### Loriciel: BuilderLand, Crazy Shot, Quadrel, The Magician, Tennis Cup I and II, Thunder Burner
 
 ```sh
 python3 src/mkloriciel.py "BuilderLand.zip" rips/BuilderLand.cus
 uade123 rips/BuilderLand.cus
 ```
 
-- The source is the SPS zip.
+- The source is the SPS zip. Tennis Cup must be the French compilation NRJ release: the program
+  of Electronic Zoo's is packed in a way the script doesn't read.
 - The module has the game's own player. Checked against the game's: the same notes, pitches,
   volumes and tempo in every song.
 - The game's waits, which are loops, are timed by the display here, so that they last as long
   on any computer.
+- Tennis Cup has its title tune, then the anthems of the sixteen countries, in the game's
+  order. Some anthems open with up to two seconds of rest, as in the game.
+- Tennis Cup II has the same anthems, and no other song of this player. The `tennis cup ii.mod` on
+  Modland is a sampled tune, not among the player's songs, and was not found on the disks.
+- The Magician's first tune is twice as loud as its data says, as the game plays it.
 
 ### EbonStar
 
@@ -596,7 +612,7 @@ uade123 rips/Waxworks/theme.mod
 - The game plays three channels and keeps the fourth for effects. Only the title song has
   notes there.
 
-### Sierra: Space Quest I and IV, King's Quest I and V, Quest for Glory II, Police Quest III, Larry 5, Longbow, Dr. Brain and Hoyle 3
+### Sierra: Space Quest I and IV, King's Quest I and V, Quest for Glory II, Police Quest III, Larry 1 and 5, Longbow, Dr. Brain and Hoyle 3
 
 ```sh
 python3 src/mksci.py "Space Quest IV.zip" "rips/Space Quest IV.cus"
@@ -605,7 +621,7 @@ uade123 "rips/Space Quest IV.cus"
 ```
 
 - The source is the SPS zip. The script knows each game by its files, so the command is the
-  same for all eleven.
+  same for all twelve.
 - The output is a custom module, played by the game's own code: its sound driver, and the
   part of Sierra's interpreter that reads songs. Later Sierra adventures share both.
 - The songs have the numbers of the game's sound resources. Recordings, short signals and
@@ -615,6 +631,8 @@ uade123 "rips/Space Quest IV.cus"
   Glory II* don't skip, so they run at 50.
 - Those two and the German *Space Quest III* are older, with the instruments in `patch.005`. This *King's Quest I* is the
   remake; the original's music is in another format, and archived.
+- The German *Larry 5* and *Space Quest IV* have the songs and instruments of the English
+  ones, so they are not here.
 - In the game, the driver may interrupt such a step in its middle, and then a note that
   just ended can sound on. That depends on chance, so the module doesn't let it happen.
 
@@ -957,7 +975,7 @@ uade123 "rips/Demon's Winter.cus"
   voices. It plays at the speed of an NTSC Amiga, as the game counts screens.
 - The game repeats the song 23 times, and the module ends after one pass.
 
-### Sierra, earlier: Space Quest III, Hero's Quest, Police Quest II, Larry 2 and 3, Camelot, Colonel's Bequest, Iceman and Hoyle 2
+### Sierra, earlier: Space Quest III, King's Quest IV, Hero's Quest, Police Quest II, Larry 2 and 3, Camelot, Colonel's Bequest, Iceman, Hoyle 1 and 2
 
 ```sh
 python3 src/mksci0.py "Space Quest III.zip" "rips/Space Quest III.cus"
@@ -965,8 +983,10 @@ uade123 "rips/Space Quest III.cus"
 ```
 
 - The source is the SPS zip. The script knows each game by its files, so the command is the
-  same for all nine. The German *Space Quest III* (SPS 0579) has the newer
+  same for all eleven. The German *Space Quest III* (SPS 0579) has the newer
   sound system, and needs `mksci.py`.
+- *King's Quest IV* came out in two versions. The songs in archives are from the one for
+  Sierra's older system, AGI, which has a player of its own.
 - The output is a custom module. The game's sound driver, `amigasnd.drv`, reads the songs
   itself. The script does what the rest of the game does: it unpacks the songs, and lays out
   the instruments of `bank.001` as the driver wants them. *Space Quest III* cuts the ends of
@@ -1161,6 +1181,38 @@ uade123 "rips/Trivial Pursuit - A New Beginning.cus"
 - One French tune, the American anthem, uses an instrument that the game lacks. It is silent
   in UADE. The last song has the instrument from the second game, which is likely what was
   meant.
+
+### The Music Studio: GBA Championship Basketball: Two-on-Two
+
+```sh
+python3 src/mkgba.py "GBA Championship Basketball - Two-on-Two.zip" "rips/GBA Championship Basketball.cus"
+uade123 "rips/GBA Championship Basketball.cus"
+```
+
+- The source is the SPS zip.
+- The output is a custom module, played by the game's own code, byte for byte that of Tass Times
+  in Tonetown.
+- The one song, Boogie, is not a file on the disk; the game reads it from blocks that no
+  directory lists.
+- It plays 55 seconds. The game plays it once, over its title screens.
+- It plays at the speed and pitch of a PAL Amiga.
+
+### Archer Maclean's Pool, Jimmy White's 'Whirlwind' Snooker
+
+```sh
+python3 src/mkpool.py "Archer Maclean's Pool.zip" "rips/Archer Maclean's Pool.cus"
+uade123 "rips/Archer Maclean's Pool.cus"
+```
+
+- The source is the SPS zip. Snooker must be SPS 2467, from a compilation; the others have
+  the same music, but packed in an older way.
+- The output is one module for each game, with its own player. That plays two standard MIDI
+  files: the title tune, and the one for a new high score.
+- The player counts on a quirk of the Amiga that runs its interrupt twice. UADE doesn't
+  have that, so the module asks for the second run; without it, the tunes play at about
+  half the speed.
+- The high score tunes repeat in the games; here they play once. In Pool, large chords hold
+  up the timer, so the length depends a little on the speed of the processor.
 
 ### Sound Images: Aliex, Orbital Destroyer
 

@@ -1148,8 +1148,8 @@
   },
   "quadrel": {
     "title": "Quadrel",
-    "author": null,
-    "author_source": null,
+    "author": "Michel Winogradoff",
+    "author_source": "credits of Quadrel, left over on the disk of The Magician (SPS 2417)",
     "year": 1990,
     "developer": "Loriciel",
     "publisher": "Loriciel",
@@ -2681,7 +2681,8 @@
     ],
     "notes": [
       "The numbers are those of the game's sound resources.",
-      "Without recordings, short effects and background noises."
+      "Without recordings, short effects and background noises.",
+      "The German release (SPS 2369) has the same songs and instruments."
     ],
     "rip": {
       "method": "The songs, the instruments, the game's own sound driver and the part of its interpreter that reads songs",
@@ -2817,7 +2818,8 @@
       "The numbers are those of the game's sound resources.",
       "Without recordings, short effects and background noises.",
       "Al Lowe wrote the theme, and Chris Braymen additional music.",
-      "The credits name nobody for the music of the Amiga version."
+      "The credits name nobody for the music of the Amiga version.",
+      "The German release (SPS 0350) has the same songs and instruments."
     ],
     "rip": {
       "method": "The songs, the instruments, the game's own sound driver and the part of its interpreter that reads songs",
@@ -3655,6 +3657,268 @@
       ],
       "packing": null,
       "addresses": "Addresses count from the start of the loaded program"
+    }
+  },
+  "kingsquest4": {
+    "title": "King's Quest IV: The Perils of Rosella",
+    "composer": [
+      "William Goldstein"
+    ],
+    "composer_source": "credits in the game",
+    "author": [
+      "Rob Atesalp"
+    ],
+    "year": 1990,
+    "developer": "Sierra On-Line",
+    "publisher": "Sierra On-Line",
+    "platform": "Amiga",
+    "format": "Sierra SCI, as a DeliTracker custom module",
+    "sps": [
+      "0822"
+    ],
+    "notes": [
+      "The numbers are those of the game's sound resources.",
+      "Without recordings, short effects and background noises."
+    ],
+    "rip": {
+      "method": "The game's own sound driver, songs and instruments, in a module",
+      "files": [
+        "70 sounds in the resource files",
+        "amigasnd.drv",
+        "bank.001"
+      ],
+      "packing": "LZW and Huffman codes for the songs"
+    },
+    "author_source": "credits in the game"
+  },
+  "hoyle1": {
+    "title": "Hoyle's Book of Games Volume 1",
+    "composer": [
+      "Rob Atesalp"
+    ],
+    "composer_source": "credits in the game",
+    "author": null,
+    "year": 1990,
+    "developer": "Sierra On-Line",
+    "publisher": "Sierra On-Line",
+    "platform": "Amiga",
+    "format": "Sierra SCI, as a DeliTracker custom module",
+    "sps": [
+      "2084"
+    ],
+    "notes": [
+      "The numbers are those of the game's sound resources.",
+      "Without recordings, short effects and background noises.",
+      "The credits name nobody for the music of the Amiga version."
+    ],
+    "rip": {
+      "method": "The game's own sound driver, songs and instruments, in a module",
+      "files": [
+        "24 sounds in the resource files",
+        "amigasnd.drv",
+        "bank.001"
+      ],
+      "packing": "LZW and Huffman codes for the songs"
+    }
+  },
+  "gbabasketball": {
+    "title": "GBA Championship Basketball: Two-on-Two",
+    "author": "Ed Bogas",
+    "author_source": "the song itself",
+    "year": 1986,
+    "developer": "Gamestar",
+    "publisher": "Activision",
+    "platform": "Amiga",
+    "format": "The Music Studio, as a DeliTracker custom module",
+    "sps": [
+      "2948"
+    ],
+    "notes": [
+      "The game plays this one song over its title screens."
+    ],
+    "rip": {
+      "method": "The game's own player and song, in a module",
+      "files": [
+        "gba"
+      ],
+      "packing": null,
+      "addresses": "Addresses count from 0, with the program's hunks laid end to end"
+    }
+  },
+  "larry1": {
+    "title": "Leisure Suit Larry 1: In the Land of the Lounge Lizards",
+    "composer": [
+      "Chris Braymen",
+      "Al Lowe"
+    ],
+    "composer_source": "credits in the game",
+    "author": null,
+    "year": 1991,
+    "developer": "Sierra On-Line",
+    "publisher": "Sierra On-Line",
+    "platform": "Amiga",
+    "format": "Sierra SCI, as a DeliTracker custom module",
+    "sps": [
+      "2838"
+    ],
+    "notes": [
+      "The numbers are those of the game's sound resources.",
+      "Without recordings, short effects and background noises.",
+      "Al Lowe wrote the theme song. The credits name nobody for the music of the Amiga version.",
+      "The first version of the game, with music in another format, is on UnExoticA."
+    ],
+    "rip": {
+      "method": "The songs, the instruments, the game's own sound driver and the part of its interpreter that reads songs",
+      "files": [
+        "39 sounds in the resource files",
+        "prog",
+        "amigasnd.drv",
+        "9.pat"
+      ],
+      "packing": "LZW"
+    }
+  },
+  "pool": {
+    "title": "Archer Maclean's Pool",
+    "author": null,
+    "year": 1992,
+    "developer": null,
+    "publisher": "Virgin",
+    "platform": "Amiga",
+    "format": "Standard MIDI files with the game's own player, as a DeliTracker custom module",
+    "sps": [
+      "1096"
+    ],
+    "notes": [
+      "No credit for the music was found in the program."
+    ],
+    "rip": {
+      "method": "The game's own player, songs and samples, in a module",
+      "files": [
+        "the packed program, at 0x2e88 on the disk"
+      ],
+      "packing": "ProPack, method 2",
+      "addresses": "The program is given by its place on the disk, which has no file system; the rest as addresses in memory, where it loads at 0x5d82"
+    }
+  },
+  "snooker": {
+    "title": "Jimmy White's 'Whirlwind' Snooker",
+    "author": null,
+    "year": 1991,
+    "developer": null,
+    "publisher": "Virgin",
+    "platform": "Amiga",
+    "format": "Standard MIDI files with the game's own player, as a DeliTracker custom module",
+    "sps": [
+      "2467"
+    ],
+    "notes": [
+      "No credit for the music was found in the program.",
+      "SPS 0513 and 2466 hold the same player, samples and tunes, packed in an older way that the script doesn't read."
+    ],
+    "rip": {
+      "method": "The game's own player, songs and samples, in a module",
+      "files": [
+        "the packed program, at 0x2e88 on the disk"
+      ],
+      "packing": "ProPack, method 2",
+      "addresses": "The program is given by its place on the disk, which has no file system; the rest as addresses in memory, where it loads at 0x5ed2"
+    }
+  },
+  "magician": {
+    "title": "The Magician",
+    "author": null,
+    "author_source": null,
+    "year": 1990,
+    "developer": "Loriciel",
+    "publisher": "Loriciel",
+    "platform": "Amiga",
+    "format": "Loriciel's own, as a DeliTracker custom module",
+    "sps": [
+      "2417"
+    ],
+    "notes": [
+      "The tune names are ours."
+    ],
+    "rip": {
+      "method": "The game's own player and songs, in a module",
+      "files": [
+        "disk 1"
+      ],
+      "packing": "The games' own packer, method 10, for the music",
+      "addresses": "Addresses count from 0 of the program, which is read from a fixed place on the disk"
+    }
+  },
+  "tenniscup": {
+    "title": "Tennis Cup",
+    "author": null,
+    "author_source": null,
+    "year": 1989,
+    "developer": "Loriciel",
+    "publisher": "Loriciel",
+    "platform": "Amiga",
+    "format": "Loriciel's own, as a DeliTracker custom module",
+    "sps": [
+      "1638"
+    ],
+    "notes": [
+      "The song names are ours, after the countries in the game."
+    ],
+    "rip": {
+      "method": "The game's own player and songs, in a module",
+      "files": [
+        "disk 1"
+      ],
+      "packing": "The games' own packer, method 10, for the music",
+      "addresses": "Addresses count from 0 of the program, which is read from a fixed place on the disk"
+    }
+  },
+  "tenniscup2": {
+    "title": "Tennis Cup II",
+    "author": null,
+    "author_source": null,
+    "year": 1992,
+    "developer": "Loriciel",
+    "publisher": "Loriciel",
+    "platform": "Amiga",
+    "format": "Loriciel's own, as a DeliTracker custom module",
+    "sps": [
+      "0738"
+    ],
+    "notes": [
+      "The same anthems as in Tennis Cup, without its title tune."
+    ],
+    "rip": {
+      "method": "The game's own player and songs, in a module",
+      "files": [
+        "disk 2"
+      ],
+      "packing": null,
+      "addresses": "Addresses count from 0 of the program, which is read from a fixed place on the disk"
+    }
+  },
+  "thunderburner": {
+    "title": "Thunder Burner",
+    "author": "Michel Winogradoff",
+    "author_source": "The game's credits: \"MUSIC & SOUND FX: Michel Winogradoff\"",
+    "year": 1992,
+    "developer": "Loriciel",
+    "publisher": "Loriciel",
+    "platform": "Amiga",
+    "format": "Loriciel's own, as a DeliTracker custom module",
+    "sps": [
+      "2412"
+    ],
+    "notes": [
+      "The song names are ours. The game never plays the jingle."
+    ],
+    "rip": {
+      "method": "The game's own player and songs, in a module",
+      "files": [
+        "disk 1"
+      ],
+      "packing": "The games' own packer, method 10, for the music",
+      "addresses": "Addresses count from 0 of the program, which is read from a fixed place on the disk"
     }
   }
 }
