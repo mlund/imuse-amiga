@@ -24,6 +24,17 @@ Aim for music that isn't from a tracker and isn't archived yet.
 | `smus.py`, `sonix.py`, `musicstudio.py` | score formats that many games share |
 | `bytekiller.py`, `imploder.py`, `packice.py`, `propack.py`, `crunchmania.py`, `bolt.py` | packers |
 
+## Tools: for finding and checking
+
+| Tool | For |
+|---|---|
+| `tools/unpack.py`, `triage.py` | a game's files, and which of them may have music |
+| `tools/peek.py`, `disasm.py` | read them. Offsets in a program count without its header |
+| `tools/emulate.py` | run the game's own code and record what it has the sound chip do |
+| `tools/compare.py` | compare that, or the steps for `steps.py`, with what UADE plays |
+| `tools/rebuild.py` | build the rips again after a change to shared code |
+| `tools/merge.py` | put an agent's handoff into the README, `games.json` and the lists |
+
 ## Steps for one game
 
 1. **Find the music.** A file called "music" is often one long recording, or a packed
@@ -53,6 +64,8 @@ Aim for music that isn't from a tracker and isn't archived yet.
 
 - Keep the game's quirks, even wrong notes. Offer a corrected version as extra subsongs in
   the same module, after the originals.
+- Games that share a format may play it differently. Run each one's own code.
+- In a program without relocations, data can look like an address. Know where code ends.
 - Subsong 1 is a proper tune, not a drum or a jingle.
 - In `steps.py`, timer value 1 marks the end of a song.
 - Credits come from the game or its manual, with the source in `author_source`. Don't guess.

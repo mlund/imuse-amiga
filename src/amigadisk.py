@@ -152,9 +152,9 @@ def _adf_chain(adf: bytes, n: int, link: int) -> Iterator[bytes]:
 
 
 def adf_headers(adf: bytes, directory: int = OFS_ROOT) -> Iterator[tuple[str, bytes]]:
-    """Yield (lower-case name, header block) of what an OFS directory holds."""
-    if adf[:4] != b"DOS\0":
-        raise GameError("not an OFS disk")
+    """Yield (lower-case name, header block) of what a directory holds."""
+    if adf[:3] != b"DOS" or adf[3] > 5:
+        raise GameError("not an AmigaDOS disk")
     for slot in range(72):
         first = u32(adf, directory * 512 + 24 + slot * 4)
         for header in _adf_chain(adf, first, 496):
@@ -162,16 +162,29 @@ def adf_headers(adf: bytes, directory: int = OFS_ROOT) -> Iterator[tuple[str, by
 
 
 def adf_files(adf: bytes, directory: int = OFS_ROOT) -> Iterator[tuple[str, bytes]]:
-    """Yield (lower-case name, contents) of the files in an OFS directory.
+    """Yield (lower-case name, contents) of the files in a directory.
 
     Damaged files are left out: some disks carry a broken saved game.
     """
     for name, header in adf_headers(adf, directory):
         if u32(header, 508) == OFS_FILE:
-            parts = _adf_chain(adf, u32(header, 16), 16)
-            data = b"".join(part[24 : 24 + u32(part, 12)] for part in parts)
-            if len(data) == u32(header, 324):
+            size = u32(header, 324)
+            if adf[3] & 1:
+                data = _ffs_contents(adf, header)[:size]
+            else:
+                parts = _adf_chain(adf, u32(header, 16), 16)
+                data = b"".join(part[24 : 24 + u32(part, 12)] for part in parts)
+            if len(data) == size:
                 yield name, data
+
+
+def _ffs_contents(adf: bytes, header: bytes) -> bytes:
+    """Join a file's blocks, which its headers list from the last place down."""
+    blocks = []
+    for listing in (header, *_adf_chain(adf, u32(header, 504), 504)):
+        places = struct.unpack_from(">72I", listing, 24)[::-1]
+        blocks += places[: u32(listing, 8)]
+    return b"".join(adf[n * 512 : n * 512 + 512] for n in blocks)
 
 
 def adf_folder(adf: bytes, folder: str) -> dict[str, bytes]:
