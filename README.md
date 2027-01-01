@@ -105,6 +105,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Superstar Ice Hockey | SPS 0088 | 5 | `mksuperstar.py` |
 | Sword of Aragon | SPS 2277 | 2 | `mkssi.py` |
 | Tass Times in Tonetown | SPS 0390 | 3 | `mktasstimes.py` |
+| Tee Off! | SPS 1710 | 1 | `mkteeoff.py` |
 | Test Drive | SPS 0089; same music in SPS 2094 | 5 | `mktestdrive.py` |
 | The Adventures of Willy Beamish | SPS 1814 | 110 | `mkdynamix.py` |
 | The Colonel's Bequest | SPS 0796 | 50 | `mksci0.py` |
@@ -131,6 +132,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Wembley International Soccer | SPS 1704 | 1 | `mkwembley.py` |
 | Windwalker | SPS 1391 | 6 | `mkslb.py` |
 | Wolfpack | SPS 0255 | 3 | `mkwolfpack.py` |
+| Wonderland | SPS 0277 | 6 | `mkmagnetic.py` |
 | Wrangler | SPS 2980 | 2 | `mkwrangler.py` |
 
 ## Usage
@@ -1073,6 +1075,42 @@ uade123 "rips/Das Boot.cus"
 - Blue Angels never plays its second song, a bolero that Power Boat USA has too.
 - In the bolero, some notes that take over a busy channel do not start afresh: the player gives
   the sound chip too little time to let go of the old note. Das Boot waits longer.
+
+### Magnetic Scrolls: Wonderland
+
+```sh
+python3 src/mkmagnetic.py "Wonderland.zip" "rips/Wonderland.cus"
+uade123 "rips/Wonderland.cus"
+```
+
+- The source is the SPS zip.
+- The output is a custom module, played by the game's own code. The songs are MIDI files with
+  samples; the tempo comes from the program.
+- The game plays a song once, on entering a place. The titles name that place.
+- The song of the croquet ground ends with about 50 seconds of silence. That is in its score.
+- In the song of the caterpillar's mushroom one of the four parts is silent, as in the game: the
+  player's table has no instrument for it.
+- After a very low note the player can give the sound chip too little time to let go of it. The
+  next note then goes on with the old sample, and a few end early: one in the court, three in
+  the croquet ground.
+- The Magnetic Scrolls Collection has the same player and the same list of songs, but the songs
+  and samples are not on its disks. Its `gmusic` is the picture of a music room.
+
+### Tee Off!
+
+```sh
+python3 src/mkteeoff.py "Tee Off! (1989)(Energize)[1710].zip" "rips/Tee Off!.cus"
+uade123 "rips/Tee Off!.cus"
+```
+
+- The source is the SPS zip (1710).
+- The output is a custom module, played by the game's own code. Player, score and samples
+  are all inside the program, `teeoff`.
+- The score is laid out in patterns like a tracker's, but its header and commands match no
+  format that UADE knows. So the player has to come along.
+- There is one tune. The game repeats it until you go on, and plays it in three places. The
+  module ends where it repeats.
+- The other sounds are short effects. They are left out.
 
 ### Sound Images: Aliex, Orbital Destroyer
 

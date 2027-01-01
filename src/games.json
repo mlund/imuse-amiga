@@ -3496,5 +3496,60 @@
       "packing": null,
       "addresses": "Addresses count from 0, with the program's hunks laid end to end"
     }
+  },
+  "wonderland": {
+    "title": "Wonderland",
+    "author": "Mike Powell",
+    "author_source": "The credits in the game: \"music by Mike Powell\"",
+    "year": 1991,
+    "developer": "Magnetic Scrolls",
+    "publisher": "Virgin",
+    "platform": "Amiga",
+    "format": "MIDI file with samples, as a DeliTracker custom module",
+    "sps": [
+      "0277"
+    ],
+    "notes": [
+      "Each song plays once, on entering a place. The titles name that place; in the game the songs are t-madt, t-crt, t-croq, t-pal, t-mus and t-cat.",
+      "The croquet ground ends with about 50 seconds of silence, as its score does.",
+      "In the song of the caterpillar's mushroom, the player has no instrument for one of the four parts, so that part is silent."
+    ],
+    "rip": {
+      "method": "The game's own player and songs, in a module",
+      "files": [
+        "game",
+        "all.1",
+        "all.2",
+        "all.3",
+        "all.4",
+        "all.5"
+      ],
+      "packing": null,
+      "addresses": "Addresses count from 0, with the program's hunks laid end to end"
+    }
+  },
+  "teeoff": {
+    "title": "Tee Off!",
+    "author": null,
+    "year": 1991,
+    "developer": null,
+    "publisher": "Energize",
+    "platform": "Amiga",
+    "format": "The game's own score and player, as a DeliTracker custom module",
+    "sps": [
+      "1710"
+    ],
+    "notes": [
+      "The game names nobody for its music.",
+      "The year is from the disk's start-up text, \"(c)1991 Energize\"; the SPS name says 1989."
+    ],
+    "rip": {
+      "method": "The game's own player, score and samples, in a module",
+      "files": [
+        "teeoff"
+      ],
+      "packing": null,
+      "addresses": "Addresses count from the start of the loaded program"
+    }
   }
 }
