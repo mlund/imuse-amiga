@@ -89,6 +89,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Solitaire's Journey | SPS 1975 | 6 | `mkoctamed.py` |
 | Space Quest I (remake) | SPS 2222 | 71 | `mksci.py` |
 | Space Quest III | English (SPS 0292) | 20 | `mksci0.py` |
+| Space Quest III (German) | SPS 0579 | 23 | `mksci.py` |
 | Space Quest IV | US (SPS 1177) | 68 | `mksci.py` |
 | Space Ranger | SPS 0763 | 3 | `mkspaceranger.py` |
 | Spider-Man and Captain America in Dr. Doom's Revenge! | US (SPS 1496) | 2 | `mksonix.py` |
@@ -590,7 +591,7 @@ uade123 "rips/Space Quest IV.cus"
 ```
 
 - The source is the SPS zip. The script knows each game by its files, so the command is the
-  same for all ten.
+  same for all eleven.
 - The output is a custom module, played by the game's own code: its sound driver, and the
   part of Sierra's interpreter that reads songs. Later Sierra adventures share both.
 - The songs have the numbers of the game's sound resources. Recordings, short signals and
@@ -598,7 +599,7 @@ uade123 "rips/Space Quest IV.cus"
 - The game counts 60 steps a second, and so does the module. On a PAL Amiga the game is
   slower, at 42, as it skips every sixth frame there. *King's Quest I* and *Quest for
   Glory II* don't skip, so they run at 50.
-- Those two are older, with the instruments in `patch.005`. This *King's Quest I* is the
+- Those two and the German *Space Quest III* are older, with the instruments in `patch.005`. This *King's Quest I* is the
   remake; the original's music is in another format, and archived.
 - In the game, the driver may interrupt such a step in its middle, and then a note that
   just ended can sound on. That depends on chance, so the module doesn't let it happen.
@@ -948,8 +949,8 @@ uade123 "rips/Space Quest III.cus"
 ```
 
 - The source is the SPS zip. The script knows each game by its files, so the command is the
-  same for all nine. The German *Space Quest III* (SPS 0579) has another sound system, and
-  isn't supported.
+  same for all nine. The German *Space Quest III* (SPS 0579) has the newer
+  sound system, and needs `mksci.py`.
 - The output is a custom module. The game's sound driver, `amigasnd.drv`, reads the songs
   itself. The script does what the rest of the game does: it unpacks the songs, and lays out
   the instruments of `bank.001` as the driver wants them. *Space Quest III* cuts the ends of

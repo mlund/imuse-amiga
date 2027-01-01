@@ -3301,5 +3301,37 @@
       ],
       "packing": "LZW"
     }
+  },
+  "spacequest3de": {
+    "title": "Space Quest III: Die Piraten von Pestulon",
+    "composer": [
+      "Bob Siebenberg"
+    ],
+    "composer_source": "credits in the game",
+    "author": null,
+    "year": 1989,
+    "developer": "Sierra On-Line",
+    "publisher": "Sierra On-Line",
+    "platform": "Amiga",
+    "format": "Sierra SCI, as a DeliTracker custom module",
+    "sps": [
+      "0579"
+    ],
+    "notes": [
+      "The numbers are those of the game's sound resources.",
+      "Without recordings, short effects and background noises.",
+      "Mark Seibert edited the music. The credits name nobody for the Amiga version.",
+      "The German release has other instruments and another driver than the English one."
+    ],
+    "rip": {
+      "method": "The songs, the instruments, the game's own sound driver and the part of its interpreter that reads songs",
+      "files": [
+        "23 sounds in the resource files",
+        "patch.005 (instruments)",
+        "amigasnd.drv",
+        "prog"
+      ],
+      "packing": "LZW"
+    }
   }
 }
