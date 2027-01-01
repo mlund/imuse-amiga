@@ -66,7 +66,8 @@ Aim for music that isn't from a tracker and isn't archived yet.
   the same module, after the originals.
 - Games that share a format may play it differently. Run each one's own code.
 - In a program without relocations, data can look like an address. Know where code ends.
-- Subsong 1 is a proper tune, not a drum or a jingle.
+- Subsong 1 is a proper tune, not a drum or a jingle, and starts at once. A silent opening
+  looks like a broken rip.
 - In `steps.py`, timer value 1 marks the end of a song.
 - Credits come from the game or its manual, with the source in `author_source`. Don't guess.
   A credit for another computer's version goes in `composer`, not `author`.

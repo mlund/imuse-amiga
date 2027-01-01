@@ -880,10 +880,11 @@ uade123 "rips/Champion of the Raj.cus"
   chip itself. Three of the 20 files are copies: jungle and tiger are fight, and ghurka is
   mogulemp.
 - The player looks for a drum in a list that begins with the piano, and gives up there. So
-  the game has no drums, and its title song starts with eight seconds of silence, which UADE
-  skips. In the corrected versions the drums come first in the list. The player then takes
-  the snare for any drum but the bass drum; it seems made for that, as it leaves out some
-  that wouldn't suit, like cymbals. That this is what was meant is our guess.
+  the game has no drums. Its title song and battle start with eight or nine seconds of
+  silence, which we leave out. In the corrected versions the drums come first in the
+  list. The player then takes the snare for any drum but the bass drum; it seems made for
+  that, as it leaves out some that wouldn't suit, like cymbals. That this is what was
+  meant is our guess.
 - The player also ignores the ends of notes, so each sound plays to its end or until the
   next note of its voice. We keep that in all versions.
 - Notes too high or low for the table of pitches come out as a rumble, or not at all. The

@@ -110,6 +110,10 @@ WAIT, WAITS = 0xC9C, 0xCC0  # ours, in a gap
 END = 0xBB40
 FAILED = 0xAB42  # where the game goes if a file is missing
 
+# Calls of the player before the first note, where only the drums that the game can't
+# find would play. Nobody waits that long for a song to start.
+SILENT = {"title": 407, "battle": 467}
+
 # In the file of instruments, which is itself a program
 HUNK = 0x20
 ENTRY, ENTRIES = 26, 10
@@ -255,13 +259,21 @@ def _add_player_functions(asm: Assembler) -> None:
     asm.words(0x7000, 0x41F9, f"game_{TEMPO:x}", 0x2080)
     asm.words(0x41F9, f"game_{COUNTS:x}", 0x20C0, 0x2080)
     asm.words(0x41F9, f"game_{VOICES:x}", *[0x20C0] * 6)
-    asm.words(0x302D, 44, 0x5340, 0xC0FC, 22)  # 22 * (dtg_SndNum - 1)
+    asm.words(0x302D, 44, 0x5340, 0xC0FC, 24)  # 24 * (dtg_SndNum - 1)
     asm.words(0x45F9, "songs", 0xD5C0, 0x33DA, f"game_{WAITS:x}")
     asm.words(0x205A)  # a0: the score
     asm.words(0x23DA, f"game_{INSTRUMENT_TABLE:x}")
     asm.words(0x43F9, f"game_{CHANNELS:x}", 0x5889, 0x22DA, 0x22DA, 0x22DA)
+    asm.words(0x3F12)  # the calls to skip, on the stack
     asm.words(0x4BF9, f"game_{A5:x}", 0x7000, JSR, f"game_{LOAD:x}")
-    asm.words(0x49F9, "arguments", JSR, f"game_{PLAY:x}", *RESTORE, RTS)
+    asm.words(0x49F9, "arguments", JSR, f"game_{PLAY:x}")
+    asm.label("skip_silence")
+    asm.words(0x5357)
+    asm.branch(0x6B00, "skipped")
+    asm.words(0x7C00, JSR, f"game_{TICK:x}")
+    asm.branch(0x6000, "skip_silence")
+    asm.label("skipped")
+    asm.words(0x548F, *RESTORE, RTS)
     asm.label("arguments")
     asm.words(0, 0, 1, 0)  # the first score, twice, from the start
 
@@ -290,6 +302,7 @@ def _add_songs(asm: Assembler, songs: list[Song], channels: dict[int, bytes]) ->
         table = "drums_first" if song.corrected else "instruments"
         asm.words(song.corrected, f"score {song.name}", table)
         asm.words(*(f"{table} {_read_name(channels[c])}" for c in sorted(channels)))
+        asm.words(SILENT.get(song.name, 0))
     for song in songs:
         asm.label(f"score {song.name}")
         asm.blob(song.score)
