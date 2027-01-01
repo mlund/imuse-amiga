@@ -3748,8 +3748,8 @@
   "larry1": {
     "title": "Leisure Suit Larry 1: In the Land of the Lounge Lizards",
     "composer": [
-      "Chris Braymen",
-      "Al Lowe"
+      "Al Lowe",
+      "Chris Braymen"
     ],
     "composer_source": "credits in the game",
     "author": null,
@@ -3764,7 +3764,7 @@
     "notes": [
       "The numbers are those of the game's sound resources.",
       "Without recordings, short effects and background noises.",
-      "Al Lowe wrote the theme song. The credits name nobody for the music of the Amiga version.",
+      "Al Lowe wrote the theme song, and Chris Braymen is credited as composer. The credits name nobody for the music of the Amiga version.",
       "The first version of the game, with music in another format, is on UnExoticA."
     ],
     "rip": {
@@ -3919,6 +3919,110 @@
       ],
       "packing": "The games' own packer, method 10, for the music",
       "addresses": "Addresses count from 0 of the program, which is read from a fixed place on the disk"
+    }
+  },
+  "munsters": {
+    "title": "The Munsters",
+    "author": "Ben Daglish",
+    "author_source": "Lemon Amiga",
+    "composer": [
+      "Jack Marshall"
+    ],
+    "composer_source": "HVSC's list of tunes (STIL), for the C64 version, which has nearly the same notes. It also names Vic Mizzy, left out as Marshall is known for this theme",
+    "year": 1989,
+    "developer": null,
+    "publisher": "Again Again",
+    "platform": "Amiga",
+    "format": "Lists of notes for three voices, with the game's own player, as a DeliTracker custom module",
+    "sps": [
+      "1265"
+    ],
+    "notes": [
+      "The disk names nobody as plain text. Its pictures were not looked at.",
+      "The arrangement is that of the C64 version, also by Ben Daglish, with small changes."
+    ],
+    "rip": {
+      "method": "The game's own player, song and samples, in a module",
+      "files": [
+        "the program, at 0x82a00 on the disk",
+        "the song with its samples, at 0x5ac00"
+      ],
+      "packing": null,
+      "addresses": "The program and the music are given by their place on the disk, which has no file system; the rest as addresses in memory, where the program loads at 0"
+    }
+  },
+  "superleague": {
+    "title": "European Superleague",
+    "author": null,
+    "year": 1990,
+    "developer": null,
+    "publisher": "CDS",
+    "platform": "Amiga",
+    "format": "The game's own player and score, as a DeliTracker custom module",
+    "sps": [
+      "0868"
+    ],
+    "notes": [
+      "No credit for the music was found in the program.",
+      "The game loads the tune for the title screen, but no code was found that starts it."
+    ],
+    "rip": {
+      "method": "The game's own player with its tune and samples, unchanged, in a module",
+      "files": [
+        "MUSIC"
+      ],
+      "packing": null,
+      "addresses": "Offsets on the disk, which has no ordinary file system"
+    }
+  },
+  "eurosoccer88": {
+    "title": "EuroSoccer '88",
+    "author": "Source",
+    "author_source": "The credits in the game: \"MUSIC: SOURCE\". Source was a software house; no person is named.",
+    "year": 1988,
+    "developer": null,
+    "publisher": "Ariolasoft",
+    "platform": "Amiga",
+    "format": "A list of notes with their times and the game's own player, as a DeliTracker custom module",
+    "sps": [
+      "0679"
+    ],
+    "notes": [
+      "The tune, samples and player are the same as in Peter Beardsley's International Football."
+    ],
+    "rip": {
+      "method": "The game's own player, song and samples, in a module",
+      "files": [
+        "the program, at 0x82a00 on the disk",
+        "the samples, at 0x44c00, 0x55400 and 0x61a00",
+        "the song, at 0x68800"
+      ],
+      "addresses": "Files are given by their place on the disk, which has no file system; the rest as addresses in the program, which loads at 0"
+    }
+  },
+  "beardsley": {
+    "title": "Peter Beardsley's International Football",
+    "author": "Source",
+    "author_source": "The credits in the game: \"MUSIC: SOURCE\". Source was a software house; no person is named.",
+    "year": 1988,
+    "developer": null,
+    "publisher": "Grandslam",
+    "platform": "Amiga",
+    "format": "A list of notes with their times and the game's own player, as a DeliTracker custom module",
+    "sps": [
+      "0952"
+    ],
+    "notes": [
+      "The tune, samples and player are the same as in EuroSoccer '88."
+    ],
+    "rip": {
+      "method": "The game's own player, song and samples, in a module",
+      "files": [
+        "the program, at 0x82a00 on the disk",
+        "the samples, at 0x44c00, 0x55400 and 0x61a00",
+        "the song, at 0x68800"
+      ],
+      "addresses": "Files are given by their place on the disk, which has no file system; the rest as addresses in the program, which loads at 0"
     }
   }
 }

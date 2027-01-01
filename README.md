@@ -43,6 +43,8 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | DragonStrike | SPS 1479 | 5 | `mkdragonstrike.py` |
 | Dreadnoughts | SPS 0861 | 1 | `mkdreadnoughts.py` |
 | EbonStar | SPS 0915 | 1 | `mkebonstar.py` |
+| European Superleague | SPS 0868 | 1 | `mksuperleague.py` |
+| EuroSoccer '88 | SPS 0679 | 1 | `mksource.py` |
 | Eye of the Beholder | English (SPS 0116) | 3 | `mkbeholder.py` |
 | Eye of the Beholder II | English (SPS 0834) | 39 | `mkbeholder.py` |
 | Falcon | The game and both mission disks, European and US (SPS 0268, 0269, 0368, 1197, 1205, 1206, 1271, 1754) | 1 | `mkfalcon.py` |
@@ -85,6 +87,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Omni-Play Basketball | SPS 2548 | 7 | `mkomniplay.py` |
 | Orbital Destroyer | SPS 2230 | 5 | `mksoundimages.py` |
 | P.O.W. | SPS 0080 | 1 | `mkactionware.py` |
+| Peter Beardsley's International Football | SPS 0952 | 1 | `mksource.py` |
 | Phantom Fighter | SPS 2995 | 1 | `mkmusicmachine.py` |
 | Police Quest II | SPS 1849 | 29 | `mksci0.py` |
 | Police Quest III | US (SPS 1341) | 57 | `mksci.py` |
@@ -122,6 +125,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | The Games: Winter Edition | SPS 2892, 2893 | 31 | `mkwinter.py` |
 | The Light Corridor | SPS 0526 | 1 | `mkinfogrames.py` |
 | The Magician | SPS 2417 | 2 | `mkloriciel.py` |
+| The Munsters | SPS 1265 | 1 | `mkmunsters.py` |
 | The Quest for the Time-Bird | SPS 0564, French (SPS 2343) | 9 | `mkinfogrames.py` |
 | The Third Courier | SPS 0593 | 6 | `mkwff.py` |
 | The Three Stooges | US (SPS 0740) | 13 | `mkstooges.py` |
@@ -1213,6 +1217,50 @@ uade123 "rips/Archer Maclean's Pool.cus"
   half the speed.
 - The high score tunes repeat in the games; here they play once. In Pool, large chords hold
   up the timer, so the length depends a little on the speed of the processor.
+
+### The Munsters
+
+```sh
+python3 src/mkmunsters.py "Munsters.zip" "rips/The Munsters.cus"
+uade123 "rips/The Munsters.cus"
+```
+
+- The source is the SPS zip, from the compilation Kids Pack.
+- The output is one module with the game's own player, song and samples. The one song is the
+  theme of the TV series, and lasts 1:41. The game repeats it; here it plays once.
+- The notes are nearly all those of Ben Daglish's C64 version. The disk names nobody that we
+  could find; Lemon Amiga has Ben Daglish for this version too.
+
+### European Superleague
+
+```sh
+python3 src/mksuperleague.py "European Superleague.zip" "rips/European Superleague.cus"
+uade123 "rips/European Superleague.cus"
+```
+
+- The source is the SPS zip.
+- The game has one tune, in a file with its own player. No player in UADE knows the format,
+  so the output is a custom module with that file as it is.
+- The game loads the tune for the title screen, but no code was found that starts it. It
+  may never have been heard in the game.
+- The game's interrupt would call the player once per picture, and the module does the same.
+  The tune has an end, and doesn't repeat.
+
+### EuroSoccer '88, Peter Beardsley's International Football
+
+```sh
+python3 src/mksource.py "EuroSoccer '88.zip" "rips/EuroSoccer '88.cus"
+uade123 "rips/EuroSoccer '88.cus"
+```
+
+- The source is the SPS zip. The two are one game under two names, with the same tune.
+- The output is one module with the game's own player. The tune lasts 81 seconds and then
+  repeats; UADE stops there.
+- Each interrupt sets the timer for the next one, which DeliTracker's timer would do too
+  late. The module therefore uses a timer of its own.
+- The player's pause before a new note is too short for UADE, which would lose about one
+  note in twenty. The module waits a little longer; the tempo stays the same.
+- The games credit the music to Source, a software house, and name no person.
 
 ### Sound Images: Aliex, Orbital Destroyer
 
