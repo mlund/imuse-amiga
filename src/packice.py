@@ -1,0 +1,99 @@
+# SPDX-License-Identifier: MIT
+#
+# Copyright (c) 2026 Mikael Lund
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+"""Unpack files that were packed with Pack-Ice, version 2.3 or later."""
+
+from amigadisk import GameError, u32
+
+SIGNATURE = b"Ice!"
+HEADER = 12
+# How many bytes follow as they are: bits to read, and what to add. All ones in those
+# bits means to try the next.
+LITERALS = ((2, 2), (2, 5), (3, 8), (8, 15), (15, 270))
+# How long a match is, and how far back: bits to read, and what to add
+LENGTHS = ((0, 2), (0, 3), (1, 4), (2, 6), (10, 10))
+DISTANCES = ((8, 32), (5, 0), (12, 288))
+SHORT_DISTANCES = ((6, 0), (9, 64))  # for matches of two bytes
+
+
+class _Bits:
+    """Reads the packed data from its end to its start, as the packer meant it to."""
+
+    def __init__(self, data: bytes) -> None:
+        self.data, self.at = data, len(data) - 4
+        self.bits = u32(data, self.at)
+
+    def one(self) -> int:
+        self.bits <<= 1
+        if not self.bits & 0xFFFFFFFF:  # that was the mark after the last
+            self.at -= 4
+            self.bits = u32(self.data, self.at) << 1 | 1
+        bit = self.bits >> 32 & 1
+        self.bits &= 0xFFFFFFFF
+        return bit
+
+    def number(self, size: int) -> int:
+        value = 0
+        for _ in range(size):
+            value = value << 1 | self.one()
+        return value
+
+    def byte(self) -> int:
+        self.at -= 1
+        return self.data[self.at]
+
+    def choose(self, table: tuple[tuple[int, int], ...]) -> int:
+        """Read a one for each entry to skip, and then the number for the next."""
+        index = 0
+        while index < len(table) - 1 and self.one():
+            index += 1
+        size, least = table[index]
+        return least + self.number(size)
+
+
+def unpack(packed: bytes) -> bytes:
+    if packed[:4] != SIGNATURE:
+        raise GameError("not packed with Pack-Ice")
+    bits = _Bits(packed[: u32(packed, 4)])
+    size = u32(packed, 8)
+    out = bytearray()  # back to front
+    while True:
+        if bits.one():
+            out += bytes(bits.byte() for _ in range(_count_literals(bits)))
+        if len(out) >= size:
+            break
+        length = bits.choose(LENGTHS)
+        back = bits.choose(SHORT_DISTANCES if length == 2 else DISTANCES)
+        for _ in range(length):
+            out.append(out[-back - length])
+    if bits.at < HEADER or bits.one():
+        raise GameError("damaged, or a picture")  # which would need another step
+    return bytes(out[size - 1 :: -1])
+
+
+def _count_literals(bits: _Bits) -> int:
+    if not bits.one():
+        return 1
+    for size, least in LITERALS:
+        value = bits.number(size)
+        if value != (1 << size) - 1:
+            return least + value
+    return least + value

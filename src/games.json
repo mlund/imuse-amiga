@@ -1770,5 +1770,105 @@
       ],
       "packing": null
     }
+  },
+  "baseball": {
+    "title": "GFL Championship Baseball",
+    "author": "Ed Bogas",
+    "author_source": "the song itself",
+    "year": 1990,
+    "developer": "Gamestar",
+    "publisher": "Prism Leisure",
+    "platform": "Amiga",
+    "format": "The Music Studio, as a DeliTracker custom module",
+    "sps": [
+      "2571"
+    ],
+    "notes": [
+      "The game never plays the song. Its player is in an unfinished version of the game on the same disk.",
+      "Championship Baseball (1987, SPS 2570) has the same song, but not that version."
+    ],
+    "rip": {
+      "method": "The unfinished game's own player and song, in a module",
+      "files": [
+        "baseball.beta5",
+        "song_data"
+      ],
+      "packing": null,
+      "addresses": "Addresses count from 0, with the program's hunks laid end to end"
+    }
+  },
+  "gretzky2": {
+    "title": "Wayne Gretzky Hockey II",
+    "author": "Julian LeFay & Don Lewis",
+    "author_source": "credits in the game",
+    "year": 1991,
+    "developer": "Bethesda Softworks",
+    "publisher": "Bethesda Softworks",
+    "platform": "Amiga",
+    "format": "TZONE, as a DeliTracker custom module",
+    "sps": [
+      "1317"
+    ],
+    "notes": [
+      "Julian LeFay wrote the player too."
+    ],
+    "rip": {
+      "method": "The game's own player, song and sounds, in a module",
+      "files": [
+        "tzone_42",
+        "title_song.score",
+        "title_song.snds"
+      ],
+      "packing": null,
+      "addresses": "Addresses count from the start of the player's file"
+    }
+  },
+  "carlos": {
+    "title": "Carlos",
+    "author": null,
+    "year": 1994,
+    "developer": "Microids",
+    "publisher": "Microids",
+    "platform": "Amiga",
+    "format": "ProTracker",
+    "sps": [
+      "2299"
+    ],
+    "notes": [
+      "The names are those of the files. There is no music6.",
+      "One instrument of music0 stays empty in the game, as its loader skips a sample it already has. Here it has its sample."
+    ],
+    "rip": {
+      "method": "The songs joined with their samples, which are files of their own",
+      "files": [
+        "7 sng files",
+        "14 spl files"
+      ],
+      "packing": "Pack-Ice"
+    }
+  },
+  "moebius": {
+    "title": "Moebius: The Orb of Celestial Harmony",
+    "author": null,
+    "year": 1988,
+    "developer": "Origin Systems",
+    "publisher": "Origin Systems",
+    "platform": "Amiga",
+    "format": "Own format, as a DeliTracker custom module",
+    "sps": [
+      "1385"
+    ],
+    "notes": [
+      "The songs are numbered as in the game, which has no names for them. The longest come first."
+    ],
+    "rip": {
+      "method": "The game's own player and songs, in a module",
+      "files": [
+        "moebius.ago",
+        "music.slb"
+      ],
+      "packing": null,
+      "addresses": "Addresses count from 0, with the program's hunks laid end to end"
+    }
   }
 }

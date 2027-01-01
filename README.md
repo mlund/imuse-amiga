@@ -6,10 +6,13 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Game | Release | Songs | Script |
 |---|---|---|---|
 | Breach 2 | SPS 1195 | 3 | `mkomnitrend.py` |
+| Carlos | SPS 2299 | 7 | `mkcarlos.py` |
 | Centrefold Squares | SPS 0467 | 1 | `mkcds.py` |
 | Conan: The Cimmerian | SPS 2657 | 25 | `mkwff.py` |
 | Deluxe Strip Poker | SPS 1022 | 1 | `mkcds.py` |
+| GFL Championship Baseball | SPS 2571 | 1 | `mkbaseball.py` |
 | Hoyle's Book of Games 3 | SPS 2085 | 13 | `mkhoyle3.py` |
+| Moebius | SPS 1385 | 31 | `mkmoebius.py` |
 | Monkey Island 2: LeChuck's Revenge | English (SPS 0020) | 84 | `mkimuse.py` |
 | Indiana Jones and the Fate of Atlantis | English 1.06 (SPS 0851), French (SPS 1639) | 36 | `mkimuse.py` |
 | 4D Sports Boxing | SPS 0421 | 4 | `mkboxing.py` |
@@ -69,6 +72,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | TV Sports: Basketball | Mirrorsoft (SPS 2122) | 1 | `mkbasketball.py` |
 | UMS II - Nations at War | SPS 2137 | 3 | `mkums2.py` |
 | Waxworks | SPS 1229, 2274, 2394 | 27 | `mkwaxworks.py` |
+| Wayne Gretzky Hockey II | SPS 1317 | 1 | `mkgretzky.py` |
 | Welltris | SPS 1622 | 8 | `mkwelltris.py` |
 | Wrangler | SPS 2980 | 2 | `mkwrangler.py` |
 
@@ -560,6 +564,52 @@ uade123 "rips/Breach 2.cus"
   rules, and a small player of our own plays them.
 - Instruments with no loop repeat as a whole, and the first note of a voice has no attack.
   Both are so in the games.
+
+### The Music Studio: GFL Championship Baseball
+
+```sh
+python3 src/mkbaseball.py "GFL Championship Baseball.zip" "rips/GFL Championship Baseball.cus"
+uade123 "rips/GFL Championship Baseball.cus"
+```
+
+- The source is the SPS zip.
+- The output is a custom module, played by code from the disk. The game never plays its
+  song, but the disk also has an unfinished version that does.
+- Championship Baseball has the same song, but nothing to play it with.
+
+### Wayne Gretzky Hockey II
+
+```sh
+python3 src/mkgretzky.py "Wayne Gretzky Hockey II.zip" "rips/Wayne Gretzky Hockey II.cus"
+uade123 "rips/Wayne Gretzky Hockey II.cus"
+```
+
+- The source is the SPS zip.
+- The output is a custom module with the title song, played by the game's own code.
+
+### Moebius
+
+```sh
+python3 src/mkmoebius.py "Moebius.zip" "rips/Moebius.cus"
+uade123 "rips/Moebius.cus"
+```
+
+- The source is the SPS zip.
+- The output is a custom module, played by the game's own code. The pieces have no names,
+  so they go by the game's numbers for them. The longest come first.
+- The noise differs each time the game starts. Here it is always the same.
+
+### ProTracker: Carlos
+
+```sh
+python3 src/mkcarlos.py "Carlos.zip" rips/Carlos
+uade123 rips/Carlos/music1.mod
+```
+
+- The source is the SPS zip. The output is a module for each song, under the game's names.
+- The songs share their samples, which are files of their own. The script joins them.
+- `music0` names one sample twice. The game's loader then leaves the second instrument
+  empty. Here it has its sample.
 
 ### Sound Images: Aliex, Orbital Destroyer
 
