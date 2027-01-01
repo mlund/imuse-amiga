@@ -44,7 +44,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Hellbent | SPS 1119 | 1 | `mkhellbent.py` |
 | High Steel | SPS 1397 | 1 | `mkhighsteel.py` |
 | Hoversprint | SPS 2109 | 1 | `mkhoversprint.py` |
-| Hoyle's Book of Games 3 | SPS 2085 | 13 | `mkhoyle3.py` |
+| Hoyle's Book of Games 3 | SPS 2085 | 13 | `mksci.py` |
 | Indiana Jones and the Fate of Atlantis | English 1.06 (SPS 0851), French (SPS 1639) | 36 | `mkimuse.py` |
 | It Came from the Desert | SPS 0014; same music in Antheads (SPS 0262) | 17 | `mkdesert.py` |
 | Jack Nicklaus' Unlimited Golf & Course Design | US (SPS 2007) | 1 | `mkgolf.py` |
@@ -72,6 +72,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | SimLife | SPS 0576, 0889, 2379, 2380, 2585, 2587 | 8 | `mkoctamed.py` |
 | Slip Stream | SPS 1629 | 1 | `mkslipstream.py` |
 | Solitaire's Journey | SPS 1975 | 6 | `mkoctamed.py` |
+| Space Quest IV | US (SPS 1177) | 68 | `mksci.py` |
 | Space Ranger | SPS 0763 | 3 | `mkspaceranger.py` |
 | Spider-Man and Captain America in Dr. Doom's Revenge! | US (SPS 1496) | 2 | `mksonix.py` |
 | Spot: The Computer Game | SPS 1558 | 31 | `mksonix.py` |
@@ -561,19 +562,23 @@ uade123 rips/Waxworks/theme.mod
 - The game plays three channels and keeps the fourth for effects. Only the title song has
   notes there.
 
-### Hoyle's Book of Games Volume 3
+### Sierra: Hoyle's Book of Games 3 and Space Quest IV
 
 ```sh
-python3 src/mkhoyle3.py "Hoyle's Book of Games Volume 3.zip" "rips/Hoyle Book of Games 3.cus"
-uade123 "rips/Hoyle Book of Games 3.cus"
+python3 src/mksci.py "Space Quest IV.zip" "rips/Space Quest IV.cus"
+python3 src/mksci.py "Hoyle's Book of Games Volume 3.zip" "rips/Hoyle Book of Games 3.cus"
+uade123 "rips/Space Quest IV.cus"
 ```
 
 - The source is the SPS zip.
 - The output is a custom module, played by the game's own code: its sound driver, and the
-  part of Sierra's interpreter that reads songs.
-- The other 53 sounds are left out. They are recordings and short signals.
+  part of Sierra's interpreter that reads songs. Later Sierra adventures share both.
+- The songs have the numbers of the game's sound resources. Recordings, short signals and
+  background noises are left out.
 - The game counts 60 steps a second, and so does the module. On a PAL Amiga the game is
   slower, at 42, as it skips every sixth frame there.
+- In the game, the driver may interrupt such a step in its middle, and then a note that
+  just ended can sound on. That depends on chance, so the module doesn't let it happen.
 
 ### Omni-Play Basketball
 

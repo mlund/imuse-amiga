@@ -25,16 +25,17 @@
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
-"""Extract the music of Hoyle's Book of Games Volume 3 as one custom module.
+"""Extract the music of a later Sierra adventure as one custom module.
 
-usage: mkhoyle3.py SOURCE OUTFILE    (Python 3.10 or newer)
+usage: mksci.py SOURCE OUTFILE    (Python 3.10 or newer)
 
-SOURCE is the SPS zip (2085). OUTFILE is a DeliTracker custom module. By convention its
-name ends in .cus.
+SOURCE is the SPS zip of one of the GAMES below. OUTFILE is a DeliTracker custom module.
+By convention its name ends in .cus.
 
 The songs are played by the game's own code: the part of Sierra's interpreter that reads
 them, and its sound driver. Both keep to themselves, apart from how the driver gets
-memory and the sound channels.
+memory and the sound channels. Between the games, they hardly differ but for where they
+are.
 
 The licence above covers this script only, not the music it converts.
 """
@@ -43,7 +44,9 @@ import struct
 import sys
 import zipfile
 import zlib
+from collections.abc import Iterable
 from pathlib import Path
+from typing import NamedTuple
 
 from amigadisk import GameError, adf_tree, read_disks
 from amigahunk import CHIP_MEMORY, Assembler, load_executable
@@ -62,29 +65,144 @@ from custom import (
 )
 from gameinfo import write_info
 
-# The numbers of the songs. The other sounds are recordings and short signals.
-SONGS = (801, 800, 802, 803, 804, 805, 806, 807, 810, 1, 906, 908, 910)
-FILES = ("prog", "amigasnd.drv", "9.pat", "resource.map", "resource.000")
-CONTENTS = 0x77BC803C  # CRC of these files
+FILES = ("prog", "amigasnd.drv", "9.pat", "resource.map")
+
+
+class Driver(NamedTuple):
+    """Places in a version of the driver."""
+
+    memory: int  # where it asks for its buffers
+    claim: int  # and where for the channels
+    servers: tuple[int, int, int, int]
+
+
+NEW_DRIVER = Driver(0x14FE, 0x1572, (0x1C90, 0x1CE4, 0x1D3C, 0x1D94))
+OLD_DRIVER = Driver(0x14FE, 0x1572, (0x1C7C, 0x1CD0, 0x1D28, 0x1D80))
+
+
+class Game(NamedTuple):
+    key: str
+    title: str
+    year: int
+    author: str
+    contents: int  # CRC of FILES
+    sound_code: int  # where that is in the interpreter
+    variables: int  # and where its variables are
+    a4_after: int  # the distance from those to where register a4 points
+    driver: Driver
+    songs: tuple[int, ...]  # without recordings and short signals
+
+
+GAMES = (
+    Game(
+        key="hoyle3",
+        title="Hoyle's Book of Games Volume 3",
+        year=1992,
+        author="Rob Atesalp (composer), Aubrey Hodges (Amiga)",
+        contents=0x59F0B33F,
+        sound_code=0x17B56,
+        variables=0x1210,
+        a4_after=0x705E,
+        driver=NEW_DRIVER,
+        songs=(801, 800, 802, 803, 804, 805, 806, 807, 810, 1, 906, 908, 910),
+    ),
+    Game(
+        key="spacequest4",
+        title="Space Quest IV",
+        year=1992,
+        author="Ken Allen, Rob Atesalp & Mark Seibert (composers), "
+        "Aubrey Hodges & Robert Holmes (Amiga)",
+        contents=0x59996DB1,
+        sound_code=0x17A8E,
+        variables=0x11FC,
+        a4_after=0x7072,
+        driver=OLD_DRIVER,
+        songs=(
+            1,
+            2,
+            4,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            19,
+            20,
+            21,
+            22,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            59,
+            60,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            128,
+            355,
+            371,
+            381,
+            396,
+            406,
+            535,
+            800,
+            801,
+            802,
+            803,
+            804,
+            805,
+            814,
+            815,
+            819,
+            821,
+            822,
+            823,
+            826,
+            829,
+            837,
+            867,
+            868,
+            869,
+            870,
+            871,
+            872,
+            878,
+            890,
+        ),
+    ),
+)
 
 MAP_ENTRY = struct.Struct("<HI")  # type and number, volume and place
 PACKED = struct.Struct("<4H")  # a resource: type and number, sizes, method
 SOUND_TYPE, MAP_END = 4 << 11, 0xFFFF
-PLACE_BITS, LZW = 28, 2
+PLACE_BITS, STORED, LZW = 28, 0, 2
 CLEAR, END, FIRST_FREE = 0x100, 0x101, 0x102
 LONGEST_CODE = 12
 
-# In the interpreter: its sound code, where that starts, and its variables. Register a4
-# points at a fixed distance after those.
-SOUND_CODE, TICK = range(0x17B56, 0x19E14), 0x192E8
-VARIABLES, A4_AFTER = range(0x1210, 0x1408), 0x705E
+# In the interpreter's sound code
+SOUND_CODE_SIZE, TICK, VARIABLES_SIZE = 0x22BE, 0x1792, 0x1F8
 
-# In the driver
-CALL, INIT, BUFFERS_SIZE = 0x2E0, 0xF32, 0x700
-SERVERS = (0x1C90, 0x1CE4, 0x1D3C, 0x1D94)
-# What replaces its requests to the system: the memory for its buffers, and a way around
-# the claiming of the channels.
-GET_MEMORY, CLAIM = 0x14FE, 0x1572
+# In the driver, and what replaces its requests to the system: the memory for its
+# buffers, and a way around the claiming of the channels.
+CALL, BUFFERS_SIZE = 0x2E0, 0x700
 SKIP_CLAIM = (0x6000, 0x0134)
 
 # The interpreter's description of a playing song
@@ -100,28 +218,37 @@ TIMER = 709379 // 60 - 1
 SET_DRIVER, SET_BANK, RESUME, SOUND_ON, MASTER_VOLUME, PLAY = 0, 1, 3, 4, 6, 8
 
 
-def read_files(source: Path) -> tuple[dict[str, bytes], dict[int, bytes]]:
-    """Return the game's files, and its sounds by number."""
-    disks = [dict(adf_tree(disk)) for disk in read_disks(source)]
-    files = {name: next(d[name] for d in disks if name in d) for name in FILES}
-    if zlib.crc32(b"".join(files.values())) != CONTENTS:
-        raise GameError("not a supported release")
-    volumes = (
-        files["resource.000"],
-        next(d["resource.001"] for d in disks if "resource.001" in d),
-    )
+def read_game(source: Path) -> tuple[Game, dict[str, bytes], dict[int, bytes]]:
+    """Return the game, its files, and its songs by number."""
+    disk_files = {}
+    for disk in read_disks(source):
+        for name, data in adf_tree(disk):
+            disk_files.setdefault(name.rpartition("/")[2], data)
+    if any(name not in disk_files for name in FILES):
+        raise GameError("not a supported game")
+    files = {name: disk_files[name] for name in FILES}
+    sums = zlib.crc32(b"".join(files.values()))
+    for game in GAMES:
+        if sums == game.contents:
+            return game, files, read_sounds(disk_files, game.songs)
+    raise GameError("not a supported release")
+
+
+def read_sounds(files: dict[str, bytes], numbers: Iterable[int]) -> dict[int, bytes]:
     sounds = {}
     for key, place in MAP_ENTRY.iter_unpack(files["resource.map"]):
         if key == MAP_END:
             break
-        if (number := key - SOUND_TYPE) in SONGS:
-            volume, at = volumes[place >> PLACE_BITS], place % (1 << PLACE_BITS)
-            _, packed, size, method = PACKED.unpack_from(volume, at)
-            if method != LZW:
-                raise GameError("a sound is packed in an unknown way")
-            at += PACKED.size
-            sounds[number] = _unpack(volume[at : at + packed - 4], size)
-    return files, sounds
+        if (number := key - SOUND_TYPE) not in numbers or number in sounds:
+            continue
+        volume = files[f"resource.{place >> PLACE_BITS:03}"]
+        at = place % (1 << PLACE_BITS)
+        _, packed, size, method = PACKED.unpack_from(volume, at)
+        data = volume[at + PACKED.size :][: packed - 4]
+        if method not in (STORED, LZW):
+            raise GameError("a sound is packed in an unknown way")
+        sounds[number] = _unpack(data, size) if method == LZW else data
+    return {number: sounds[number] for number in numbers}
 
 
 def _unpack(packed: bytes, size: int) -> bytes:
@@ -150,45 +277,53 @@ def _unpack(packed: bytes, size: int) -> bytes:
     return bytes(out)
 
 
-def build_module(files: dict[str, bytes], sounds: dict[int, bytes]) -> bytes:
+def build_module(
+    game: Game, files: dict[str, bytes], sounds: dict[int, bytes]
+) -> bytes:
     asm = Assembler()
-    add_header(asm, "Hoyle's Book of Games 3 (Amiga, 1992), custom module", len(SONGS))
+    add_header(asm, f"{game.title} (Amiga, {game.year}), custom module", len(sounds))
     add_setup(asm, TIMER)
-    add_servers(asm, [f"driver {at}" for at in SERVERS])
-    author = "Rob Atesalp (composer), Aubrey Hodges (Amiga)"
-    add_texts(asm, "Sierra SCI", "Hoyle's Book of Games Volume 3", author)
-    _add_functions(asm)
+    add_servers(asm, [f"driver {at}" for at in game.driver.servers])
+    add_texts(asm, "Sierra SCI", game.title, game.author)
+    _add_functions(asm, game, sounds)
 
     program, pointers = load_executable(files["prog"], 0)
-    if any(at in SOUND_CODE or at in VARIABLES for at in pointers):
+    code = range(game.sound_code, game.sound_code + SOUND_CODE_SIZE)
+    variables = range(game.variables, game.variables + VARIABLES_SIZE)
+    if any(at in code or at in variables for at in pointers):
         raise GameError("the sound code does not keep to itself")
     asm.align(2)
     asm.label("sound code")
-    asm.blob(program[SOUND_CODE.start : TICK])
+    asm.blob(program[code.start : code.start + TICK])
     asm.label("tick")
-    asm.blob(program[TICK : SOUND_CODE.stop])
-    _add_state(asm, files["amigasnd.drv"], program[VARIABLES.start : VARIABLES.stop])
+    asm.blob(program[code.start + TICK : code.stop])
+    _add_state(
+        asm,
+        game.driver,
+        files["amigasnd.drv"],
+        program[variables.start : variables.stop],
+    )
 
     asm.align(4)
     asm.label("bank")
     asm.blob(files["9.pat"][2:])
-    for number in SONGS:
+    for number, sound in sounds.items():
         asm.align(4)
         asm.label(f"start {number}")
-        asm.blob(sounds[number][:REPLACED])
+        asm.blob(sound[:REPLACED])
         asm.label(f"song {number}")
-        asm.blob(sounds[number])
+        asm.blob(sound)
     return asm.executable(CHIP_MEMORY)
 
 
-def _add_state(asm: Assembler, driver: bytes, variables: bytes) -> None:
+def _add_state(asm: Assembler, places: Driver, driver: bytes, variables: bytes) -> None:
     """Add all that changes while playing, and a copy of how it is before.
 
     The driver keeps its variables among its code, so that is part of it.
     """
     image, pointers = load_executable(driver, 0)
     pointers = {at: f"driver {to}" for at, to in pointers.items()}
-    labels = {to: f"driver {to}" for to in (0, CALL, *SERVERS)}
+    labels = {to: f"driver {to}" for to in (0, CALL, *places.servers)}
     labels |= {int(name.split()[1]): name for name in pointers.values()}
     size = len(image)
     image += variables
@@ -199,9 +334,12 @@ def _add_state(asm: Assembler, driver: bytes, variables: bytes) -> None:
     image[playing + VOLUME] = 127
     pointers[playing + HANDLE] = "handle"
 
-    for at, words in ((GET_MEMORY, (0x203C, 0, 0, 0x600C)), (CLAIM, SKIP_CLAIM)):
+    for at, words in (
+        (places.memory, (0x203C, 0, 0, 0x600C)),
+        (places.claim, SKIP_CLAIM),
+    ):
         struct.pack_into(f">{len(words)}H", image, at, *words)
-    pointers[GET_MEMORY + 2] = "buffers"
+    pointers[places.memory + 2] = "buffers"
 
     asm.align(4)
     asm.label("state before")
@@ -228,7 +366,7 @@ def _add_state(asm: Assembler, driver: bytes, variables: bytes) -> None:
     asm.blob(bytes(BUFFERS_SIZE))
 
 
-def _add_functions(asm: Assembler) -> None:
+def _add_functions(asm: Assembler, game: Game, sounds: Iterable[int]) -> None:
     """Add what DeliTracker calls with a5 pointing at its globals."""
     asm.label("init_sound")
     asm.words(*SAVE, JSR, "silence")
@@ -253,7 +391,7 @@ def _add_functions(asm: Assembler) -> None:
     asm.words(0x3B7C, TIMER, 54, 0x206D, 100, CALL_A0)  # dtg_Timer, dtg_SetTimer
     asm.words(0x33FC, 1, "active", *RESTORE, RTS)
     asm.label("songs")
-    for number in SONGS:
+    for number in sounds:
         asm.words(f"song {number}", f"start {number}")
     asm.label("answers")
     asm.words(0)
@@ -261,7 +399,7 @@ def _add_functions(asm: Assembler) -> None:
     asm.words(0)
 
     asm.label("find variables")
-    asm.words(0x49F9, "variables", 0xD9FC, 0, A4_AFTER, RTS)
+    asm.words(0x49F9, "variables", 0xD9FC, 0, game.a4_after, RTS)
 
     asm.label("end_sound")
     asm.words(*SAVE, JSR, "silence", *RESTORE, RTS)
@@ -276,7 +414,10 @@ def _add_functions(asm: Assembler) -> None:
     asm.label("interrupt")
     asm.words(*SAVE, 0x4A79, "active")
     asm.branch(BEQ, "tick_done")
-    asm.words(JSR, "find variables", JSR, "tick")
+    # The driver's interrupts wait for the tick. In its middle, they bring back notes
+    # that it has just ended. In the game, that depends on chance.
+    asm.words(0x40E7, 0x007C, 0x0700)
+    asm.words(JSR, "find variables", JSR, "tick", 0x46DF)
     asm.words(0x0C39, ENDED, "signal")
     asm.branch(BNE, "tick_done")
     asm.words(JSR, "silence", 0x206D, 92, CALL_A0)  # dtg_SongEnd
@@ -294,15 +435,16 @@ def main() -> None:
         sys.exit(__doc__)
     source, target = map(Path, sys.argv[1:])
     try:
-        module = build_module(*read_files(source))
+        game, files, sounds = read_game(source)
+        module = build_module(game, files, sounds)
     except (GameError, OSError, zipfile.BadZipFile, zlib.error) as e:
         sys.exit(f"{source}: {e}")
     except (IndexError, KeyError, StopIteration, ValueError, struct.error) as e:
         sys.exit(f"{source}: not a supported release ({e!r})")
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_bytes(module)
-    write_info(target, source, "hoyle3", [f"sound {number}" for number in SONGS])
-    print(f"{target}: {len(module)} bytes, {len(SONGS)} songs")
+    write_info(target, source, game.key, [f"sound {number}" for number in sounds])
+    print(f"{target}: {len(module)} bytes, {len(sounds)} songs")
 
 
 if __name__ == "__main__":
