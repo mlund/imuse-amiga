@@ -3002,5 +3002,243 @@
       ],
       "packing": "LZW and Huffman codes for the songs"
     }
+  },
+  "herosquest": {
+    "title": "Hero's Quest: So You Want to Be a Hero",
+    "composer": [
+      "Mark Seibert"
+    ],
+    "composer_source": "credits in the game",
+    "author": null,
+    "year": 1989,
+    "developer": "Sierra On-Line",
+    "publisher": "Sierra On-Line",
+    "platform": "Amiga",
+    "format": "Sierra SCI, as a DeliTracker custom module",
+    "sps": [
+      "0795"
+    ],
+    "notes": [
+      "The numbers are those of the game's sound resources.",
+      "Without recordings, short effects and background noises.",
+      "The credits name nobody for the music of the Amiga version."
+    ],
+    "rip": {
+      "method": "The game's own sound driver, songs and instruments, in a module",
+      "files": [
+        "40 sounds in the resource files",
+        "amigasnd.drv",
+        "bank.001"
+      ],
+      "packing": "LZW and Huffman codes for the songs"
+    }
+  },
+  "larry2": {
+    "title": "Leisure Suit Larry 2: Goes Looking for Love",
+    "composer": [
+      "Al Lowe"
+    ],
+    "composer_source": "credits in the game",
+    "author": [
+      "Mark Seibert"
+    ],
+    "year": 1989,
+    "developer": "Sierra On-Line",
+    "publisher": "Sierra On-Line",
+    "platform": "Amiga",
+    "format": "Sierra SCI, as a DeliTracker custom module",
+    "sps": [
+      "0193"
+    ],
+    "notes": [
+      "The numbers are those of the game's sound resources.",
+      "Without recordings, short effects and background noises."
+    ],
+    "rip": {
+      "method": "The game's own sound driver, songs and instruments, in a module",
+      "files": [
+        "19 sounds in the resource files",
+        "amigasnd.drv",
+        "bank.001"
+      ],
+      "packing": "LZW and Huffman codes for the songs"
+    },
+    "author_source": "credits in the game"
+  },
+  "larry3": {
+    "title": "Leisure Suit Larry 3: Passionate Patti in Pursuit of the Pulsating Pectorals",
+    "composer": [
+      "Mike Dana"
+    ],
+    "composer_source": "credits in the game",
+    "author": null,
+    "year": 1990,
+    "developer": "Sierra On-Line",
+    "publisher": "Sierra On-Line",
+    "platform": "Amiga",
+    "format": "Sierra SCI, as a DeliTracker custom module",
+    "sps": [
+      "0690"
+    ],
+    "notes": [
+      "The numbers are those of the game's sound resources.",
+      "Without recordings, short effects and background noises.",
+      "The credits name nobody for the music of the Amiga version."
+    ],
+    "rip": {
+      "method": "The game's own sound driver, songs and instruments, in a module",
+      "files": [
+        "59 sounds in the resource files",
+        "amigasnd.drv",
+        "bank.001"
+      ],
+      "packing": "LZW and Huffman codes for the songs"
+    }
+  },
+  "policequest2": {
+    "title": "Police Quest II: The Vengeance",
+    "composer": [
+      "Mark Seibert"
+    ],
+    "composer_source": "credits in the game",
+    "author": null,
+    "year": 1990,
+    "developer": "Sierra On-Line",
+    "publisher": "Sierra On-Line",
+    "platform": "Amiga",
+    "format": "Sierra SCI, as a DeliTracker custom module",
+    "sps": [
+      "1849"
+    ],
+    "notes": [
+      "The numbers are those of the game's sound resources.",
+      "Without recordings, short effects and background noises.",
+      "The credits name nobody for the music of the Amiga version."
+    ],
+    "rip": {
+      "method": "The game's own sound driver, songs and instruments, in a module",
+      "files": [
+        "29 sounds in the resource files",
+        "amigasnd.drv",
+        "bank.001"
+      ],
+      "packing": "LZW and Huffman codes for the songs"
+    }
+  },
+  "camelot": {
+    "title": "Conquests of Camelot: The Search for the Grail",
+    "composer": [
+      "Mark Seibert"
+    ],
+    "composer_source": "credits in the game",
+    "author": null,
+    "year": 1990,
+    "developer": "Sierra On-Line",
+    "publisher": "Sierra On-Line",
+    "platform": "Amiga",
+    "format": "Sierra SCI, as a DeliTracker custom module",
+    "sps": [
+      "1112"
+    ],
+    "notes": [
+      "The numbers are those of the game's sound resources.",
+      "Without recordings, short effects and background noises.",
+      "The credits name nobody for the music of the Amiga version."
+    ],
+    "rip": {
+      "method": "The game's own sound driver, songs and instruments, in a module",
+      "files": [
+        "67 sounds in the resource files",
+        "amigasnd.drv",
+        "bank.001"
+      ],
+      "packing": "LZW and Huffman codes for the songs"
+    }
+  },
+  "colonelsbequest": {
+    "title": "The Colonel's Bequest",
+    "composer": [
+      "Ken Allen"
+    ],
+    "composer_source": "credits in the game",
+    "author": null,
+    "year": 1990,
+    "developer": "Sierra On-Line",
+    "publisher": "Sierra On-Line",
+    "platform": "Amiga",
+    "format": "Sierra SCI, as a DeliTracker custom module",
+    "sps": [
+      "0796"
+    ],
+    "notes": [
+      "The numbers are those of the game's sound resources.",
+      "Without recordings, short effects and background noises.",
+      "The credits name nobody for the music of the Amiga version."
+    ],
+    "rip": {
+      "method": "The game's own sound driver, songs and instruments, in a module",
+      "files": [
+        "50 sounds in the resource files",
+        "amigasnd.drv",
+        "bank.001"
+      ],
+      "packing": "LZW and Huffman codes for the songs"
+    }
+  },
+  "iceman": {
+    "title": "Code-Name: Iceman",
+    "author": null,
+    "year": 1990,
+    "developer": "Sierra On-Line",
+    "publisher": "Sierra On-Line",
+    "platform": "Amiga",
+    "format": "Sierra SCI, as a DeliTracker custom module",
+    "sps": [
+      "0468"
+    ],
+    "notes": [
+      "The numbers are those of the game's sound resources.",
+      "Without recordings, short effects and background noises.",
+      "The game's text names nobody for the music. Other sources say Mark Seibert."
+    ],
+    "rip": {
+      "method": "The game's own sound driver, songs and instruments, in a module",
+      "files": [
+        "33 sounds in the resource files",
+        "amigasnd.drv",
+        "bank.001"
+      ],
+      "packing": "LZW and Huffman codes for the songs"
+    }
+  },
+  "hoyle2": {
+    "title": "Hoyle's Book of Games Volume 2: Solitaire",
+    "composer": [
+      "Rob Atesalp"
+    ],
+    "composer_source": "credits in the game",
+    "author": null,
+    "year": 1990,
+    "developer": "Sierra On-Line",
+    "publisher": "Sierra On-Line",
+    "platform": "Amiga",
+    "format": "Sierra SCI, as a DeliTracker custom module",
+    "sps": [
+      "2539"
+    ],
+    "notes": [
+      "The numbers are those of the game's sound resources.",
+      "Without recordings, short effects and background noises.",
+      "The credits name nobody for the music of the Amiga version."
+    ],
+    "rip": {
+      "method": "The game's own sound driver, songs and instruments, in a module",
+      "files": [
+        "6 sounds in the resource files",
+        "amigasnd.drv",
+        "bank.001"
+      ],
+      "packing": "LZW and Huffman codes for the songs"
+    }
   }
 }

@@ -20,9 +20,11 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Centrefold Squares | SPS 0467 | 1 | `mkcds.py` |
 | Champion of the Raj | SPS 2300 | 32 | `mkchampionraj.py` |
 | Champions of Krynn | English (SPS 0986) | 1 | `mkssi.py` |
+| Code-Name: Iceman | SPS 0468 | 33 | `mksci0.py` |
 | Combat Course | US (SPS 2316) | 1 | `mkinfogrames.py` |
 | Conan: The Cimmerian | SPS 2657 | 25 | `mkwff.py` |
 | Conflict: Europe | SPS 0307, 2648 | 1 | `mkconflicteurope.py` |
+| Conquests of Camelot | SPS 1112 | 67 | `mksci0.py` |
 | Conquests of the Longbow | SPS 1968 | 71 | `mksci.py` |
 | Crazy Shot | SPS 2404 | 1 | `mkloriciel.py` |
 | Creature | SPS 0846 | 1 | `mkactionware.py` |
@@ -44,8 +46,10 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Gunship | SPS 0658, SPS 1489 | 2 | `mkgunship.py` |
 | HardBall! | SPS 0490 | 4 | `mkhardball.py` |
 | Hellbent | SPS 1119 | 1 | `mkhellbent.py` |
+| Hero's Quest | SPS 0795 | 40 | `mksci0.py` |
 | High Steel | SPS 1397 | 1 | `mkhighsteel.py` |
 | Hoversprint | SPS 2109 | 1 | `mkhoversprint.py` |
+| Hoyle's Book of Games 2 | SPS 2539 | 6 | `mksci0.py` |
 | Hoyle's Book of Games 3 | SPS 2085 | 13 | `mksci.py` |
 | Indiana Jones and the Fate of Atlantis | English 1.06 (SPS 0851), French (SPS 1639) | 36 | `mkimuse.py` |
 | It Came from the Desert | SPS 0014; same music in Antheads (SPS 0262) | 17 | `mkdesert.py` |
@@ -53,6 +57,8 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Jonathan: The Next Artventure | SPS 0515 | 43 | `mkoctamed.py` |
 | K240 | SPS 1565 | 2 | `mkprotracker.py` |
 | King's Quest V | SPS 0348 | 123 | `mksci.py` |
+| Leisure Suit Larry 2 | SPS 0193 | 19 | `mksci0.py` |
+| Leisure Suit Larry 3 | SPS 0690 | 59 | `mksci0.py` |
 | Leisure Suit Larry 5 | SPS 2244 | 64 | `mksci.py` |
 | Les Manley in: Search for the King | SPS 2671 | 15 | `mkmanley.py` |
 | Little Computer People | SPS 0912, 0913 | 22 | `mklittlecomputer.py` |
@@ -68,6 +74,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Orbital Destroyer | SPS 2230 | 5 | `mksoundimages.py` |
 | P.O.W. | SPS 0080 | 1 | `mkactionware.py` |
 | Phantom Fighter | SPS 2995 | 1 | `mkmusicmachine.py` |
+| Police Quest II | SPS 1849 | 29 | `mksci0.py` |
 | Police Quest III | US (SPS 1341) | 57 | `mksci.py` |
 | Quadrel | SPS 0380, 2407 | 1 | `mkloriciel.py` |
 | Recognize Me | SPS 1916 | 1 | `mkinfogrames.py` |
@@ -91,6 +98,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Tass Times in Tonetown | SPS 0390 | 3 | `mktasstimes.py` |
 | Test Drive | SPS 0089; same music in SPS 2094 | 5 | `mktestdrive.py` |
 | The Adventures of Willy Beamish | SPS 1814 | 110 | `mkdynamix.py` |
+| The Colonel's Bequest | SPS 0796 | 50 | `mksci0.py` |
 | The Deep | SPS 1218 | 1 | `mkmusicmachine.py` |
 | The Games: Winter Edition | SPS 2892, 2893 | 31 | `mkwinter.py` |
 | The Light Corridor | SPS 0526 | 1 | `mkinfogrames.py` |
@@ -927,18 +935,23 @@ uade123 "rips/Demon's Winter.cus"
   voices. It plays at the speed of an NTSC Amiga, as the game counts screens.
 - The game repeats the song 23 times, and the module ends after one pass.
 
-### Sierra, earlier: Space Quest III
+### Sierra, earlier: Space Quest III, Hero's Quest, Police Quest II, Larry 2 and 3, Camelot, Colonel's Bequest, Iceman and Hoyle 2
 
 ```sh
 python3 src/mksci0.py "Space Quest III.zip" "rips/Space Quest III.cus"
 uade123 "rips/Space Quest III.cus"
 ```
 
-- The source is the SPS zip. The German release (SPS 0579) has another sound system, and
+- The source is the SPS zip. The script knows each game by its files, so the command is the
+  same for all nine. The German *Space Quest III* (SPS 0579) has another sound system, and
   isn't supported.
 - The output is a custom module. The game's sound driver, `amigasnd.drv`, reads the songs
   itself. The script does what the rest of the game does: it unpacks the songs, and lays out
-  the instruments of `bank.001` as the driver wants them.
+  the instruments of `bank.001` as the driver wants them. *Space Quest III* cuts the ends of
+  its samples short, and the others don't.
+- The newest drivers put a byte of each note in the wrong place, at the top of an address. An
+  Amiga with a 68000 ignores that, but UADE doesn't, and drops notes in *Iceman*. The module
+  keeps the byte elsewhere.
 - The songs have the numbers of the game's sound resources. Recordings, short signals and
   background noises are left out, and so are sounds with no part for the Amiga.
 - The game plays a step for each picture on the screen. The module plays 60 a second, as on

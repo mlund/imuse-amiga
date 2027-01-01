@@ -76,6 +76,10 @@ VOICE, SERVER = 1, 2  # of those three, the second and third
 # Its calls to the system for memory and interrupts. The module has seen to both.
 SYSTEM_CALLS = b"\x4e\xae\xff\x3a", b"\x4e\xae\xff\x5e"
 NO_ANSWER = b"\x70\x00\x4e\x71"  # moveq #0,d0; nop
+# The newest drivers keep a note's fine tuning in the top byte of the next voice's
+# address. A 68000 ignores that byte, but UADE doesn't.
+PUT_TUNING, GET_TUNING = b"\x13\x6e\x00\x20\x00\x08", b"\x16\x29\x00\x08"
+PUT_ELSEWHERE, GET_ELSEWHERE = b"\x19\x6e\x00\x20", b"\x16\x2c"  # and the distance
 
 # What the game tells the driver at its start, and about a song
 SETTINGS_SIZE, INSTRUMENTS = 0x2A, 0x20
@@ -105,6 +109,7 @@ class Game(NamedTuple):
     author: str
     contents: int  # CRC of FILES
     songs: tuple[int, ...]  # without recordings and short signals
+    cuts_ends: bool = False  # of the samples, as it loads them
 
 
 GAMES = (
@@ -136,6 +141,375 @@ GAMES = (
             93,
             99,
         ),
+        cuts_ends=True,
+    ),
+    Game(
+        key="herosquest",
+        title="Hero's Quest",
+        year=1989,
+        author="Mark Seibert (composer)",
+        contents=0xD3A5A83B,
+        songs=(
+            1,
+            2,
+            3,
+            8,
+            11,
+            12,
+            13,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            32,
+            37,
+            38,
+            39,
+            40,
+            41,
+            48,
+            49,
+            50,
+            51,
+            61,
+            64,
+            67,
+            70,
+            73,
+            76,
+            77,
+            79,
+            80,
+            82,
+            88,
+            93,
+            96,
+            97,
+            98,
+            99,
+        ),
+    ),
+    Game(
+        key="larry2",
+        title="Leisure Suit Larry 2",
+        year=1989,
+        author="Al Lowe (composer), Mark Seibert (Amiga)",
+        contents=0x42A568B4,
+        songs=(
+            3,
+            9,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117,
+        ),
+    ),
+    Game(
+        key="larry3",
+        title="Leisure Suit Larry 3",
+        year=1990,
+        author="Mike Dana (composer)",
+        contents=0xE1A946AD,
+        songs=(
+            8,
+            10,
+            32,
+            110,
+            120,
+            206,
+            261,
+            265,
+            299,
+            323,
+            330,
+            331,
+            332,
+            335,
+            340,
+            341,
+            380,
+            390,
+            395,
+            399,
+            430,
+            431,
+            432,
+            435,
+            451,
+            452,
+            453,
+            454,
+            455,
+            480,
+            481,
+            483,
+            484,
+            485,
+            486,
+            487,
+            488,
+            489,
+            490,
+            491,
+            492,
+            499,
+            500,
+            501,
+            502,
+            503,
+            531,
+            535,
+            536,
+            540,
+            560,
+            599,
+            600,
+            610,
+            630,
+            640,
+            699,
+            2,
+            6,
+        ),
+    ),
+    Game(
+        key="policequest2",
+        title="Police Quest II",
+        year=1990,
+        author="Mark Seibert (composer)",
+        contents=0x480A9B8C,
+        songs=(
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            21,
+            24,
+            27,
+            29,
+            32,
+            33,
+            35,
+            36,
+            38,
+            40,
+            47,
+            48,
+        ),
+    ),
+    Game(
+        key="camelot",
+        title="Conquests of Camelot",
+        year=1990,
+        author="Mark Seibert (composer)",
+        contents=0x4EE04EBB,
+        songs=(
+            1,
+            2,
+            3,
+            4,
+            5,
+            9,
+            12,
+            15,
+            16,
+            17,
+            18,
+            20,
+            22,
+            23,
+            24,
+            26,
+            27,
+            28,
+            31,
+            32,
+            34,
+            35,
+            36,
+            37,
+            38,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            55,
+            59,
+            60,
+            61,
+            63,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            85,
+            86,
+            87,
+            88,
+            91,
+            92,
+            94,
+            97,
+            99,
+            100,
+            101,
+            102,
+            107,
+            108,
+            109,
+            110,
+            114,
+            115,
+            116,
+            117,
+            118,
+            119,
+            120,
+            122,
+        ),
+    ),
+    Game(
+        key="colonelsbequest",
+        title="The Colonel's Bequest",
+        year=1990,
+        author="Ken Allen (composer)",
+        contents=0x0E956A10,
+        songs=(
+            1,
+            3,
+            4,
+            5,
+            6,
+            8,
+            9,
+            10,
+            13,
+            16,
+            18,
+            19,
+            20,
+            24,
+            27,
+            31,
+            33,
+            34,
+            38,
+            46,
+            52,
+            53,
+            54,
+            56,
+            57,
+            61,
+            62,
+            63,
+            64,
+            70,
+            85,
+            92,
+            100,
+            117,
+            118,
+            119,
+            120,
+            130,
+            200,
+            201,
+            202,
+            203,
+            204,
+            220,
+            221,
+            223,
+            224,
+            225,
+            226,
+            229,
+        ),
+    ),
+    Game(
+        key="iceman",
+        title="Code-Name: Iceman",
+        year=1990,
+        author="unknown",
+        contents=0x6DC85113,
+        songs=(
+            1,
+            2,
+            5,
+            6,
+            7,
+            8,
+            14,
+            29,
+            56,
+            57,
+            59,
+            60,
+            63,
+            64,
+            65,
+            66,
+            67,
+            69,
+            70,
+            71,
+            73,
+            74,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            90,
+            92,
+            93,
+            99,
+        ),
+    ),
+    Game(
+        key="hoyle2",
+        title="Hoyle's Book of Games 2",
+        year=1990,
+        author="Rob Atesalp (composer)",
+        contents=0xB9A9A45D,
+        songs=(4, 7, 9, 10, 17, 20),
     ),
 )
 
@@ -236,6 +610,12 @@ def build_module(
     add_header(asm, f"{game.title} (Amiga, {game.year}), custom module", len(sounds))
     add_setup(asm, TIMER)
     image, pointers = load_executable(files[DRIVER], 0)
+    for call in SYSTEM_CALLS:
+        image = image.replace(call, NO_ANSWER)
+    if PUT_TUNING in image:
+        spare = struct.pack(">H", len(image))
+        image = image.replace(PUT_TUNING, PUT_ELSEWHERE + spare)
+        image = image.replace(GET_TUNING, GET_ELSEWHERE + spare) + bytes(4)
     _add_functions(asm, len(image))
     places = [pointers[at] for at in sorted(pointers)][FUNCTIONS:]
     voices = [places[3 * voice : 3 * voice + 3] for voice in range(4)]
@@ -256,8 +636,6 @@ def build_module(
     for number in sounds:
         asm.words(f"sound {number}")
 
-    for call in SYSTEM_CALLS:
-        image = image.replace(call, NO_ANSWER)
     for name in ("driver", "fresh"):  # the driver keeps its state among its code
         at = 0
         asm.align(4)
@@ -269,7 +647,7 @@ def build_module(
             else:
                 asm.blob(image[at : at + 1])
                 at += 1
-    _add_instruments(asm, files[BANK])
+    _add_instruments(asm, files[BANK], game.cuts_ends)
     for number, sound in sounds.items():
         asm.align(2)
         asm.label(f"sound {number}")
@@ -318,7 +696,7 @@ def _add_functions(asm: Assembler, driver_size: int) -> None:
     asm.words(*RESTORE, RTS)
 
 
-def _add_instruments(asm: Assembler, bank: bytes) -> None:
+def _add_instruments(asm: Assembler, bank: bytes, cuts_ends: bool) -> None:
     """Add the instruments as the game has them after loading."""
     magic, _, count = BANK_HEADER.unpack_from(bank)
     if magic != BANK_MAGIC:
@@ -328,10 +706,10 @@ def _add_instruments(asm: Assembler, bank: bytes) -> None:
         number, _, *values = INSTRUMENT.unpack_from(bank, at)
         at += INSTRUMENT.size
         flags, transpose, attack, loop_at, loop, tail_at, tail, envelope = values
-        if envelope[0]:
+        # The last part may be -1 words long, and the game counts in 16 bits
+        size, skipped = 2 * (attack + loop + tail) & 0xFFFF, 0
+        if cuts_ends and envelope[0]:
             size, skipped, tail = 2 * (attack + loop + 1), 2 * (tail - 1), 2
-        else:
-            size, skipped = 2 * (attack + loop + tail), 0
         asm.align(2)
         asm.label(f"instrument {index}")
         asm.words(flags, attack, loop_at >> 16, loop_at & 0xFFFF, loop)
