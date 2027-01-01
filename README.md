@@ -63,7 +63,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Moonwalker | SPS 0875 | 3 | `mkmoonwalker.py` |
 | Mouse Trap | SPS 0235 | 1 | `mkmousetrap.py` |
 | Nathan Never | SPS 2667 | 16 | `mkprotracker.py` |
-| Nova 9: The Return of Gir Draxon | SPS 2253 | 1 | `mknova9.py` |
+| Nova 9: The Return of Gir Draxon | SPS 2253 | 1 | `mkdynamix.py` |
 | Omni-Play Basketball | SPS 2548 | 7 | `mkomniplay.py` |
 | Orbital Destroyer | SPS 2230 | 5 | `mksoundimages.py` |
 | P.O.W. | SPS 0080 | 1 | `mkactionware.py` |
@@ -71,6 +71,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Police Quest III | US (SPS 1341) | 57 | `mksci.py` |
 | Quadrel | SPS 0380, 2407 | 1 | `mkloriciel.py` |
 | Recognize Me | SPS 1916 | 1 | `mkinfogrames.py` |
+| Red Baron | English (SPS 1595), German (SPS 2068) | 9 | `mkdynamix.py` |
 | Renegade | SPS 1966 | 1 | `mkrenegade.py` |
 | Rise of the Dragon | English (SPS 1793), German (SPS 2938) | 59 | `mkdragon.py` |
 | Rules of Engagement | SPS 1463, 2940 | 1 | `mkomnitrend.py` |
@@ -88,6 +89,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Sword of Aragon | SPS 2277 | 2 | `mkssi.py` |
 | Tass Times in Tonetown | SPS 0390 | 3 | `mktasstimes.py` |
 | Test Drive | SPS 0089; same music in SPS 2094 | 5 | `mktestdrive.py` |
+| The Adventures of Willy Beamish | SPS 1814 | 110 | `mkdynamix.py` |
 | The Deep | SPS 1218 | 1 | `mkmusicmachine.py` |
 | The Games: Winter Edition | SPS 2892, 2893 | 31 | `mkwinter.py` |
 | The Light Corridor | SPS 0526 | 1 | `mkinfogrames.py` |
@@ -924,25 +926,30 @@ uade123 "rips/Demon's Winter.cus"
   voices. It plays at the speed of an NTSC Amiga, as the game counts screens.
 - The game repeats the song 23 times, and the module ends after one pass.
 
-### Dynamix: Nova 9
+### Dynamix: Nova 9, Willy Beamish and Red Baron
 
 ```sh
-python3 src/mknova9.py "Nova 9.zip" "rips/Nova 9.cus"
+python3 src/mkdynamix.py "Nova 9.zip" "rips/Nova 9.cus"
+python3 src/mkdynamix.py "Willy Beamish.zip" "rips/Willy Beamish.cus"
+python3 src/mkdynamix.py "Red Baron.zip" "rips/Red Baron.cus"
 uade123 "rips/Nova 9.cus"
 ```
 
 - The source is the SPS zip.
-- The output is a custom module with one song, the theme of the title screen. We found
-  no other music: the rest of its programs seem to play only recorded sounds.
-- The player comes in two parts. One is in the title program. It reads the song and decides
-  which parts get the four voices. The other, `amigasnd.drv`, is a driver that writes to the
-  sound chip. The module runs both, and leaves out only what the driver asks of the system:
-  memory, and the sound chip for itself.
-- The song repeats in the game. The module says it is over when it starts again, after 68
-  seconds.
+- The output is a custom module. *Nova 9* has one song, the theme of the title screen. We
+  found no other music there.
+- The player comes in two parts, the same in every game. One is in the game's program. It
+  reads the song and decides which parts get the four voices. The other, `amigasnd.drv`, is
+  a driver that writes to the sound chip. The module runs both, and leaves out only what the
+  driver asks of the system: memory, and the sound chip for itself.
+- Most songs repeat in the game. The module says a song is over when it starts again.
+- Songs have the names of their files. *Willy Beamish* also has versions for three voices,
+  for when memory is short. Those and the sound effects are left out.
 - Files that begin with `SSM:` hold parts with a name of four letters, and a size with the
-  lowest byte first. A song is `SNG:`, sounds are `009:` for this driver. Other games by
-  Dynamix may use the same layout; we haven't looked.
+  lowest byte first. A song is `SNG:`, sounds are `009:` for this driver, and `INF:` says
+  whether the song repeats.
+- The compilation release of *Red Baron* (SPS 1683) isn't supported: we could read only an
+  installer on its disks.
 
 ### Bullfrog: Theme Park
 

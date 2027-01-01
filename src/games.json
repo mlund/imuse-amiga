@@ -2901,5 +2901,76 @@
       ],
       "packing": "LZW"
     }
+  },
+  "willybeamish": {
+    "title": "The Adventures of Willy Beamish",
+    "composer": [
+      "Chris Stevens",
+      "Don Latarski",
+      "Jan Paul Moorhead"
+    ],
+    "composer_source": "credits in the game",
+    "author": [
+      "Ken Rogers",
+      "Jan Paul Moorhead"
+    ],
+    "author_source": "credits in the game",
+    "year": 1992,
+    "developer": "Dynamix",
+    "publisher": "Dynamix",
+    "platform": "Amiga",
+    "format": "Dynamix song with the game's own player, as a DeliTracker custom module",
+    "sps": [
+      "1814"
+    ],
+    "notes": [
+      "The names are those of the game's song files.",
+      "Without the three-voice versions, which the game plays when memory is short, and without sound effects."
+    ],
+    "rip": {
+      "method": "The game's own player, driver, song and sounds, in a module",
+      "files": [
+        "willy",
+        "amigasnd.drv",
+        "patches.big",
+        "110 songs (w1001.sng and on)"
+      ],
+      "packing": "Imploder for the program, LZW for the song, run lengths for the sounds",
+      "addresses": "Addresses count from the start of the loaded program or driver"
+    }
+  },
+  "redbaron": {
+    "title": "Red Baron",
+    "composer": [
+      "Cayanie Music"
+    ],
+    "composer_source": "credits in the game",
+    "author": [
+      "Ken Rogers"
+    ],
+    "author_source": "credits in the game",
+    "year": 1992,
+    "developer": "Dynamix",
+    "publisher": "Dynamix",
+    "platform": "Amiga",
+    "format": "Dynamix song with the game's own player, as a DeliTracker custom module",
+    "sps": [
+      "1595",
+      "2068"
+    ],
+    "notes": [
+      "Without sound effects."
+    ],
+    "rip": {
+      "method": "The game's own player, driver, song and sounds, in a module",
+      "files": [
+        "ps",
+        "amigasnd.drv",
+        "patches.pch",
+        "9 songs"
+      ],
+      "packing": "Imploder for the program, LZW for the song, run lengths for the sounds",
+      "addresses": "Addresses count from the start of the loaded program or driver"
+    }
   }
 }
