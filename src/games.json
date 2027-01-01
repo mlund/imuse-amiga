@@ -1598,8 +1598,7 @@
   },
   "centrefold": {
     "title": "Centrefold Squares",
-    "author": "unknown",
-    "author_source": "not credited in the game",
+    "author": null,
     "year": 1988,
     "developer": "Artworx",
     "publisher": "CDS",
@@ -1622,8 +1621,7 @@
   },
   "deluxestrippoker": {
     "title": "Deluxe Strip Poker",
-    "author": "unknown",
-    "author_source": "not credited in the game",
+    "author": null,
     "year": 1988,
     "developer": "Artworx",
     "publisher": "CDS",
@@ -1695,6 +1693,82 @@
         "9.pat"
       ],
       "packing": "LZW"
+    }
+  },
+  "omniplaybasketball": {
+    "title": "Omni-Play Basketball",
+    "author": null,
+    "year": 1989,
+    "developer": "SportTime",
+    "publisher": "Mindscape",
+    "platform": "Amiga",
+    "format": "Own formats and IFF SMUS, as a DeliTracker custom module",
+    "sps": [
+      "2548"
+    ],
+    "notes": [
+      "The names of the theme, the title and the credits are ours, by where they play. The program title_bball has the theme too, but does not play it.",
+      "The game plays tune1 to tune4 in random order and very quietly, behind the noise of a crowd. Here they are eight times as loud."
+    ],
+    "rip": {
+      "method": "The songs' notes, worked out by the rules of the game's own player, and the game's sounds",
+      "files": [
+        "comm",
+        "title_bball",
+        "bbann",
+        "ping_paddle",
+        "tune1.iff to tune4.iff"
+      ],
+      "packing": null
+    }
+  },
+  "breach2": {
+    "title": "Breach 2",
+    "author": "Bruce MacPherson",
+    "author_source": "https://en.wikipedia.org/wiki/Breach_2, which does not say for which platform",
+    "year": 1990,
+    "developer": "Omnitrend",
+    "publisher": "Impressions",
+    "platform": "Amiga",
+    "format": "IFF SMUS, as a DeliTracker custom module",
+    "sps": [
+      "1195"
+    ],
+    "notes": [
+      "The names are those in the scores.",
+      "Level leaves the volume of three voices as it was before. Here it is the one the game starts with."
+    ],
+    "rip": {
+      "method": "The songs' notes, worked out by the rules of the game's own player, and the game's sounds",
+      "files": [
+        "breach2.mus",
+        "breach2.ins"
+      ],
+      "packing": null
+    }
+  },
+  "rulesofengagement": {
+    "title": "Rules of Engagement",
+    "author": null,
+    "year": 1991,
+    "developer": "Omnitrend",
+    "publisher": "Mindcraft",
+    "platform": "Amiga",
+    "format": "IFF SMUS, as a DeliTracker custom module",
+    "sps": [
+      "1463",
+      "2940"
+    ],
+    "notes": [
+      "The name is the one in the score."
+    ],
+    "rip": {
+      "method": "The songs' notes, worked out by the rules of the game's own player, and the game's sounds",
+      "files": [
+        "rules.mus",
+        "rules.ins"
+      ],
+      "packing": null
     }
   }
 }

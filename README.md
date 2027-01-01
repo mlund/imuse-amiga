@@ -5,6 +5,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 
 | Game | Release | Songs | Script |
 |---|---|---|---|
+| Breach 2 | SPS 1195 | 3 | `mkomnitrend.py` |
 | Centrefold Squares | SPS 0467 | 1 | `mkcds.py` |
 | Conan: The Cimmerian | SPS 2657 | 25 | `mkwff.py` |
 | Deluxe Strip Poker | SPS 1022 | 1 | `mkcds.py` |
@@ -42,11 +43,13 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Moonwalker | SPS 0875 | 3 | `mkmoonwalker.py` |
 | Mouse Trap | SPS 0235 | 1 | `mkmousetrap.py` |
 | Nathan Never | SPS 2667 | 16 | `mkprotracker.py` |
+| Omni-Play Basketball | SPS 2548 | 7 | `mkomniplay.py` |
 | Orbital Destroyer | SPS 2230 | 5 | `mksoundimages.py` |
 | P.O.W. | SPS 0080 | 1 | `mkactionware.py` |
 | Quadrel | SPS 0380, 2407 | 1 | `mkloriciel.py` |
 | Recognize Me | SPS 1916 | 1 | `mkinfogrames.py` |
 | Rise of the Dragon | English (SPS 1793), German (SPS 2938) | 59 | `mkdragon.py` |
+| Rules of Engagement | SPS 1463, 2940 | 1 | `mkomnitrend.py` |
 | SimLife | SPS 0576, 0889, 2379, 2380, 2585, 2587 | 8 | `mkoctamed.py` |
 | Solitaire's Journey | SPS 1975 | 6 | `mkoctamed.py` |
 | Space Ranger | SPS 0763 | 3 | `mkspaceranger.py` |
@@ -530,6 +533,33 @@ uade123 "rips/Hoyle Book of Games 3.cus"
 - The other 53 sounds are left out. They are recordings and short signals.
 - The game counts 60 steps a second, and so does the module. On a PAL Amiga the game is
   slower, at 42, as it skips every sixth frame there.
+
+### Omni-Play Basketball
+
+```sh
+python3 src/mkomniplay.py "Omni-Play Basketball.zip" "rips/Omni-Play Basketball.cus"
+uade123 "rips/Omni-Play Basketball.cus"
+```
+
+- The source is the SPS zip.
+- The output is a custom module, with the notes worked out by the rules of the game's own
+  players. The sounds are simple waves and a recorded drum.
+- The theme repeats in the game. The last four songs are short tunes that it plays in random
+  order and very quietly, behind a crowd. Here they are eight times as loud.
+
+### Omnitrend: Breach 2, Rules of Engagement
+
+```sh
+python3 src/mkomnitrend.py "Breach 2.zip" "rips/Breach 2.cus"
+uade123 "rips/Breach 2.cus"
+```
+
+- The source is the SPS zip. Both releases of Rules of Engagement work.
+- The output is a custom module. The songs are Sonix scores, but the games play them by
+  rules of their own and through the system. So the script works out the notes by those
+  rules, and a small player of our own plays them.
+- Instruments with no loop repeat as a whole, and the first note of a voice has no attack.
+  Both are so in the games.
 
 ### Sound Images: Aliex, Orbital Destroyer
 
