@@ -54,6 +54,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | The Toyottes | SPS 2623 | 1 | `mkinfogrames.py` |
 | The Twilight Zone | US (SPS 1486) | 1 | `mksonix.py` |
 | Time Race | SPS 2420 | 16 | `mktimerace.py` |
+| Times of Lore | SPS 2777 | 11 | `mktimesoflore.py` |
 | TV Sports: Basketball | Mirrorsoft (SPS 2122) | 1 | `mkbasketball.py` |
 | Wrangler | SPS 2980 | 2 | `mkwrangler.py` |
 
@@ -444,6 +445,21 @@ uade123 "rips/K240/intro 1.mod"
 - Die Kathedrale has one. The tune over the publisher's logo is left out: it is archived
   as Dr. Awesome's `software 2000`.
 - Nathan Never has 16: ten for the levels, and six from the intro, the ending and between.
+
+### Soundtracker: Times of Lore
+
+```sh
+python3 src/mktimesoflore.py "Times of Lore.zip" "rips/Times of Lore"
+uade123 "rips/Times of Lore/title.mod"
+```
+
+- The source is the SPS zip. The music files and programs are packed with ByteKiller.
+- The names are ours. The story songs go with the pages before the game, the last of them
+  also with the choice of hero.
+- The originals are Soundtracker modules with 15 instruments, which UADE misreads: it took
+  a fade in `story 2` as the end of the song. These use ProTracker's commands.
+- Two notes near the end of the title fade one row late, as ProTracker can't bend and fade
+  a note at once.
 
 ### David Whittaker: First Person Pinball
 

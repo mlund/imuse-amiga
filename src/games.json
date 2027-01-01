@@ -1382,5 +1382,33 @@
       "packing": null,
       "addresses": "Addresses count from 0, with the program's hunks laid end to end"
     }
+  },
+  "timesoflore": {
+    "title": "Times of Lore",
+    "author": "Nigel Pritchard",
+    "author_source": "Lemon Amiga; Martin Galway wrote the Commodore 64 music",
+    "year": 1988,
+    "developer": "Imagitec Design",
+    "publisher": "Origin",
+    "platform": "Amiga",
+    "format": "ProTracker module",
+    "sps": [
+      "2777"
+    ],
+    "notes": [
+      "The names are ours. The game plays a story song with each page before it starts, the last of them also while you choose a hero.",
+      "Converted from Soundtracker modules with 15 instruments."
+    ],
+    "rip": {
+      "method": "Songs and the samples they share, joined",
+      "files": [
+        "am-start",
+        "am-end",
+        "m_tune1",
+        "m_tune2",
+        "m_tune3"
+      ],
+      "packing": "ByteKiller"
+    }
   }
 }
