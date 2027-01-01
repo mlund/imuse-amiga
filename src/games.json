@@ -1323,5 +1323,37 @@
       ],
       "packing": null
     }
+  },
+  "littlecomputer": {
+    "title": "Little Computer People",
+    "author": [
+      "Ed Bogas",
+      "Chris French"
+    ],
+    "author_source": "the songs themselves",
+    "year": 1987,
+    "developer": "Activision",
+    "publisher": "Activision",
+    "platform": "Amiga",
+    "format": "The Music Studio, as a DeliTracker custom module",
+    "sps": [
+      "0912",
+      "0913"
+    ],
+    "notes": [
+      "Chris French made Invasion and Modem-modem. Four songs are arrangements of classical music, which do not say by whom; nor does Numero Uno.",
+      "The game plays every song with the sounds of Bebop. Five songs bring others and use them; the last five here are these with their own sounds, which the game never plays."
+    ],
+    "rip": {
+      "method": "The game's own player and songs, in a module",
+      "files": [
+        "pet",
+        "calcsong",
+        "*.org",
+        "*.song"
+      ],
+      "packing": null,
+      "addresses": "Addresses count from 0, with the program's hunks laid end to end"
+    }
   }
 }

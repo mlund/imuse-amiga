@@ -22,12 +22,27 @@
 """Load and link Amiga executables: hides the hunk format and relocation."""
 
 import struct
+from collections.abc import Iterator
 
 from amigadisk import GameError, u32
 
 HUNK_HEADER, HUNK_CODE, HUNK_DATA, HUNK_BSS = 0x3F3, 0x3E9, 0x3EA, 0x3EB
-HUNK_RELOC32, HUNK_END, HUNK_OVERLAY = 0x3EC, 0x3F2, 0x3F5
+HUNK_RELOC32, HUNK_SYMBOL, HUNK_END, HUNK_OVERLAY = 0x3EC, 0x3F0, 0x3F2, 0x3F5
 CHIP_MEMORY = 0x40000000
+
+
+def _read_relocs(longs: Iterator[int]) -> Iterator[tuple[int, int]]:
+    """Yield where each pointer is in its hunk, and the hunk it points to."""
+    while count := next(longs):
+        target = next(longs)
+        for _ in range(count):
+            yield next(longs), target
+
+
+def _skip_symbols(longs: Iterator[int]) -> None:
+    while name_size := next(longs):
+        for _ in range(name_size + 1):  # the name and its value
+            next(longs)
 
 
 def load_executable(exe: bytes, base: int) -> tuple[bytearray, dict[int, int]]:
@@ -50,10 +65,10 @@ def load_executable(exe: bytes, base: int) -> tuple[bytearray, dict[int, int]]:
         elif kind == HUNK_BSS:
             next(longs)
         elif kind == HUNK_RELOC32:
-            while n := next(longs):
-                target = starts[next(longs)]
-                for _ in range(n):
-                    relocs[starts[hunk] + next(longs)] = target
+            for at, target in _read_relocs(longs):
+                relocs[starts[hunk] + at] = starts[target]
+        elif kind == HUNK_SYMBOL:
+            _skip_symbols(longs)
         elif kind == HUNK_END:
             hunk += 1
         elif kind == HUNK_OVERLAY:

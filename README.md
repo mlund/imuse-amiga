@@ -31,6 +31,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Jack Nicklaus' Unlimited Golf & Course Design | US (SPS 2007) | 1 | `mkgolf.py` |
 | Jonathan: The Next Artventure | SPS 0515 | 43 | `mkoctamed.py` |
 | K240 | SPS 1565 | 2 | `mkprotracker.py` |
+| Little Computer People | SPS 0912, 0913 | 22 | `mklittlecomputer.py` |
 | Lords of the Rising Sun | US (SPS 1779), Mirrorsoft (SPS 0133) | 19 | `mklords.py` |
 | Moonwalker | SPS 0875 | 3 | `mkmoonwalker.py` |
 | Mouse Trap | SPS 0235 | 1 | `mkmousetrap.py` |
@@ -278,6 +279,26 @@ uade-rs play "rips/Mouse Trap.cus"
 - The output is a custom module, played by the game's own code.
 - The song is Debussy's Golliwog's Cakewalk. Every note is the same 8-byte sine wave.
 - Each note starts with a short, much higher blip. The game does this too.
+
+### The Music Studio: Little Computer People
+
+```sh
+python3 src/mklittlecomputer.py "Little Computer People.zip" "rips/Little Computer People.cus"
+uade123 "rips/Little Computer People.cus"
+```
+
+- The source is the SPS zip, of either release. Both give the same file.
+- The output is a custom module, played by the game's own code. That code needs tasks,
+  messages and the audio device, so the module brings small replacements for them.
+- Songs 1-7 are the game's `.org` files, 8-17 its `.song` files. The names are from the
+  songs themselves.
+- There are no samples: the game computes its sounds from harmonics. It does so once, for
+  Bebop, and plays every song with those.
+- That may be an oversight: in Lead Vocal, a harmonica and a banjo become a jazz guitar and a
+  trumpet. So songs 18-22 are Numero Uno, Calypso, Country Too, Five Four and Lead Vocal once
+  more, with the sounds from their own files.
+- A song with more than four notes at a time loses some, as in the game.
+- It plays at the speed and pitch of a PAL Amiga.
 
 ### Magnetic Fields: Wrangler
 
