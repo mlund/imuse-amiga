@@ -47,6 +47,8 @@ def add_to_readme(text: str, rows: list[str], section: str) -> str:
         later = (i for i in table if _title(lines[i]) > _title(row))
         lines.insert(next(later, table[-1] + 1), row)
     text = "\n".join(lines)
+    if not section:  # the game joins another's
+        return text
     return text.replace(NEXT_SECTION, f"{section.strip()}\n\n{NEXT_SECTION}")
 
 

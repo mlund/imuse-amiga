@@ -28,6 +28,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Curse of the Azure Bonds | SPS 0982 | 3 | `mkslb.py` |
 | Death Knights of Krynn | English (SPS 0987) | 7 | `mkssi.py` |
 | Deluxe Strip Poker | SPS 1022 | 1 | `mkcds.py` |
+| Demon's Winter | US (SPS 1995) | 1 | `mkdemonswinter.py` |
 | Detroit | English (SPS 1861), German (Rüsselsheim, SPS 2215) | 8 | `mkprotracker.py` |
 | Die Kathedrale | SPS 0518 | 1 | `mkprotracker.py` |
 | DragonStrike | SPS 1479 | 5 | `mkdragonstrike.py` |
@@ -58,6 +59,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Moonwalker | SPS 0875 | 3 | `mkmoonwalker.py` |
 | Mouse Trap | SPS 0235 | 1 | `mkmousetrap.py` |
 | Nathan Never | SPS 2667 | 16 | `mkprotracker.py` |
+| Nova 9: The Return of Gir Draxon | SPS 2253 | 1 | `mknova9.py` |
 | Omni-Play Basketball | SPS 2548 | 7 | `mkomniplay.py` |
 | Orbital Destroyer | SPS 2230 | 5 | `mksoundimages.py` |
 | P.O.W. | SPS 0080 | 1 | `mkactionware.py` |
@@ -76,6 +78,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Star Wars | SPS 0403, 2926, 0939 | 1 | `mkstarwars.py` |
 | Starflight | SPS 0855 | 14 | `mkslb.py` |
 | Superstar Ice Hockey | SPS 0088 | 5 | `mksuperstar.py` |
+| Sword of Aragon | SPS 2277 | 2 | `mkssi.py` |
 | Tass Times in Tonetown | SPS 0390 | 3 | `mktasstimes.py` |
 | Test Drive | SPS 0089; same music in SPS 2094 | 5 | `mktestdrive.py` |
 | The Deep | SPS 1218 | 1 | `mkmusicmachine.py` |
@@ -86,6 +89,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | The Three Stooges | US (SPS 0740) | 13 | `mkstooges.py` |
 | The Toyottes | SPS 2623 | 1 | `mkinfogrames.py` |
 | The Twilight Zone | US (SPS 1486) | 1 | `mksonix.py` |
+| Theme Park | SPS 0153 (AGA) | 21 | `mkthemepark.py` |
 | Time Race | SPS 2420 | 16 | `mktimerace.py` |
 | Times of Lore | SPS 2777 | 11 | `mktimesoflore.py` |
 | Treasures of the Savage Frontier | SPS 0992 | 1 | `mkslb.py` |
@@ -300,12 +304,13 @@ uade123 "rips/Eye of the Beholder.cus"
   also has an ending tune that it never plays; that one is left out, as its timpani
   sample is blank on the disks.
 
-### SSI: Krynn games and Buck Rogers
+### SSI: Krynn games, Buck Rogers and Sword of Aragon
 
 ```sh
 python3 src/mkssi.py "Champions of Krynn.zip" "rips/Champions of Krynn.cus"
 python3 src/mkssi.py "Death Knights of Krynn.zip" "rips/Death Knights of Krynn.cus"
 python3 src/mkssi.py "Buck Rogers.zip" "rips/Buck Rogers - Countdown to Doomsday.cus"
+python3 src/mkssi.py "Sword of Aragon.zip" "rips/Sword of Aragon.cus"
 uade123 "rips/Champions of Krynn.cus"
 ```
 
@@ -317,6 +322,7 @@ uade123 "rips/Champions of Krynn.cus"
   fault.
 - The songs in Buck Rogers are named after where the story plays them. Its files `x6`
   and `x8` repeat other songs and `x9` lacks its instrument, so they are left out.
+- Sword of Aragon has only two jingles, for when the player wins or loses.
 
 ### The Music Studio: Mouse Trap
 
@@ -893,6 +899,67 @@ uade123 "rips/Champion of the Raj.cus"
   mostly in Palace. The corrected versions wait.
 - Some parts use an instrument that isn't there. The player then keeps the channel's last
   one. We take those that the title song leaves behind, as the game plays that first.
+
+### Demon's Winter
+
+```sh
+python3 src/mkdemonswinter.py "Demon's Winter.zip" "rips/Demon's Winter.cus"
+uade123 "rips/Demon's Winter.cus"
+```
+
+- The source is the SPS zip.
+- The output is a custom module with the game's own player and its one song, which has two
+  voices. It plays at the speed of an NTSC Amiga, as the game counts screens.
+- The game repeats the song 23 times, and the module ends after one pass.
+
+### Dynamix: Nova 9
+
+```sh
+python3 src/mknova9.py "Nova 9.zip" "rips/Nova 9.cus"
+uade123 "rips/Nova 9.cus"
+```
+
+- The source is the SPS zip.
+- The output is a custom module with one song, the theme of the title screen. We found
+  no other music: the rest of its programs seem to play only recorded sounds.
+- The player comes in two parts. One is in the title program. It reads the song and decides
+  which parts get the four voices. The other, `amigasnd.drv`, is a driver that writes to the
+  sound chip. The module runs both, and leaves out only what the driver asks of the system:
+  memory, and the sound chip for itself.
+- The song repeats in the game. The module says it is over when it starts again, after 68
+  seconds.
+- Files that begin with `SSM:` hold parts with a name of four letters, and a size with the
+  lowest byte first. A song is `SNG:`, sounds are `009:` for this driver. Other games by
+  Dynamix may use the same layout; we haven't looked.
+
+### Bullfrog: Theme Park
+
+```sh
+python3 src/mkthemepark.py "Theme Park (AGA).zip" "rips/Theme Park.cus"
+uade123 "rips/Theme Park.cus"
+```
+
+- The source is the SPS zip of the AGA version. The other version (0090) has the player, but
+  no songs or instruments for it.
+- The output is a custom module with 17 songs, and after them corrected versions of 4. The
+  songs are MIDI files. The game's own player turns them into notes, and mixes those into one
+  sound for two channels, left and right. It needs a 68020, which UADE has.
+- The introduction and the game have the same player, but different instruments. We take the
+  player from the introduction, as that program isn't packed.
+- Each song is named after a ride that has it in the game's table. Some share one: the big
+  wheel also has the merry-go-round and the planet rocket, the tree house has the maze, the
+  ghost house has the haunted house, the race cars have the bouncy castle, and the
+  observation tower has the plane flyer, the space shuttle and the super spinner.
+- Two songs belong to no ride. The monorail and the parasol chairs have song 17, but the game
+  takes the number modulo 17, so they are silent.
+- The player ignores the tempo in the files, and runs at 100 ticks a second. Many files name
+  a tempo that would be far too fast, so this seems to be what was meant.
+- A new note looks for a free voice among the four of its MIDI channel. The loop counts with
+  the wrong register, so low channels get fewer, and the medieval acts lose a third of their
+  notes. The corrected versions look at all four. We only offer those that lose fewer notes
+  that way; the tree house and the snakes and ladders would lose more.
+- The game fades its songs in. The module starts at full volume.
+- The game can bend the pitch up and down while a ride has a problem. The module doesn't.
 
 ### Sound Images: Aliex, Orbital Destroyer
 

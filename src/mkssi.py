@@ -25,13 +25,13 @@
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
-"""Build a DeliTracker/UADE custom module from a role-playing game by SSI for the Amiga.
+"""Build a DeliTracker/UADE custom module from a game by SSI for the Amiga.
 
 usage: mkssi.py SOURCE OUTFILE    (Python 3.10 or newer)
 
 SOURCE is the SPS zip of Champions of Krynn (0986), Death Knights of Krynn (0987),
-or Buck Rogers: Countdown to Doomsday (1994, or 0445 in German). Other releases are
-refused, as the replayer's address differs.
+Buck Rogers: Countdown to Doomsday (1994, or 0445 in German) or Sword of Aragon (2277).
+Other releases are refused, as the replayer's address differs.
 
 The replayer is SSI's own code, lifted from the game. The licence above covers
 this script, not the module it builds.
@@ -88,11 +88,12 @@ class Game(NamedTuple):
     id: str  # in games.json
     title: str
     year: int
-    author: str
+    author: str | None
     load: Callable[[bytes, int], tuple[bytearray, dict[int, int]]]
     ticks: dict[str, int]  # where the replayer starts, by the program's SHA-256
     tick_bytes: int
     songs: dict[str, str]  # file and scene
+    program: str = "game"  # the one with the replayer
 
 
 GAMES = [
@@ -151,6 +152,19 @@ GAMES = [
             "x7": "arrival",
         },
     ),
+    Game(
+        id="swordofaragon",
+        title="Sword of Aragon",
+        year=1990,
+        author=None,
+        load=load_executable,
+        ticks={
+            "991d7aa773a0d0d7e09c022d39da985026bb7968aaa32aa4db0e91e034f9d71f": 0x2136
+        },
+        tick_bytes=0x776,
+        songs={"win": "win", "lose": "lose"},
+        program="soundx",
+    ),
 ]
 FREQUENCY_BYTES, LENGTH_BYTES = 0x200, 0x80  # in the file "periodtable"
 INSTRUMENT_SLOTS = 8
@@ -174,9 +188,12 @@ class _Sounds:
         return form
 
     def read_instrument(self, name: str) -> soundx.Instrument:
+        if (form := self.find(name)).startswith(b"8SVX"):  # only a sample
+            sample = dict(soundx.chunks(form, 4))
+            return soundx.Instrument(b"", b"", sample[b"VHDR"], sample[b"BODY"])
         parts = {
             tag: self.find(soundx.read_name(part))
-            for tag, part in soundx.chunks(self.find(name), 4, padded=False)
+            for tag, part in soundx.chunks(form, 4, padded=False)
         }
         sample = dict(soundx.chunks(parts[b"SAMP"], 4))
         scripts = (parts.get(tag, b"ENVL")[4:] for tag in (b"PTCH", b"VLUM"))
@@ -184,7 +201,7 @@ class _Sounds:
 
 
 def _read_replayer(game: Game, start: int, files: dict[str, bytes]) -> soundx.Replayer:
-    image, pointers = game.load(files["game"], 0)
+    image, pointers = game.load(files[game.program], 0)
     end = start + game.tick_bytes
     if any(start <= at < end for at in pointers):
         raise GameError("replayer isn't where it should be")
@@ -212,15 +229,17 @@ def main() -> None:
         files = {
             name: data for adf in read_disks(source) for name, data in adf_tree(adf)
         }
-        digest = hashlib.sha256(files.get("game", b"")).hexdigest()
-        game = next((game for game in GAMES if digest in game.ticks), None)
-        if not game:
+        for game in GAMES:
+            digest = hashlib.sha256(files.get(game.program, b"")).hexdigest()
+            if digest in game.ticks:
+                break
+        else:
             raise GameError("not a known release of these games")
         sounds = _Sounds(files)
         module = soundx.build_module(
             game.title,
             game.year,
-            game.author,
+            game.author or "unknown",
             _read_replayer(game, game.ticks[digest], files),
             [_read_song(sounds, name) for name in game.songs],
         )
@@ -236,7 +255,7 @@ def main() -> None:
         source,
         game.id,
         game.songs.values(),
-        program="game",
+        program=game.program,
         code=range(start, start + game.tick_bytes),
         tick=start,
     )
