@@ -9,7 +9,9 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | 4th & Inches | SPS 1230 | 7 | `mkfourthinches.py` |
 | Action Service | SPS 1949, 1950 | 1 | `mkinfogrames.py` |
 | Aliex | SPS 2961 | 6 | `mksoundimages.py` |
+| Altered Destiny | SPS 0237 | 30 | `mkmanley.py` |
 | AutoDuel | SPS 0916 | 6 | `mkslb.py` |
+| Bill Elliott's NASCAR Challenge | SPS 1676 | 5 | `mknascar.py` |
 | Breach 2 | SPS 1195 | 3 | `mkomnitrend.py` |
 | Buck Rogers: Countdown to Doomsday | English (SPS 1994), German (SPS 0445) | 7 | `mkssi.py` |
 | BuilderLand | SPS 1923 | 5 | `mkloriciel.py` |
@@ -40,6 +42,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | EbonStar | SPS 0915 | 1 | `mkebonstar.py` |
 | Eye of the Beholder | English (SPS 0116) | 3 | `mkbeholder.py` |
 | Eye of the Beholder II | English (SPS 0834) | 39 | `mkbeholder.py` |
+| Falcon | The game and both mission disks, European and US (SPS 0268, 0269, 0368, 1197, 1205, 1206, 1271, 1754) | 1 | `mkfalcon.py` |
 | First Person Pinball | SPS 0418 | 4 | `mkpinball.py` |
 | Gateway to the Savage Frontier | SPS 2160 | 3 | `mkslb.py` |
 | GFL Championship Baseball | SPS 2571 | 1 | `mkbaseball.py` |
@@ -825,20 +828,22 @@ uade123 "rips/Hoversprint.cus"
   plays them.
 - The game repeats the song, and the module ends after one pass.
 
-### Les Manley in: Search for the King
+### Accolade adventures: Les Manley, Altered Destiny
 
 ```sh
 python3 src/mkmanley.py "Les Manley.zip" "rips/Les Manley.cus"
 uade123 "rips/Les Manley.cus"
 ```
 
-- The source is the SPS zip.
+- The source is the SPS zip. The command is the same for *Altered Destiny*.
 - The output is a custom module. The player is part of the game's program, which needs the
   system. So the script works out the notes by its rules, and a small player of our own
   plays them, at the speed of an NTSC Amiga.
 - The songs have no names on the disks. Ours are from the rooms they play in.
 - Most songs never end in the game, as two repeats share one counter. The module ends such
   a song where it goes back after all of it has been heard.
+- Five songs on the disks of *Altered Destiny* are left out, as the game can't play them.
+  They lack a list of instruments, or need one that isn't there.
 
 ### Origin, SSI and Starflight: the `.slb` songs
 
@@ -1016,6 +1021,39 @@ uade123 "rips/Theme Park.cus"
   that way; the tree house and the snakes and ladders would lose more.
 - The game fades its songs in. The module starts at full volume.
 - The game can bend the pitch up and down while a ride has a problem. The module doesn't.
+
+### Falcon
+
+```sh
+python3 src/mkfalcon.py "Falcon.zip" "rips/Falcon.cus"
+uade123 "rips/Falcon.cus"
+```
+
+- The source is the SPS zip of *Falcon* or one of its two mission disks. All have the same
+  tune, so one rip is enough.
+- The output is a custom module, played by the game's own code. The tune is in a small
+  program, `sound`, that runs before the game.
+- A voice asks for its next note when its sample has played, so the samples keep the time.
+  Each length is set to last a whole number of steps.
+- Some notes last longer than their sample and run into the one loaded after it. The module
+  keeps the samples in the same order, so that this sounds as in the game. What followed
+  the last sample depended on the machine; here it is silence.
+- In the game the tune starts again after a pause of about three seconds. The module ends
+  where the sound stops.
+- The game's other sounds are effects and recordings, one of them of *Taps*. They are left
+  out.
+
+### Distinctive Software: Bill Elliott's NASCAR Challenge
+
+```sh
+python3 src/mknascar.py "Bill Elliott's NASCAR Challenge.zip" "rips/Bill Elliott's NASCAR Challenge.cus"
+uade123 "rips/Bill Elliott's NASCAR Challenge.cus"
+```
+
+- The source is the SPS zip.
+- The output is one module with the game's own music code, without effects. The code is
+  a relative of what 4D Sports Boxing has.
+- The menu, pit and winning songs loop in the game; here each plays once.
 
 ### Sound Images: Aliex, Orbital Destroyer
 

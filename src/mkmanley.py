@@ -25,12 +25,12 @@
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
-"""Rip the music of Les Manley in: Search for the King (Accolade) for UADE.
+"""Rip the music of Les Manley in: Search for the King, or Altered Destiny, for UADE.
 
 usage: mkmanley.py SOURCE OUTFILE    (Python 3.10 or newer)
 
-SOURCE is the SPS zip (2671). OUTFILE is a DeliTracker custom module. By convention its
-name ends in .cus.
+SOURCE is the SPS zip (2671 or 0237). OUTFILE is a DeliTracker custom module. By
+convention its name ends in .cus.
 
 The player is part of the game, which needs the system. So this script works out the
 notes by its rules, and the module has a small player for those.
@@ -60,35 +60,101 @@ from custom import PAL_CLOCK
 from gameinfo import write_info
 from steps import CHANNELS, Credits, Start, Step, build_module
 
-TITLE = "Les Manley in: Search for the King"
-PROGRAM, INSTRUMENTS, MUSIC_INDEX = "king", "inst.dat", "music.ind"
-CONTENTS = 0x3A6F7E72  # CRC of the program
+INSTRUMENTS, MUSIC_INDEX = "inst.dat", "music.ind"
 FRAME = round(PAL_CLOCK / 60)  # the program counts NTSC frames
 CLOCKS = PAL_CLOCK * 5  # of the sound chip, in a second
 
-# Where things are in the program
-HASH_KEYS, RESOURCES, RESOURCE_DISKS = 0xAB6E2, 0xAB914, 0xAD6B4
-PERIODS, DRUM_NAMES, DRUMS, DRUM_PERIODS = 0xAF7B6, 0xAF776, 0xAF82F, 0xAF850
 
-# A room that has each song. The songs have no names of their own on the disks, and
-# "yellr" is what the game calls the scene.
-ROOMS = {
-    "title": 35,
-    "logo": 34,
-    "meeting": 29,
-    "yellr": 33,
-    "New York": 64,
-    "mansion": 342,
-    "circus": 160,
-    "Zarmooska": 213,
-    "phone call": 232,
-    "map": 244,
-    "hotel": 255,
-    "pool": 285,
-    "plumbing": 320,
-    "show": 334,
-    "ending": 384,
-}
+class Places(NamedTuple):
+    """Where things are in a game's program."""
+
+    hash_keys: int
+    resources: int
+    resource_disks: int
+    periods: int
+    drum_names: int
+    drums: int
+    drum_periods: int
+
+
+class Game(NamedTuple):
+    key: str
+    title: str
+    program: str
+    contents: int  # CRC of the program
+    places: Places
+    # A room that has each song, as the songs have no names on the disks
+    rooms: dict[str, int]
+
+
+GAMES = (
+    Game(
+        key="lesmanley",
+        title="Les Manley in: Search for the King",
+        program="king",
+        contents=0x3A6F7E72,
+        places=Places(0xAB6E2, 0xAB914, 0xAD6B4, 0xAF7B6, 0xAF776, 0xAF82F, 0xAF850),
+        rooms={  # "yellr" is what the game calls the scene
+            "title": 35,
+            "logo": 34,
+            "meeting": 29,
+            "yellr": 33,
+            "New York": 64,
+            "mansion": 342,
+            "circus": 160,
+            "Zarmooska": 213,
+            "phone call": 232,
+            "map": 244,
+            "hotel": 255,
+            "pool": 285,
+            "plumbing": 320,
+            "show": 334,
+            "ending": 384,
+        },
+    ),
+    Game(
+        key="altereddestiny",
+        title="Altered Destiny",
+        program="ad",
+        contents=0x98E124C5,
+        places=Places(0xB83B4, 0xB5238, 0xB7CD4, 0xB8292, 0xB8252, 0xB833B, 0xB835C),
+        rooms={
+            f"room {room}": room
+            for room in (
+                32,
+                35,
+                36,
+                38,
+                51,
+                62,
+                64,
+                86,
+                87,
+                120,
+                140,
+                141,
+                182,
+                186,
+                200,
+                207,
+                211,
+                224,
+                231,
+                237,
+                244,
+                261,
+                263,
+                275,
+                278,
+                295,
+                310,
+                315,
+                318,
+                326,
+            )
+        },
+    ),
+)
 SWAPPED = {0x84DDEA18: 0x88A497DA, 0x88A497DA: 0x84DDEA18}  # by the program
 
 TONES, DRUM_KEYS, DRUM_SOUNDS = 36, 31, 12
@@ -128,14 +194,14 @@ def read_files(source: Path) -> dict[str, bytes]:
 class Resources:
     """What is in the packed data files, by a hash of its name."""
 
-    def __init__(self, program: bytes, files: dict[str, bytes]) -> None:
-        self.keys = struct.unpack_from(">24I", program, HASH_KEYS)
+    def __init__(self, program: bytes, places: Places, files: dict[str, bytes]) -> None:
+        self.keys = struct.unpack_from(">24I", program, places.hash_keys)
         self.places = {}
         for number in count():
-            entry = struct.unpack_from(">3I", program, RESOURCES + 12 * number)
+            entry = struct.unpack_from(">3I", program, places.resources + 12 * number)
             if not entry[0]:
                 break
-            disk = chr(program[RESOURCE_DISKS + number])
+            disk = chr(program[places.resource_disks + number])
             self.places[entry[0]] = (f"data{disk}.dat", *entry[1:])
         self.files = files
 
@@ -321,6 +387,8 @@ class Player:
             self.loops[channel] = (self.at, status, 0)
             return status
         start, first_status, left = self.loops[channel]
+        if not start:  # some songs repeat from a mark they never set
+            return status
         if left == 1:
             self.loops[channel] = (start, first_status, 0)
             return status
@@ -356,17 +424,34 @@ class Player:
         self._start(step, now, DRUM_VOICE, part, SILENT)
 
 
-def read_kit(program: bytes, files: dict[str, bytes]) -> tuple[Kit, dict[str, bytes]]:
+def read_archives(files: dict[str, bytes]) -> dict[int, bytes]:
+    """Return the instruments of Altered Destiny, by their place in the list."""
+    found = {}
+    for name, data in files.items():
+        if name.endswith(".bulk"):
+            (entries,) = struct.unpack_from(">H", data, 16)
+            for entry in range(entries):
+                number, at, size = struct.unpack_from(">H2I", data, 18 + 10 * entry)
+                found[number] = data[at : at + size]
+    return found
+
+
+def read_kit(
+    program: bytes, places: Places, files: dict[str, bytes]
+) -> tuple[Kit, dict[str, bytes]]:
     """Return the sounds, and the samples they are parts of."""
+    archived = read_archives(files)
     samples, instruments = {SILENT.sample: SILENCE}, []
-    for line in files[INSTRUMENTS].decode("ascii").splitlines():
+    lines = files[INSTRUMENTS].decode("ascii").splitlines()
+    for number, line in enumerate(lines):
         file, *numbers = line.split("\t")[:5]
         file = file.lower()
-        if file not in files:  # two are not on the disks, and no song needs them
+        data = files.get(file) or archived.get(number)
+        if not data:  # a few are not on the disks, and no song needs them
             instruments.append(None)
             continue
         lowest, held, released = [int(number) for number in numbers if number][:3]
-        body = read_sample(files[file])
+        body = read_sample(data)
         parts = []
         for name, start, end in zip(
             ("start", "held", "released"),
@@ -381,31 +466,34 @@ def read_kit(program: bytes, files: dict[str, bytes]) -> tuple[Kit, dict[str, by
 
     drums = {}
     for number in range(DRUM_KEYS):
-        sound = program[DRUMS + number] - CHANNELS
+        sound = program[places.drums + number] - CHANNELS
         if sound >= DRUM_SOUNDS:
             continue
-        (name_at,) = struct.unpack_from(">I", program, DRUM_NAMES + 4 * sound)
+        (name_at,) = struct.unpack_from(">I", program, places.drum_names + 4 * sound)
         name = program[name_at : program.index(0, name_at)].decode("ascii").lower()
         samples[name] = read_sample(files[name])
-        (period,) = struct.unpack_from(">H", program, DRUM_PERIODS + 2 * number)
+        (period,) = struct.unpack_from(">H", program, places.drum_periods + 2 * number)
         drums[LOWEST_DRUM + number] = (Part(name, len(samples[name]) // 2), period)
-    periods = struct.unpack_from(f">{TONES}H", program, PERIODS)
+    periods = struct.unpack_from(f">{TONES}H", program, places.periods)
     return Kit(instruments, drums, periods), samples
 
 
-def read_songs(resources: Resources) -> Iterator[tuple[str, bytes]]:
+def read_songs(game: Game, resources: Resources) -> Iterator[tuple[str, bytes]]:
     rooms = dict(struct.iter_unpack(">HI", resources.read_named(MUSIC_INDEX)))
-    for name, room in ROOMS.items():
+    for name, room in game.rooms.items():
         key = rooms[room]
         yield name, unpack(resources.read(SWAPPED.get(key, key)))
 
 
-def build(files: dict[str, bytes]) -> tuple[bytes, list[str]]:
-    if zlib.crc32(files[PROGRAM]) != CONTENTS:
-        raise GameError("not a supported release")
-    program = bytes(load_executable(files[PROGRAM], 0)[0])
-    kit, samples = read_kit(program, files)
-    songs = dict(read_songs(Resources(program, files)))
+def build(files: dict[str, bytes]) -> tuple[Game, bytes, list[str]]:
+    for game in GAMES:
+        if zlib.crc32(files.get(game.program, b"")) == game.contents:
+            break
+    else:
+        raise GameError("not a supported game or release")
+    program = bytes(load_executable(files[game.program], 0)[0])
+    kit, samples = read_kit(program, game.places, files)
+    songs = dict(read_songs(game, Resources(program, game.places, files)))
     steps = [list(Player(song, kit).steps()) for song in songs.values()]
     used = {
         name
@@ -415,11 +503,11 @@ def build(files: dict[str, bytes]) -> tuple[bytes, list[str]]:
         for name in (note.sample, note.loop)
     }
     module = build_module(
-        Credits("Music", TITLE, "Russell Shiffer", 1991),
+        Credits("Music", game.title, "Russell Shiffer", 1991),
         steps,
         {name: data for name, data in samples.items() if name in used},
     )
-    return module, list(songs)
+    return game, module, list(songs)
 
 
 def main() -> None:
@@ -427,14 +515,14 @@ def main() -> None:
         sys.exit(__doc__)
     source, target = map(Path, sys.argv[1:])
     try:
-        module, songs = build(read_files(source))
+        game, module, songs = build(read_files(source))
     except (GameError, OSError, zipfile.BadZipFile, zlib.error) as e:
         sys.exit(f"{source}: {e}")
     except (IndexError, KeyError, StopIteration, ValueError, struct.error) as e:
         sys.exit(f"{source}: not a supported release ({e!r})")
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_bytes(module)
-    write_info(target, source, "lesmanley", songs)
+    write_info(target, source, game.key, songs)
     print(f"{target}: {len(module)} bytes, {len(songs)} songs")
 
 

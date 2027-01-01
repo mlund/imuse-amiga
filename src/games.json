@@ -3333,5 +3333,92 @@
       ],
       "packing": "LZW"
     }
+  },
+  "altereddestiny": {
+    "title": "Altered Destiny",
+    "author": "Russell Shiffer",
+    "author_source": "Lemon Amiga; also the composer in the manual of the DOS version",
+    "year": 1991,
+    "developer": "Accolade",
+    "publisher": "Accolade",
+    "platform": "Amiga",
+    "format": "Own player, as a DeliTracker custom module",
+    "sps": [
+      "0237"
+    ],
+    "notes": [
+      "The songs have no names on the disks. The numbers are of the rooms they play in.",
+      "Most songs never end in the game. Here they end where they go back.",
+      "The credits in the game name nobody for the music. They thank Russell Shiffer for help with the Amiga version."
+    ],
+    "rip": {
+      "method": "The songs' notes, worked out by the rules of the game's own player, and the game's sounds",
+      "files": [
+        "ad",
+        "dataa.dat to datae.dat",
+        "inst.dat",
+        "disk2.bulk to disk6.bulk",
+        ".snd files"
+      ],
+      "packing": "LZW"
+    }
+  },
+  "falcon": {
+    "title": "Falcon",
+    "author": null,
+    "year": 1989,
+    "developer": "Rowan Software",
+    "publisher": "Mirrorsoft",
+    "platform": "Amiga",
+    "format": "The game's own score and player, as a DeliTracker custom module",
+    "sps": [
+      "0268",
+      "0269",
+      "0368",
+      "1197",
+      "1205",
+      "1206",
+      "1271",
+      "1754"
+    ],
+    "notes": [
+      "The same tune is on Falcon and both mission disks.",
+      "Lemon Amiga names nobody for the music, but Andy Fisher and Russell Payne for the sound effects.",
+      "Long notes run past the end of their sample and into the next, as in the game."
+    ],
+    "rip": {
+      "method": "The game's own player, score and samples, in a module",
+      "files": [
+        "sound",
+        "13 .spl samples"
+      ],
+      "packing": null,
+      "addresses": "Addresses count from the start of the loaded program"
+    }
+  },
+  "nascar": {
+    "title": "Bill Elliott's NASCAR Challenge",
+    "author": null,
+    "year": 1991,
+    "developer": "Distinctive Software",
+    "publisher": "Gametek",
+    "platform": "Amiga",
+    "format": "Distinctive Software's KMUS, as a DeliTracker custom module",
+    "sps": [
+      "1676"
+    ],
+    "notes": [
+      "The game names nobody for its music."
+    ],
+    "rip": {
+      "method": "The game's own player and songs, in a module",
+      "files": [
+        "benc",
+        "ambillvoices.vce",
+        "am*.kms"
+      ],
+      "packing": null,
+      "addresses": "Addresses count from 0, with the program's hunks laid end to end"
+    }
   }
 }
