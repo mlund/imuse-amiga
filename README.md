@@ -34,6 +34,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | K240 | SPS 1565 | 2 | `mkprotracker.py` |
 | Little Computer People | SPS 0912, 0913 | 22 | `mklittlecomputer.py` |
 | Lords of the Rising Sun | US (SPS 1779), Mirrorsoft (SPS 0133) | 19 | `mklords.py` |
+| Match Pairs | SPS 2341 | 13 | `mkmatchpairs.py` |
 | Moonwalker | SPS 0875 | 3 | `mkmoonwalker.py` |
 | Mouse Trap | SPS 0235 | 1 | `mkmousetrap.py` |
 | Nathan Never | SPS 2667 | 16 | `mkprotracker.py` |
@@ -440,6 +441,20 @@ uade123 "rips/Test Drive.cus"
 - In fast rolls about every other drum is silent. That is a bug in the game: when it cuts a
   drum short to start the next, a late interrupt often stops the new one.
 - The songs repeat in the game. It plays at the speed of an NTSC Amiga.
+
+### Match Pairs
+
+```sh
+python3 src/mkmatchpairs.py "Match Pairs.zip" "rips/Match Pairs.cus"
+uade123 "rips/Match Pairs.cus"
+```
+
+- The source is the SPS zip.
+- The output is a custom module. The songs are Sonix scores with chords. The game plays
+  them with two other programs, by Karl Lehenbauer, which need the system. So the script
+  works out the notes by their rules, and a small player of our own plays them.
+- The songs are short arrangements, by their names of classical and traditional tunes. The
+  game does not mention the last, `the1812`, though it is on the disk.
 
 ### Sound Images: Aliex, Orbital Destroyer
 

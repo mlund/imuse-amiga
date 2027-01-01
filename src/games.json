@@ -1502,5 +1502,30 @@
       "packing": null,
       "addresses": "Addresses count from 0, with the program's hunks laid end to end"
     }
+  },
+  "matchpairs": {
+    "title": "Match Pairs",
+    "author": "Lynn Beckstrom (arranger)",
+    "author_source": "credits in the game",
+    "year": 1989,
+    "developer": "Computer Sight",
+    "publisher": "Electronic Arts",
+    "platform": "Amiga",
+    "format": "IFF SMUS, as a DeliTracker custom module",
+    "sps": [
+      "2341"
+    ],
+    "notes": [
+      "Karl Lehenbauer wrote the music drivers. The instruments are from Deluxe Music Construction Set.",
+      "The names are those of the files. The game does not mention the last."
+    ],
+    "rip": {
+      "method": "The songs' notes, worked out by the rules of the game's own player, and the game's sounds",
+      "files": [
+        "13 smus files",
+        "12 instruments"
+      ],
+      "packing": null
+    }
   }
 }
