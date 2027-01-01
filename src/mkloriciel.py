@@ -29,9 +29,10 @@
 
 usage: mkloriciel.py SOURCE MODULE    (Python 3.10 or newer)
 
-SOURCE is the SPS zip of BuilderLand, Crazy Shot, Magician, Quadrel, Tennis Cup (the
-French compilation NRJ release), Tennis Cup II or Thunder Burner. MODULE is a
-DeliTracker custom module, with the game's own player.
+SOURCE is the SPS zip of BuilderLand, Crazy Shot, Magician, Quadrel, Skweek (the
+compilation Les Stars release), Tennis Cup (the French compilation NRJ release), Tennis
+Cup II or Thunder Burner. MODULE is a DeliTracker custom module, with the game's own
+player.
 
 The licence above covers this script, not the music.
 """
@@ -87,6 +88,9 @@ class Game:
     flag_at: int | None = None  # what else the game sets before a song
     flags: tuple[int, ...] = ()  # for each subsong
     code: tuple[int, ...] = ()  # where two instructions look like a pointer
+    # The earliest version: a song's only way back is a command, and one wait differs
+    early: bool = False
+    enable: int | None = None  # flag without which a tick does nothing
 
 
 @dataclass(frozen=True)
@@ -159,6 +163,23 @@ GAMES = {
         flag_at=0xD96E,
         flags=(0, 1),
         code=(0x14FD0,),
+    ),
+    "skweek": Game(
+        title="Skweek",
+        author="Michel Winogradoff",
+        # The two that loop, first the one the game starts with, then the two that end
+        songs=["main", "second tune", "jingle 1", "jingle 2"],
+        blocks=[(0xC3A6, 0xD0C0)],
+        music=0xC3A6,
+        silence=0xCD74,  # not a variable: the address in an instruction
+        prepare=0xCF22,
+        play=0xC8F8,
+        playing=0xC4B0,
+        sounding=0xCE1C,
+        restart=0xC4B8,
+        numbers=(1, 0, 2, 3),
+        early=True,
+        enable=0xC4B2,
     ),
     "tenniscup": Game(
         title="Tennis Cup",
@@ -237,6 +258,12 @@ DISKS = {
 # Quadrel has no files: this is where its disk has the program and the music
 QUADREL_PROGRAM, QUADREL_MUSIC = 0xBB000, 0x1C600
 QUADREL_MUSIC_BYTES, QUADREL_CONTENTS = 0x317A7, 0x37DD5CFA
+# Skweek has none either, and reads one side of the disk at a time: these are places
+# on the first side
+TRACK = 11 * 512
+SKWEEK_PROGRAM, SKWEEK_PROGRAM_BYTES = 2 * TRACK, 0x120E9
+SKWEEK_LOADED_AT, SKWEEK_MUSIC = 8, 59 * TRACK
+SKWEEK_PLAYER, SKWEEK_CONTENTS = 0x14DDBACF, 0x70B05245
 
 FIRST_TIMER = 5469
 SILENT_BYTES = 50
@@ -248,6 +275,7 @@ TICK_END = bytes.fromhex("08f9000000bfdf004e73")
 STOP_TIMER = bytes.fromhex("08b9000000bfdf003039")
 SET_TIMER = bytes.fromhex("13c300bfd60013c000bfd700")
 LONG_WAIT = bytes.fromhex("323c02504e7151c9fffc")
+MIDDLE_WAIT = bytes.fromhex("323c01504e7151c9fffc")
 SHORT_WAIT = bytes.fromhex("303c01004e7151c8fffc")
 JUMP = bytes.fromhex("1018e148101841f000fe4e75")
 RESTART = re.compile(rb"\x67\x26\x0c\x40\x00\x70")
@@ -269,11 +297,32 @@ def read_game(source: Path) -> tuple[str, bytearray, dict[int, int], list[bytes]
     for key, where in DISKS.items():
         if where.number < len(disks) and (found := _read_disk(key, disks, where)):
             return key, *found
+    if found := _read_skweek(disk):
+        return "skweek", *found
     music = disk[QUADREL_MUSIC : QUADREL_MUSIC + QUADREL_MUSIC_BYTES]
     image = bytearray(disk[QUADREL_PROGRAM : QUADREL_PROGRAM + 0x139D2])
     if zlib.crc32(music) != QUADREL_CONTENTS:
         raise GameError("not a supported game")
     return "quadrel", image, _find_pointers(image, GAMES["quadrel"].blocks), [music]
+
+
+def _read_skweek(disk: bytes) -> tuple[bytearray, dict[int, int], list[bytes]] | None:
+    """Return Skweek's player and music, or None if it isn't this game."""
+    side = b"".join(disk[at : at + TRACK] for at in range(0, len(disk), 2 * TRACK))
+    stored = side[SKWEEK_PROGRAM : SKWEEK_PROGRAM + SKWEEK_PROGRAM_BYTES]
+    # The program is stored with each byte's bits rotated and inverted
+    program = bytes(~(b << 2 | b >> 6) & 0xFF for b in stored)
+    blocks = GAMES["skweek"].blocks
+    image = bytearray(SKWEEK_LOADED_AT) + program[: blocks[0][1] - SKWEEK_LOADED_AT]
+    if zlib.crc32(image[blocks[0][0] :]) != SKWEEK_PLAYER:
+        return None
+    # A file has a header of 28 bytes, then its bytes under another cipher
+    (size,) = struct.unpack_from(">I", side, SKWEEK_MUSIC + 2)
+    start = SKWEEK_MUSIC + 28
+    music = bytes(((b ^ 0xB7) - 0x23) & 0xFF for b in side[start : start + size])
+    if zlib.crc32(music) != SKWEEK_CONTENTS:
+        raise GameError("not a supported release")
+    return image, _find_pointers(image, blocks), [music]
 
 
 def _read_disk(
@@ -410,9 +459,14 @@ def _change_player(
     patch(set_timer, *[NOP] * 4)
     # As bytes: the high one is not from the same number, which sets the tempo
     patch(find(SET_TIMER), 0x13C3, "timer_low", 0x13C0, "timer", RTS)
-    patch(find(LONG_WAIT), JSR, "long_wait", NOP, NOP)
+    if game.early:
+        patch(find(MIDDLE_WAIT), JSR, "middle_wait", NOP, NOP)
+    else:
+        patch(find(LONG_WAIT), JSR, "long_wait", NOP, NOP)
     patch(find(SHORT_WAIT), JSR, "short_wait", NOP, NOP)
-    if JUMP in image[start:end]:
+    if game.early:  # movea.l restart,a0
+        patch(find(struct.pack(">HI", 0x2079, game.restart)), JSR, "restart")
+    elif JUMP in image[start:end]:
         patch(find(JUMP), JMP, "jump_back")
     else:
         match = RESTART.search(image, start, end)
@@ -477,7 +531,9 @@ def _add_player_functions(
     if game.number_at:
         asm.words(0x33C0, _at(game.number_at))
     asm.words(JSR, _at(game.play))
-    if game.later:
+    if game.enable:
+        asm.words(0x33FC, 1, _at(game.enable))
+    if game.later or game.early:
         asm.words(JSR, _at(set_timer))
     asm.words(0x3B79, "timer", 54)  # dtg_Timer
     asm.words(*RESTORE, RTS)
@@ -567,6 +623,10 @@ def _add_interrupt(asm: Assembler, game: Game, tick: int) -> None:
     asm.branch(0x6000, "wait")
     asm.label("short_wait")
     asm.words(0x48E7, 0xC000, 0x7209)
+    if game.early:
+        asm.branch(0x6000, "wait")
+        asm.label("middle_wait")
+        asm.words(0x48E7, 0xC000, 0x720A)  # 11 lines
     asm.label("wait")
     asm.words(0x1039, 0x00DF, 0xF006, 0xB039, 0x00DF, 0xF006, 0x67F8)
     asm.words(0x51C9, 0xFFF0, 0x4CDF, 0x0003, RTS)

@@ -4024,5 +4024,30 @@
       ],
       "addresses": "Files are given by their place on the disk, which has no file system; the rest as addresses in the program, which loads at 0"
     }
+  },
+  "skweek": {
+    "title": "Skweek",
+    "author": "Michel Winogradoff",
+    "author_source": "the game gives only the initials (\"MUSIC BY M.W.\" and \"MUSIX: M.W., SOUNDFX AND MUSIX CODING: B. AURE AND JP. VIT\" in its program); that they are Michel Winogradoff, Loriciel's musician on Quadrel and Thunder Burner, is our reading",
+    "year": 1989,
+    "developer": "Loriciel",
+    "publisher": "Loriciel",
+    "platform": "Amiga",
+    "format": "Loriciel's own, as a DeliTracker custom module",
+    "sps": [
+      "2401"
+    ],
+    "notes": [
+      "The song names are ours. The first two loop, the other two end.",
+      "An earlier version of the player than in the other games."
+    ],
+    "rip": {
+      "method": "The game's own player and songs, in a module",
+      "files": [
+        "No files: the disk is read a side at a time, with the program in the third track of the first side and the songs' data in file 59"
+      ],
+      "packing": "The program's bytes are rotated and inverted; the file is enciphered",
+      "addresses": "As the game has them in memory"
+    }
   }
 }

@@ -100,6 +100,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Rise of the Dragon | English (SPS 1793), German (SPS 2938) | 59 | `mkdragon.py` |
 | Rules of Engagement | SPS 1463, 2940 | 1 | `mkomnitrend.py` |
 | SimLife | SPS 0576, 0889, 2379, 2380, 2585, 2587 | 8 | `mkoctamed.py` |
+| Skweek | SPS 2401 | 4 | `mkloriciel.py` |
 | Slip Stream | SPS 1629 | 1 | `mkslipstream.py` |
 | Solitaire's Journey | SPS 1975 | 6 | `mkoctamed.py` |
 | Space Quest I (remake) | SPS 2222 | 71 | `mksci.py` |
@@ -470,7 +471,7 @@ uade123 "rips/ActionService/action service.dum"
 - The jingles of Recognize Me are left out: the game starts their phrases one by one, so
   the file is silent by itself.
 
-### Loriciel: BuilderLand, Crazy Shot, Quadrel, The Magician, Tennis Cup I and II, Thunder Burner
+### Loriciel: BuilderLand, Crazy Shot, Quadrel, Skweek, The Magician, Tennis Cup I and II, Thunder Burner
 
 ```sh
 python3 src/mkloriciel.py "BuilderLand.zip" rips/BuilderLand.cus
@@ -478,7 +479,8 @@ uade123 rips/BuilderLand.cus
 ```
 
 - The source is the SPS zip. Tennis Cup must be the French compilation NRJ release: the program
-  of Electronic Zoo's is packed in a way the script doesn't read.
+  of Electronic Zoo's is packed in a way the script doesn't read. Skweek must be the release on
+  the compilation Les Stars.
 - The module has the game's own player. Checked against the game's: the same notes, pitches,
   volumes and tempo in every song.
 - The game's waits, which are loops, are timed by the display here, so that they last as long
@@ -488,6 +490,8 @@ uade123 rips/BuilderLand.cus
 - Tennis Cup II has the same anthems, and no other song of this player. The `tennis cup ii.mod` on
   Modland is a sampled tune, not among the player's songs, and was not found on the disks.
 - The Magician's first tune is twice as loud as its data says, as the game plays it.
+- Skweek has two tunes that loop and two jingles. The names are ours. It gives its musician only
+  as M.W.; we take that to be Michel Winogradoff, who wrote for Loriciel.
 
 ### EbonStar
 
