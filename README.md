@@ -12,6 +12,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Aliex | SPS 2961 | 6 | `mksoundimages.py` |
 | BuilderLand | SPS 1923 | 5 | `mkloriciel.py` |
 | Capone | SPS 2359 | 1 | `mkactionware.py` |
+| Cattivik: The Videogame | SPS 2752 | 8 | `mkprotracker.py` |
 | Combat Course | US (SPS 2316) | 1 | `mkinfogrames.py` |
 | Crazy Shot | SPS 2404 | 1 | `mkloriciel.py` |
 | Creature | SPS 0846 | 1 | `mkactionware.py` |
@@ -379,9 +380,10 @@ uade123 "rips/SimLife/simlife 1.mmd1"
 - The source is the SPS zip.
 - The output is the game's modules, unchanged. Those of SimLife have no names in the game.
 
-### ProTracker: Crown, Detroit, K240, Die Kathedrale, Nathan Never
+### ProTracker: Cattivik, Crown, Detroit, K240, Die Kathedrale, Nathan Never
 
 ```sh
+python3 src/mkprotracker.py "Cattivik.zip" rips/Cattivik
 python3 src/mkprotracker.py "Crown.zip" rips/Crown
 python3 src/mkprotracker.py "Detroit.zip" rips/Detroit
 python3 src/mkprotracker.py "K240.zip" rips/K240
@@ -391,6 +393,8 @@ uade123 "rips/K240/intro 1.mod"
 ```
 
 - The source is the SPS zip. The output is the modules, unchanged.
+- Cattivik has eight, named as their files: five for the levels, and one each for the menu,
+  the bonus game and the ending. Inside, `catti.2` and `catti.3` have each other's names.
 - Crown has six: the intro, and one for each of five countries. The game skips the start of
   the strings in `intro-musik`, `england` and `russia`, and in the last two loops them from
   another place. A player does as the module says.

@@ -25,13 +25,13 @@
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
-"""Extract the ProTracker modules of five Amiga games.
+"""Extract the ProTracker modules of six Amiga games.
 
 usage: mkprotracker.py SOURCE OUT    (Python 3.10 or newer)
 
-SOURCE is the SPS zip of Crown (1090), Detroit (1861, or 2215 in German), K240 (1565),
-Die Kathedrale (0518) or Nathan Never (2667). OUT is a folder, but a file for Die
-Kathedrale, which has a single module.
+SOURCE is the SPS zip of Cattivik (2752), Crown (1090), Detroit (1861, or 2215 in
+German), K240 (1565), Die Kathedrale (0518) or Nathan Never (2667). OUT is a folder, but
+a file for Die Kathedrale, which has a single module.
 
 The licence above covers this script, not the music.
 """
@@ -62,6 +62,7 @@ CROWN = {
     "arabia": (1, 0x69721),
 }
 TITLE_BYTES = 20
+CATTIVIK = [f"catti.{song}" for song in (1, 2, 3, 4, 5, "blues", "bonus", "end")]
 # Nathan Never's songs for the levels are files, by disk. The rest are in programs.
 NEVER_PROGRAMS = {
     "metallica": "nathan-track",
@@ -116,6 +117,9 @@ def _find_modules(source: Path) -> tuple[str, dict[str, bytes]]:
         intro, tunes = (unpack(files[name], DETROIT_PACKED) for name in DETROIT)
         # The game loads the second over the first, which has the rest of it.
         return "detroit", {"intro": intro, "detroit": tunes + intro[len(tunes) :]}
+    if CATTIVIK[0] in files:
+        files |= adf_tree(disks[1])
+        return "cattivik", {name: files[name] for name in CATTIVIK}
     if NEVER_PROGRAMS.keys() <= files.keys():
         return "nathannever", _find_never_modules(disks, files)
     game = next((g for g, songs in SONGS.items() if songs.keys() <= files.keys()), "")
