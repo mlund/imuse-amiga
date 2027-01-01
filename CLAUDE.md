@@ -9,6 +9,7 @@ Aim for music that isn't from a tracker and isn't archived yet.
 - `~/syncthing/amiga/missing-music-list`: what is still to do. `missing_candidates.csv` and
   `.md` lose a row, and `all_disk_titles.csv` changes one, for each game ripped. Back them
   up first. Leave `top_ranked.*` and `incomplete.csv` alone.
+  `disk_analysis.csv` says how the tracks of unusual disks are read, and what was found.
 - `rips/`: output, ignored by git.
 - `src/games.json`: what is known about each game. `author` made the music for the Amiga;
   `composer` wrote the tunes, if that was somebody else. An unknown author is `null`.
@@ -22,7 +23,7 @@ Aim for music that isn't from a tracker and isn't archived yet.
 | `custom.py` | the frame of a DeliTracker custom module |
 | `steps.py` | games whose player needs the system: work out the notes, play them as steps |
 | `smus.py`, `sonix.py`, `musicstudio.py` | score formats that many games share |
-| `bytekiller.py`, `imploder.py`, `packice.py`, `propack.py`, `crunchmania.py`, `bolt.py` | packers |
+| `bytekiller.py`, `imploder.py`, `packice.py`, `propack.py`, `crunchmania.py`, `bolt.py`, `powerpacker.py` | packers |
 
 ## Tools: for finding and checking
 
@@ -32,6 +33,7 @@ Aim for music that isn't from a tracker and isn't archived yet.
 | `tools/peek.py`, `disasm.py` | read them. Offsets in a program count without its header |
 | `tools/emulate.py` | run the game's own code and record what it has the sound chip do |
 | `tools/compare.py` | compare that, or the steps for `steps.py`, with what UADE plays |
+| `ancient` (Homebrew) | unpack most packers, to check ours against |
 | `tools/rebuild.py` | build the rips again after a change to shared code |
 | `tools/merge.py` | put an agent's handoff into the README, `games.json` and the lists |
 
