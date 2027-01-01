@@ -25,12 +25,12 @@
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
-"""Extract the ProTracker modules of K240 and Die Kathedrale for the Amiga.
+"""Extract the ProTracker modules of Crown, K240 and Die Kathedrale.
 
 usage: mkprotracker.py SOURCE OUT    (Python 3.10 or newer)
 
-SOURCE is the SPS zip (1565 or 0518). OUT is a folder for K240, and a file for
-Die Kathedrale, which has a single module.
+SOURCE is the SPS zip (1090, 1565 or 0518). OUT is a folder for Crown and K240, and
+a file for Die Kathedrale, which has a single module.
 
 The licence above covers this script, not the music.
 """
@@ -49,6 +49,16 @@ SONGS = {
     "k240": {"data1.bin": "intro 1", "data2.bin": "intro 2"},
     "kathedrale": {"mod.kathedrale-sound": "kathedrale-sound"},
 }
+# Crown's disks have no files: the disk, and where on it the module is
+CROWN = {
+    "intro-musik": (0, 0x4A975),
+    "england": (0, 0x5D8E7),
+    "viking": (0, 0x704B7),
+    "russia": (1, 0x431C5),
+    "japan": (1, 0x55B3F),
+    "arabia": (1, 0x69721),
+}
+TITLE_BYTES = 20
 MODULE_POINTER = 8  # in K240's unpacked files
 SAMPLES, SAMPLE_BYTES = 31, 30
 ORDER, ORDER_BYTES, TAG = 952, 128, 1080
@@ -58,6 +68,24 @@ PATTERNS, PATTERN_BYTES = 1084, 1024
 def _unpack_k240(data: bytes) -> bytes:
     unpacked = decrunch(data)
     return unpacked[u32(unpacked, MODULE_POINTER) :]
+
+
+def _find_modules(source: Path) -> tuple[str, dict[str, bytes]]:
+    """Return which game it is, and its modules by song."""
+    disks = list(read_disks(source))
+    if len(disks) == 2:
+        found = {song: disks[disk][at:] for song, (disk, at) in CROWN.items()}
+        if all(
+            module[:TITLE_BYTES].rstrip(b"\0") == song.encode()
+            for song, module in found.items()
+        ):
+            return "crown", found
+    files = dict(adf_tree(disks[0]))
+    game = next((g for g, songs in SONGS.items() if songs.keys() <= files.keys()), "")
+    if not game:
+        raise GameError("not a supported game")
+    unpack = _unpack_k240 if game == "k240" else bytes
+    return game, {song: unpack(files[name]) for name, song in SONGS[game].items()}
 
 
 def _read_module(module: bytes) -> bytes:
@@ -78,20 +106,11 @@ def main() -> None:
         sys.exit(__doc__)
     source, target = map(Path, sys.argv[1:])
     try:
-        files = dict(adf_tree(next(read_disks(source))))
-        game = next(
-            (g for g, songs in SONGS.items() if songs.keys() <= files.keys()), ""
-        )
-        if not game:
-            raise GameError("not a supported game")
-        unpack = _unpack_k240 if game == "k240" else bytes
-        modules = {
-            song: _read_module(unpack(files[name]))
-            for name, song in SONGS[game].items()
-        }
+        game, found = _find_modules(source)
+        modules = {song: _read_module(module) for song, module in found.items()}
     except (GameError, OSError, zipfile.BadZipFile, zlib.error) as e:
         sys.exit(f"{source}: {e}")
-    except (IndexError, KeyError, StopIteration, ValueError) as e:
+    except (IndexError, KeyError, ValueError) as e:
         sys.exit(f"{source}: not a supported release ({e!r})")
     if len(modules) == 1:
         target.parent.mkdir(parents=True, exist_ok=True)

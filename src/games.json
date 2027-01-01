@@ -1212,5 +1212,26 @@
       "packing": null,
       "addresses": "Addresses count from 0, with the program's hunks laid end to end"
     }
+  },
+  "crown": {
+    "title": "Crown",
+    "author": "Tunc Satiroglu",
+    "author_source": "credits in the game",
+    "year": 1990,
+    "developer": null,
+    "publisher": "Starbyte",
+    "platform": "Amiga",
+    "format": "ProTracker module",
+    "sps": [
+      "1090"
+    ],
+    "notes": [
+      "The game skips the start of the strings in intro-musik, england and russia, and in the last two also loops them elsewhere. A player does as the module says."
+    ],
+    "rip": {
+      "method": "Modules cut out of the disks",
+      "files": [],
+      "packing": null
+    }
   }
 }
