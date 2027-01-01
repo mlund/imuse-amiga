@@ -79,6 +79,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Slip Stream | SPS 1629 | 1 | `mkslipstream.py` |
 | Solitaire's Journey | SPS 1975 | 6 | `mkoctamed.py` |
 | Space Quest I (remake) | SPS 2222 | 71 | `mksci.py` |
+| Space Quest III | English (SPS 0292) | 20 | `mksci0.py` |
 | Space Quest IV | US (SPS 1177) | 68 | `mksci.py` |
 | Space Ranger | SPS 0763 | 3 | `mkspaceranger.py` |
 | Spider-Man and Captain America in Dr. Doom's Revenge! | US (SPS 1496) | 2 | `mksonix.py` |
@@ -925,6 +926,23 @@ uade123 "rips/Demon's Winter.cus"
 - The output is a custom module with the game's own player and its one song, which has two
   voices. It plays at the speed of an NTSC Amiga, as the game counts screens.
 - The game repeats the song 23 times, and the module ends after one pass.
+
+### Sierra, earlier: Space Quest III
+
+```sh
+python3 src/mksci0.py "Space Quest III.zip" "rips/Space Quest III.cus"
+uade123 "rips/Space Quest III.cus"
+```
+
+- The source is the SPS zip. The German release (SPS 0579) has another sound system, and
+  isn't supported.
+- The output is a custom module. The game's sound driver, `amigasnd.drv`, reads the songs
+  itself. The script does what the rest of the game does: it unpacks the songs, and lays out
+  the instruments of `bank.001` as the driver wants them.
+- The songs have the numbers of the game's sound resources. Recordings, short signals and
+  background noises are left out, and so are sounds with no part for the Amiga.
+- The game plays a step for each picture on the screen. The module plays 60 a second, as on
+  an American Amiga. On a PAL Amiga the game is slower, at 50.
 
 ### Dynamix: Nova 9, Willy Beamish and Red Baron
 
