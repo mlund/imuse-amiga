@@ -56,7 +56,8 @@ PERIOD, VOLUME = 0xA6, 0xA8  # registers of the first channel; the next are 16 a
 
 # In screen lines. A channel plays up to four more samples before it stops.
 STOP_LINES, START_LINES = 10, 4
-BMI = 0x6B00
+JMP = 0x4EF9
+THE_END = 1  # in place of a timer
 
 
 class Start(NamedTuple):
@@ -109,7 +110,7 @@ def build_module(
         asm.label(f"song {number}")
         for step in steps:
             _add_step(asm, step)
-        asm.words(0, 0x8000)  # the end, at once
+        asm.words(0, THE_END)
     for name, data in samples.items():
         asm.align(2)
         asm.label(f"sample {name}")
@@ -165,10 +166,15 @@ def _add_step_player(asm: Assembler) -> None:
     asm.label("tick_done")
     asm.words(*RESTORE, RTS)
 
+    asm.label("song_over")
+    asm.words(0x4293, JSR, "silence", 0x206D, 92, CALL_A0)  # dtg_SongEnd
+    asm.words(*RESTORE, RTS)
+
     asm.label("play_step")
     asm.words(0x2453, 0x301A)  # a2: the step
     asm.branch(BEQ, "same_timer")
-    asm.branch(BMI, "song_over")
+    asm.words(0x0C40, THE_END)
+    asm.branch(BEQ, "song_over")
     asm.words(0x3B40, 54, 0x206D, 100, CALL_A0)  # dtg_Timer, dtg_SetTimer
     asm.label("same_timer")
     asm.words(0x49F9, 0x00DF, 0xF000, 0x301A)
@@ -191,11 +197,9 @@ def _add_step_player(asm: Assembler) -> None:
     asm.branch(BNE, "next_write")
     asm.label("step_done")
     asm.words(0x301A, 0x268A, 0x3740, 4)
-    asm.branch(BEQ, "play_step")
-    asm.words(*RESTORE, RTS)
-
-    asm.label("song_over")
-    asm.words(0x4293, JSR, "silence", 0x206D, 92, CALL_A0)  # dtg_SongEnd
+    asm.branch(BNE, "steps_done")
+    asm.words(JMP, "play_step")
+    asm.label("steps_done")
     asm.words(*RESTORE, RTS)
 
     asm.label("wait_lines")

@@ -1527,5 +1527,25 @@
       ],
       "packing": null
     }
+  },
+  "ums2": {
+    "title": "UMS II - Nations at War",
+    "author": "David Craft",
+    "author_source": "credits in the game",
+    "year": 1991,
+    "developer": "Intergalactic Development",
+    "publisher": "Rainbird",
+    "platform": "Amiga",
+    "format": "IFF SMUS, as a DeliTracker custom module",
+    "sps": ["2137"],
+    "notes": [
+      "Mike Sheldon wrote the program that plays the music.",
+      "The names are those of the scenarios, each with its own song."
+    ],
+    "rip": {
+      "method": "The songs' notes, worked out by the rules of the game's own player, and the game's sounds",
+      "files": ["3 smus files", "instruments"],
+      "packing": null
+    }
   }
 }

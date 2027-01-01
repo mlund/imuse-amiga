@@ -59,6 +59,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Time Race | SPS 2420 | 16 | `mktimerace.py` |
 | Times of Lore | SPS 2777 | 11 | `mktimesoflore.py` |
 | TV Sports: Basketball | Mirrorsoft (SPS 2122) | 1 | `mkbasketball.py` |
+| UMS II - Nations at War | SPS 2137 | 3 | `mkums2.py` |
 | Welltris | SPS 1622 | 8 | `mkwelltris.py` |
 | Wrangler | SPS 2980 | 2 | `mkwrangler.py` |
 
@@ -455,6 +456,19 @@ uade123 "rips/Match Pairs.cus"
   works out the notes by their rules, and a small player of our own plays them.
 - The songs are short arrangements, by their names of classical and traditional tunes. The
   game does not mention the last, `the1812`, though it is on the disk.
+
+### UMS II - Nations at War
+
+```sh
+python3 src/mkums2.py "UMS II.zip" "rips/UMS II.cus"
+uade123 "rips/UMS II.cus"
+```
+
+- The source is the SPS zip.
+- The output is a custom module with a song for each of the three scenarios. The songs are
+  Sonix scores with plain samples. The game plays them with a program of its own, by Mike
+  Sheldon, which needs the system. So the script works out the notes by its rules.
+- As in the game, a sound without a loop starts over if its note is longer.
 
 ### Sound Images: Aliex, Orbital Destroyer
 
