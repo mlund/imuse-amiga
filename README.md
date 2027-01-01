@@ -46,6 +46,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Space Ranger | SPS 0763 | 3 | `mkspaceranger.py` |
 | Spider-Man and Captain America in Dr. Doom's Revenge! | US (SPS 1496) | 2 | `mksonix.py` |
 | Spot: The Computer Game | SPS 1558 | 31 | `mksonix.py` |
+| Tass Times in Tonetown | SPS 0390 | 3 | `mktasstimes.py` |
 | The Games: Winter Edition | SPS 2892, 2893 | 31 | `mkwinter.py` |
 | The Light Corridor | SPS 0526 | 1 | `mkinfogrames.py` |
 | The Quest for the Time-Bird | SPS 0564, French (SPS 2343) | 9 | `mkinfogrames.py` |
@@ -298,6 +299,21 @@ uade123 "rips/Little Computer People.cus"
   trumpet. So songs 18-22 are Numero Uno, Calypso, Country Too, Five Four and Lead Vocal once
   more, with the sounds from their own files.
 - A song with more than four notes at a time loses some, as in the game.
+- It plays at the speed and pitch of a PAL Amiga.
+
+### The Music Studio: Tass Times in Tonetown
+
+```sh
+python3 src/mktasstimes.py "Tass Times in Tonetown.zip" "rips/Tass Times in Tonetown.cus"
+uade123 "rips/Tass Times in Tonetown.cus"
+```
+
+- The source is the SPS zip.
+- The output is a custom module, played by the game's own code, an earlier version of that in
+  Little Computer People.
+- The songs are named as their files. Both loop; they count as over when the loop starts again.
+- This game too computes its sounds once, here for ennio. The third song is troy with the
+  sounds from its own file. Those are for one side each, so some of its chords lose notes.
 - It plays at the speed and pitch of a PAL Amiga.
 
 ### Magnetic Fields: Wrangler

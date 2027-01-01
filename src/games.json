@@ -1355,5 +1355,32 @@
       "packing": null,
       "addresses": "Addresses count from 0, with the program's hunks laid end to end"
     }
+  },
+  "tasstimes": {
+    "title": "Tass Times in Tonetown",
+    "author": "Chris French",
+    "author_source": "the songs themselves",
+    "year": 1986,
+    "developer": "Interplay",
+    "publisher": "Activision",
+    "platform": "Amiga",
+    "format": "The Music Studio, as a DeliTracker custom module",
+    "sps": [
+      "0390"
+    ],
+    "notes": [
+      "Inside, both songs are called Somewhere Else. The names here are those of the files.",
+      "The game plays both songs with the sounds of ennio. The third song here is troy with its own, which the game never plays."
+    ],
+    "rip": {
+      "method": "The game's own player and songs, in a module",
+      "files": [
+        "ad",
+        "ennio.song",
+        "troy.song"
+      ],
+      "packing": null,
+      "addresses": "Addresses count from 0, with the program's hunks laid end to end"
+    }
   }
 }
