@@ -1643,5 +1643,58 @@
       ],
       "packing": null
     }
+  },
+  "waxworks": {
+    "title": "Waxworks",
+    "author": "Jezz Woodroffe",
+    "author_source": "Wikipedia",
+    "year": 1992,
+    "developer": "Horror Soft",
+    "publisher": "Accolade",
+    "platform": "Amiga",
+    "format": "ProTracker",
+    "sps": [
+      "1229",
+      "2274",
+      "2394"
+    ],
+    "notes": [
+      "The names are the titles the songs have.",
+      "The game plays the first three channels only, at half volume. The title song has notes on the fourth."
+    ],
+    "rip": {
+      "method": "Unpacked. Songs that share the samples of another got their own copy, found by name as the game does",
+      "files": [
+        "11 *tune files"
+      ],
+      "packing": "ByteKiller, without its checksum"
+    }
+  },
+  "hoyle3": {
+    "title": "Hoyle's Book of Games Volume 3",
+    "author": "Rob Atesalp",
+    "author_source": "credits in the game",
+    "year": 1992,
+    "developer": "Sierra On-Line",
+    "publisher": "Sierra On-Line",
+    "platform": "Amiga",
+    "format": "Sierra SCI, as a DeliTracker custom module",
+    "sps": [
+      "2085"
+    ],
+    "notes": [
+      "Aubrey Hodges arranged the music for the Amiga. Mark Seibert was music director.",
+      "The numbers are those of the game's sound resources. 810 is 807 with other notes in one voice."
+    ],
+    "rip": {
+      "method": "The songs, the instruments, the game's own sound driver and the part of its interpreter that reads songs",
+      "files": [
+        "13 sounds in resource.000 and resource.001",
+        "prog",
+        "amigasnd.drv",
+        "9.pat"
+      ],
+      "packing": "LZW"
+    }
   }
 }

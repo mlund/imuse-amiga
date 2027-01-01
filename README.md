@@ -8,6 +8,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Centrefold Squares | SPS 0467 | 1 | `mkcds.py` |
 | Conan: The Cimmerian | SPS 2657 | 25 | `mkwff.py` |
 | Deluxe Strip Poker | SPS 1022 | 1 | `mkcds.py` |
+| Hoyle's Book of Games 3 | SPS 2085 | 13 | `mkhoyle3.py` |
 | Monkey Island 2: LeChuck's Revenge | English (SPS 0020) | 84 | `mkimuse.py` |
 | Indiana Jones and the Fate of Atlantis | English 1.06 (SPS 0851), French (SPS 1639) | 36 | `mkimuse.py` |
 | 4D Sports Boxing | SPS 0421 | 4 | `mkboxing.py` |
@@ -64,6 +65,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Times of Lore | SPS 2777 | 11 | `mktimesoflore.py` |
 | TV Sports: Basketball | Mirrorsoft (SPS 2122) | 1 | `mkbasketball.py` |
 | UMS II - Nations at War | SPS 2137 | 3 | `mkums2.py` |
+| Waxworks | SPS 1229, 2274, 2394 | 27 | `mkwaxworks.py` |
 | Welltris | SPS 1622 | 8 | `mkwelltris.py` |
 | Wrangler | SPS 2980 | 2 | `mkwrangler.py` |
 
@@ -500,6 +502,34 @@ uade123 "rips/Deluxe Strip Poker.cus"
 - The source is the SPS zip.
 - The output is a custom module. The song is a text file, which the game plays through the
   system's audio device. So a small player of our own plays it, once. The game repeats it.
+
+### Waxworks
+
+```sh
+python3 src/mkwaxworks.py "Waxworks.zip" rips/Waxworks
+uade123 rips/Waxworks/theme.mod
+```
+
+- The source is the SPS zip, in English, German or French. The music is the same.
+- The output is a ProTracker module per song, under the title it has.
+- Most levels have one file with four or five songs that share the samples of the first.
+  The script gives each song its own, found by name as the game does.
+- The game plays three channels and keeps the fourth for effects. Only the title song has
+  notes there.
+
+### Hoyle's Book of Games Volume 3
+
+```sh
+python3 src/mkhoyle3.py "Hoyle's Book of Games Volume 3.zip" "rips/Hoyle Book of Games 3.cus"
+uade123 "rips/Hoyle Book of Games 3.cus"
+```
+
+- The source is the SPS zip.
+- The output is a custom module, played by the game's own code: its sound driver, and the
+  part of Sierra's interpreter that reads songs.
+- The other 53 sounds are left out. They are recordings and short signals.
+- The game counts 60 steps a second, and so does the module. On a PAL Amiga the game is
+  slower, at 42, as it skips every sixth frame there.
 
 ### Sound Images: Aliex, Orbital Destroyer
 
