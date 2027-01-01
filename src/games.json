@@ -4264,5 +4264,889 @@
       ],
       "packing": "PowerPacker"
     }
+  },
+  "gulp": {
+    "title": "Gulp!",
+    "author": null,
+    "year": 1994,
+    "developer": null,
+    "publisher": "I.C.E.",
+    "platform": "Amiga",
+    "format": "ProTracker module",
+    "sps": [
+      "2632"
+    ],
+    "rip": {
+      "method": "Each module's patterns and samples, which the game has in two files, put together",
+      "files": [
+        "lab, sea, toy, aln, spc and suces, each as .pat and .sam"
+      ],
+      "packing": "ProPack"
+    }
+  },
+  "amigacricket": {
+    "title": "Amiga Cricket",
+    "author": null,
+    "year": 1991,
+    "developer": null,
+    "publisher": "Soundwave",
+    "platform": "Amiga",
+    "format": "AMOS music, with the game's own player",
+    "sps": [
+      "3046"
+    ],
+    "notes": [
+      "The game thanks \"Dave From Greystoke Music\", without saying what for."
+    ],
+    "rip": {
+      "method": "The game's own player and its songs, in a custom module",
+      "files": [
+        "music, music.abk and music2.abk"
+      ],
+      "packing": "none"
+    }
+  },
+  "coolcroctwins": {
+    "title": "The Cool Croc Twins",
+    "author": null,
+    "year": 1991,
+    "developer": null,
+    "publisher": "Empire",
+    "platform": "Amiga",
+    "format": "AMOS music, with the game's own player",
+    "sps": [
+      "0920"
+    ],
+    "notes": [
+      "The songs' names are from the game."
+    ],
+    "rip": {
+      "method": "The game's own player and its songs, in a custom module",
+      "files": [
+        "cct and mmex.abk"
+      ],
+      "packing": "none"
+    }
+  },
+  "spellingfair": {
+    "title": "Fun School Special - Spelling Fair",
+    "author": null,
+    "year": 1992,
+    "developer": null,
+    "publisher": "Europress",
+    "platform": "Amiga",
+    "format": "AMOS music, with the game's own player",
+    "sps": [
+      "2934"
+    ],
+    "notes": [],
+    "rip": {
+      "method": "The game's own player and its songs, in a custom module",
+      "files": [
+        "options, and eight files .abk"
+      ],
+      "packing": "none"
+    }
+  },
+  "matrix": {
+    "title": "Matrix",
+    "author": null,
+    "year": 1992,
+    "developer": null,
+    "publisher": "Softshop",
+    "platform": "Amiga",
+    "format": "AMOS music, with the game's own player",
+    "sps": [
+      "1419"
+    ],
+    "notes": [],
+    "rip": {
+      "method": "The game's own player and its songs, in a custom module",
+      "files": [
+        "03 and intexa.asm"
+      ],
+      "packing": "none"
+    }
+  },
+  "punica": {
+    "title": "Das Punica Computerspiel",
+    "author": null,
+    "year": 1993,
+    "developer": null,
+    "publisher": "Bondy",
+    "platform": "Amiga",
+    "format": "AMOS music, with the game's own player",
+    "sps": [
+      "1812"
+    ],
+    "notes": [
+      "The songs' names are from the game."
+    ],
+    "rip": {
+      "method": "The game's own player and its songs, in a custom module",
+      "files": [
+        "punica, and eight files from data4 to data21"
+      ],
+      "packing": "ByteKiller, for the program"
+    }
+  },
+  "advancedfruitmachinesimulator": {
+    "title": "Advanced Fruit Machine Simulator",
+    "author": null,
+    "year": 1991,
+    "developer": null,
+    "publisher": "Codemasters",
+    "platform": "Amiga",
+    "format": "ProTracker",
+    "sps": [
+      "0622"
+    ],
+    "notes": [],
+    "rip": {
+      "method": "Modules copied from the disks",
+      "files": [
+        "fruity"
+      ],
+      "packing": null
+    }
+  },
+  "amigaspielesammlungband1": {
+    "title": "Amiga Spielesammlung Band 1",
+    "author": null,
+    "year": 1992,
+    "developer": null,
+    "publisher": "Markt & Technik",
+    "platform": "Amiga",
+    "format": "ProTracker",
+    "sps": [
+      "2673"
+    ],
+    "notes": [],
+    "rip": {
+      "method": "Modules copied from the disks",
+      "files": [
+        "menu, rc"
+      ],
+      "packing": null
+    }
+  },
+  "billiardsiisimulator": {
+    "title": "Billiards II Simulator",
+    "author": null,
+    "year": 1991,
+    "developer": null,
+    "publisher": "Infogrames",
+    "platform": "Amiga",
+    "format": "ProTracker",
+    "sps": [
+      "1865"
+    ],
+    "notes": [],
+    "rip": {
+      "method": "Modules copied from the disks",
+      "files": [
+        "contact.mod"
+      ],
+      "packing": null
+    }
+  },
+  "blitztennis": {
+    "title": "Blitz Tennis",
+    "author": null,
+    "year": 1997,
+    "developer": null,
+    "publisher": "Acid",
+    "platform": "Amiga",
+    "format": "ProTracker",
+    "sps": [
+      "2765"
+    ],
+    "notes": [],
+    "rip": {
+      "method": "Modules copied from the disks",
+      "files": [
+        "tape2"
+      ],
+      "packing": null
+    }
+  },
+  "capncarnage": {
+    "title": "Cap'n Carnage",
+    "author": null,
+    "year": 1991,
+    "developer": null,
+    "publisher": "Energize",
+    "platform": "Amiga",
+    "format": "ProTracker",
+    "sps": [
+      "2227"
+    ],
+    "notes": [
+      "Its other module, \"weird2\" by Chris Denman, is on Modland."
+    ],
+    "rip": {
+      "method": "Modules copied from the disks",
+      "files": [
+        "tune1.cap"
+      ],
+      "packing": null
+    }
+  },
+  "cohortii": {
+    "title": "Cohort II - Fighting for Rome",
+    "author": null,
+    "year": 1993,
+    "developer": null,
+    "publisher": "Impressions",
+    "platform": "Amiga",
+    "format": "ProTracker",
+    "sps": [
+      "2941"
+    ],
+    "notes": [],
+    "rip": {
+      "method": "Modules copied from the disks",
+      "files": [
+        "tune1.dat, tune2.dat"
+      ],
+      "packing": null
+    }
+  },
+  "computerthirdreich": {
+    "title": "Computer Third Reich",
+    "author": null,
+    "year": 1992,
+    "developer": null,
+    "publisher": "Avalon Hill",
+    "platform": "Amiga",
+    "format": "OctaMED",
+    "sps": [
+      "1499"
+    ],
+    "notes": [],
+    "rip": {
+      "method": "Modules copied from the disks",
+      "files": [
+        "m1, m2, m3"
+      ],
+      "packing": null
+    }
+  },
+  "dominium": {
+    "title": "Dominium",
+    "author": null,
+    "year": 1993,
+    "developer": null,
+    "publisher": "Microids",
+    "platform": "Amiga",
+    "format": "ProTracker",
+    "sps": [
+      "2846"
+    ],
+    "notes": [],
+    "rip": {
+      "method": "Modules copied from the disks",
+      "files": [
+        "game.mod, presents.acm"
+      ],
+      "packing": null
+    }
+  },
+  "dragonfighter": {
+    "title": "Dragon Fighter",
+    "author": null,
+    "year": 1991,
+    "developer": null,
+    "publisher": "Idea",
+    "platform": "Amiga",
+    "format": "ProTracker",
+    "sps": [
+      "1023"
+    ],
+    "notes": [],
+    "rip": {
+      "method": "Modules copied from the disks",
+      "files": [
+        "shop.m, tavern.m"
+      ],
+      "packing": null
+    }
+  },
+  "ecophantoms": {
+    "title": "Eco Phantoms",
+    "author": "Adam Pracy",
+    "author_source": "Credit text on the disk",
+    "year": 1991,
+    "developer": null,
+    "publisher": "Electronic Zoo",
+    "platform": "Amiga",
+    "format": "ProTracker",
+    "sps": [
+      "2471"
+    ],
+    "notes": [],
+    "rip": {
+      "method": "Modules copied from the disks",
+      "files": [
+        "tune"
+      ],
+      "packing": null
+    }
+  },
+  "firehawk": {
+    "title": "Firehawk",
+    "author": null,
+    "year": 1993,
+    "developer": null,
+    "publisher": "Codemasters",
+    "platform": "Amiga",
+    "format": "ProTracker",
+    "sps": [
+      "2624"
+    ],
+    "notes": [],
+    "rip": {
+      "method": "Modules copied from the disks",
+      "files": [
+        "firehawk"
+      ],
+      "packing": null
+    }
+  },
+  "flamingotours": {
+    "title": "Flamingo Tours",
+    "author": null,
+    "year": 1994,
+    "developer": null,
+    "publisher": "Sayonara",
+    "platform": "Amiga",
+    "format": "ProTracker",
+    "sps": [
+      "0328"
+    ],
+    "notes": [],
+    "rip": {
+      "method": "Modules copied from the disks",
+      "files": [
+        "tm_theme.mod, tm_title.mod"
+      ],
+      "packing": null
+    }
+  },
+  "futurespace": {
+    "title": "Future Space",
+    "author": null,
+    "year": 1995,
+    "developer": null,
+    "publisher": "media GmbH",
+    "platform": "Amiga",
+    "format": "ProTracker",
+    "sps": [
+      "2820"
+    ],
+    "notes": [
+      "The modules are named after the disks and a date."
+    ],
+    "rip": {
+      "method": "Modules copied from the disks",
+      "files": [
+        "disk 1, disk 2, disk 3"
+      ],
+      "packing": null
+    }
+  },
+  "germcrazy": {
+    "title": "Germ Crazy",
+    "author": "Tobias van der Peer",
+    "author_source": "Text on the disk, which spells it Tobias Vanderpeer",
+    "year": 1991,
+    "developer": null,
+    "publisher": "Electronic Zoo",
+    "platform": "Amiga",
+    "format": "OctaMED",
+    "sps": [
+      "0507"
+    ],
+    "notes": [],
+    "rip": {
+      "method": "Modules copied from the disks",
+      "files": [
+        "tune.chp"
+      ],
+      "packing": null
+    }
+  },
+  "heartofthedragon": {
+    "title": "Heart of the Dragon",
+    "author": null,
+    "year": 1990,
+    "developer": null,
+    "publisher": "Avatar",
+    "platform": "Amiga",
+    "format": "ProTracker",
+    "sps": [
+      "2267"
+    ],
+    "notes": [
+      "Its other two modules, \"solodrum\" and \"acidbat2\", are on Modland."
+    ],
+    "rip": {
+      "method": "Modules copied from the disks",
+      "files": [
+        "strack1"
+      ],
+      "packing": null
+    }
+  },
+  "highseastrader": {
+    "title": "High Seas Trader",
+    "author": null,
+    "year": 1995,
+    "developer": null,
+    "publisher": "Impressions",
+    "platform": "Amiga",
+    "format": "ProTracker",
+    "sps": [
+      "2108"
+    ],
+    "notes": [],
+    "rip": {
+      "method": "Modules copied from the disks",
+      "files": [
+        "mod.hst, mod.intro"
+      ],
+      "packing": null
+    }
+  },
+  "hungaryforfun": {
+    "title": "Hungary for Fun",
+    "author": null,
+    "year": 1993,
+    "developer": null,
+    "publisher": "Black Legend",
+    "platform": "Amiga",
+    "format": "ProTracker",
+    "sps": [
+      "1170"
+    ],
+    "notes": [],
+    "rip": {
+      "method": "Modules copied from the disks",
+      "files": [
+        "menu.exe"
+      ],
+      "packing": null
+    }
+  },
+  "internationalsportschallenge": {
+    "title": "International Sports Challenge",
+    "author": null,
+    "year": 1992,
+    "developer": null,
+    "publisher": "Empire / Harlequin",
+    "platform": "Amiga",
+    "format": "ProTracker",
+    "sps": [
+      "2815"
+    ],
+    "notes": [],
+    "rip": {
+      "method": "Modules copied from the disks",
+      "files": [
+        "end.mod"
+      ],
+      "packing": null
+    }
+  },
+  "italiannight1999": {
+    "title": "Italian Night 1999",
+    "author": null,
+    "year": 1992,
+    "developer": null,
+    "publisher": "Simulmondo",
+    "platform": "Amiga",
+    "format": "ProTracker",
+    "sps": [
+      "2324"
+    ],
+    "notes": [],
+    "rip": {
+      "method": "Modules copied from the disks",
+      "files": [
+        "intro"
+      ],
+      "packing": null
+    }
+  },
+  "khalaan": {
+    "title": "Khalaan",
+    "author": null,
+    "year": 1990,
+    "developer": null,
+    "publisher": "Rainbow Arts",
+    "platform": "Amiga",
+    "format": "Soundtracker",
+    "sps": [
+      "1433",
+      "2395"
+    ],
+    "notes": [
+      "The last sample is 400 bytes short on the disk."
+    ],
+    "rip": {
+      "method": "Modules copied from the disks",
+      "files": [
+        "music.pat"
+      ],
+      "packing": null
+    }
+  },
+  "magicfly": {
+    "title": "Magic Fly",
+    "author": null,
+    "year": 1990,
+    "developer": null,
+    "publisher": "Electronic Arts",
+    "platform": "Amiga",
+    "format": "Soundtracker",
+    "sps": [
+      "0134"
+    ],
+    "notes": [],
+    "rip": {
+      "method": "Modules copied from the disks",
+      "files": [
+        "mf_music.dat"
+      ],
+      "packing": null
+    }
+  },
+  "megafortress": {
+    "title": "Megafortress - Flight of the Old Dog",
+    "author": "Firefox, Tip",
+    "author_source": "Samples and notes are those of their \"Hyperbased\" on Modland",
+    "year": 1992,
+    "developer": null,
+    "publisher": "Mindscape",
+    "platform": "Amiga",
+    "format": "OctaMED",
+    "sps": [
+      "1576"
+    ],
+    "notes": [
+      "A shortened \"Hyperbased\", the title music of the megademo Enigma. Whether the game had leave to use it is not known."
+    ],
+    "rip": {
+      "method": "Modules copied from the disks",
+      "files": [
+        "mega.mod"
+      ],
+      "packing": null
+    }
+  },
+  "mig29msuperfulcrum": {
+    "title": "MiG-29M Super Fulcrum",
+    "author": null,
+    "year": 1991,
+    "developer": null,
+    "publisher": "Domark / Simis",
+    "platform": "Amiga",
+    "format": "ProTracker",
+    "sps": [
+      "2944"
+    ],
+    "notes": [
+      "A third module, \"migfail\", is on Modland in OctaMED format."
+    ],
+    "rip": {
+      "method": "Modules copied from the disks",
+      "files": [
+        "mig29_2.etd, migwell.etd"
+      ],
+      "packing": null
+    }
+  },
+  "nighthawkf117astealthfighter20": {
+    "title": "NightHawk F-117A Stealth Fighter 2.0",
+    "author": null,
+    "year": 1993,
+    "developer": null,
+    "publisher": "MicroProse",
+    "platform": "Amiga",
+    "format": "OctaMED",
+    "sps": [
+      "1209"
+    ],
+    "notes": [],
+    "rip": {
+      "method": "Modules copied from the disks",
+      "files": [
+        "play2"
+      ],
+      "packing": null
+    }
+  },
+  "playdays": {
+    "title": "Playdays",
+    "author": "G. Pearson",
+    "author_source": "The module's sample names",
+    "year": 1992,
+    "developer": null,
+    "publisher": "Alternative Software",
+    "platform": "Amiga",
+    "format": "ProTracker",
+    "sps": [
+      "1577"
+    ],
+    "notes": [],
+    "rip": {
+      "method": "Modules copied from the disks",
+      "files": [
+        "disk 1"
+      ],
+      "packing": null
+    }
+  },
+  "derreeder": {
+    "title": "Der Reeder",
+    "author": null,
+    "year": 1995,
+    "developer": null,
+    "publisher": "Software 2000",
+    "platform": "Amiga",
+    "format": "ProTracker",
+    "sps": [
+      "0566"
+    ],
+    "notes": [],
+    "rip": {
+      "method": "Modules copied from the disks",
+      "files": [
+        "mod.title and 11 others"
+      ],
+      "packing": null
+    }
+  },
+  "samurai": {
+    "title": "Samurai - The Way of the Warrior",
+    "author": null,
+    "year": 1992,
+    "developer": null,
+    "publisher": "Impressions",
+    "platform": "Amiga",
+    "format": "ProTracker",
+    "sps": [
+      "2993"
+    ],
+    "notes": [],
+    "rip": {
+      "method": "Modules copied from the disks",
+      "files": [
+        "mod.or1, mod.or2, mod.or3"
+      ],
+      "packing": null
+    }
+  },
+  "scifi": {
+    "title": "Sci-Fi",
+    "author": null,
+    "year": 1989,
+    "developer": null,
+    "publisher": "Digital Magic",
+    "platform": "Amiga",
+    "format": "Soundtracker",
+    "sps": [
+      "2464"
+    ],
+    "notes": [],
+    "rip": {
+      "method": "Modules copied from the disks",
+      "files": [
+        "mod.loader"
+      ],
+      "packing": null
+    }
+  },
+  "soccerteammanager": {
+    "title": "Soccer Team Manager",
+    "author": null,
+    "year": 1994,
+    "developer": null,
+    "publisher": "Summit",
+    "platform": "Amiga",
+    "format": "ProTracker",
+    "sps": [
+      "2618"
+    ],
+    "notes": [],
+    "rip": {
+      "method": "Modules copied from the disks",
+      "files": [
+        "mac"
+      ],
+      "packing": null
+    }
+  },
+  "strikefleet": {
+    "title": "Strikefleet",
+    "author": null,
+    "year": 1991,
+    "developer": null,
+    "publisher": "Electronic Arts",
+    "platform": "Amiga",
+    "format": "ProTracker",
+    "sps": [
+      "0583"
+    ],
+    "notes": [],
+    "rip": {
+      "method": "Modules copied from the disks",
+      "files": [
+        "strikeiv.prg"
+      ],
+      "packing": null
+    }
+  },
+  "supersportchallenge": {
+    "title": "Super Sport Challenge",
+    "author": null,
+    "year": 1993,
+    "developer": null,
+    "publisher": "Microids",
+    "platform": "Amiga",
+    "format": "ProTracker",
+    "sps": [
+      "2547"
+    ],
+    "notes": [],
+    "rip": {
+      "method": "Modules copied from the disks",
+      "files": [
+        "course.mod, fin.mod, lance.mod, nage.mod, ouvert.mod, perche.mod, saut.mod"
+      ],
+      "packing": null
+    }
+  },
+  "supertennischamps": {
+    "title": "Super Tennis Champs",
+    "author": null,
+    "year": 1995,
+    "developer": null,
+    "publisher": "Audiogenic",
+    "platform": "Amiga",
+    "format": "OctaMED",
+    "sps": [
+      "1153"
+    ],
+    "notes": [],
+    "rip": {
+      "method": "Modules copied from the disks",
+      "files": [
+        "olinbp"
+      ],
+      "packing": null
+    }
+  },
+  "tabletennissimulation": {
+    "title": "Table Tennis Simulation",
+    "author": null,
+    "year": 1989,
+    "developer": null,
+    "publisher": "Starbyte",
+    "platform": "Amiga",
+    "format": "ProTracker",
+    "sps": [
+      "1912"
+    ],
+    "notes": [],
+    "rip": {
+      "method": "Modules copied from the disks",
+      "files": [
+        "intro"
+      ],
+      "packing": null
+    }
+  },
+  "time": {
+    "title": "Time",
+    "author": null,
+    "year": 1989,
+    "developer": null,
+    "publisher": "Empire",
+    "platform": "Amiga",
+    "format": "ProTracker",
+    "sps": [
+      "1697",
+      "2644"
+    ],
+    "notes": [],
+    "rip": {
+      "method": "Modules copied from the disks",
+      "files": [
+        "timemusic"
+      ],
+      "packing": null
+    }
+  },
+  "warmachine": {
+    "title": "War Machine",
+    "author": null,
+    "year": 1989,
+    "developer": null,
+    "publisher": "Smash 16",
+    "platform": "Amiga",
+    "format": "Soundtracker",
+    "sps": [
+      "2074",
+      "2075"
+    ],
+    "notes": [],
+    "rip": {
+      "method": "Modules copied from the disks",
+      "files": [
+        "module.sng"
+      ],
+      "packing": null
+    }
+  },
+  "wargameconstructionset": {
+    "title": "Wargame Construction Set",
+    "author": null,
+    "year": 1987,
+    "developer": null,
+    "publisher": "SSI",
+    "platform": "Amiga",
+    "format": "ProTracker",
+    "sps": [
+      "1464"
+    ],
+    "notes": [],
+    "rip": {
+      "method": "Modules copied from the disks",
+      "files": [
+        "wcs.motif"
+      ],
+      "packing": null
+    }
+  },
+  "worldcupalltimegreats": {
+    "title": "World Cup - All Time Greats",
+    "author": null,
+    "year": 1994,
+    "developer": null,
+    "publisher": "Summit",
+    "platform": "Amiga",
+    "format": "OctaMED",
+    "sps": [
+      "2620"
+    ],
+    "notes": [],
+    "rip": {
+      "method": "Modules copied from the disks",
+      "files": [
+        "wcup"
+      ],
+      "packing": null
+    }
   }
 }

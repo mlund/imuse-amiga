@@ -25,14 +25,15 @@
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
-"""Extract the ProTracker and Soundtracker modules of nine more Amiga games.
+"""Extract the ProTracker and Soundtracker modules of ten more Amiga games.
 
 usage: mktrackmods.py SOURCE OUT    (Python 3.10 or newer)
 
 SOURCE is the SPS zip of DarkSpyre (0111), Eishockey Manager (2062, or 0472), Euro
-Soccer (2905), European Soccer Challenge (2906), Helicopter Mission (0491), Hopp oder
-Top (2686), Snapperazzi (2534), Star Trash (0695) or Trained Assassin (2792). OUT is a
-file, but a folder for the three that have more than one song.
+Soccer (2905), European Soccer Challenge (2906), Gulp! (2632), Helicopter Mission
+(0491), Hopp oder Top (2686), Snapperazzi (2534), Star Trash (0695) or Trained Assassin
+(2792).
+OUT is a file, but a folder for the four that have more than one song.
 
 The licence above covers this script, not the music.
 """
@@ -49,6 +50,7 @@ import bytekiller
 import imploder
 import packice
 import powerpacker
+import propack
 from amigadisk import (
     GameError,
     _join_odd_even,
@@ -155,12 +157,24 @@ FILES = {
         "g": ("h.o.t. 3xmusic iii", 137086),
     },
 }
+# Gulp!'s songs have their patterns in one file, NAME.pat, and samples in another
+GULP = {
+    "lab": "laboratory",
+    "sea": "sea",
+    "toy": "toys",
+    "aln": "alien",
+    "spc": "space",
+    "suces": "success",
+}
+GULP_TAG = b"PAC\1"  # its ProPack files
 RENAMED_TAG = b"DXS9"  # Hopp oder Top's PowerPacker files
 
 
 def _unpack(data: bytes) -> bytes:
     if data[:4] == packice.LATER:
         return packice.unpack(data)
+    if data[:4] == GULP_TAG:
+        return propack.unpack_huffman(data, GULP_TAG)
     if data[:4] == RENAMED_TAG:
         return powerpacker.unpack(data, RENAMED_TAG)
     return imploder.unpack(data)
@@ -213,6 +227,11 @@ def _find_modules(source: Path) -> tuple[str, dict[str, bytes]]:
             return game, {
                 song: _unpack(files[name])[at:] for name, (song, at) in songs.items()
             }
+    if "suces.pat" in files:
+        return "gulp", {
+            song: _unpack(files[f"{name}.pat"]) + _unpack(files[f"{name}.sam"])
+            for name, song in GULP.items()
+        }
     raise GameError("not a supported game")
 
 

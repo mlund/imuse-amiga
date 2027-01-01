@@ -8,15 +8,21 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | 4D Sports Boxing | SPS 0421 | 4 | `mkboxing.py` |
 | 4th & Inches | SPS 1230 | 7 | `mkfourthinches.py` |
 | Action Service | SPS 1949, 1950 | 1 | `mkinfogrames.py` |
+| Advanced Fruit Machine Simulator | SPS 0622 | 2 | `mkdiskmods.py` |
 | Aliex | SPS 2961 | 6 | `mksoundimages.py` |
 | Altered Destiny | SPS 0237 | 30 | `mkmanley.py` |
+| Amiga Cricket | SPS 3046 | 2 | `mkamos.py` |
+| Amiga Spielesammlung Band 1 | SPS 2673 | 2 | `mkdiskmods.py` |
 | Archer Maclean's Pool | SPS 1096 | 2 | `mkpool.py` |
 | AutoDuel | SPS 0916 | 6 | `mkslb.py` |
 | Bill Elliott's NASCAR Challenge | SPS 1676 | 5 | `mknascar.py` |
+| Billiards II Simulator | SPS 1865 | 1 | `mkdiskmods.py` |
+| Blitz Tennis | SPS 2765 | 1 | `mkdiskmods.py` |
 | Blue Angels | SPS 1467 | 4 | `mkartech.py` |
 | Breach 2 | SPS 1195 | 3 | `mkomnitrend.py` |
 | Buck Rogers: Countdown to Doomsday | English (SPS 1994), German (SPS 0445) | 7 | `mkssi.py` |
 | BuilderLand | SPS 1923 | 5 | `mkloriciel.py` |
+| Cap'n Carnage | SPS 2227 | 1 | `mkdiskmods.py` |
 | Capone | SPS 2359 | 1 | `mkactionware.py` |
 | Carlos | SPS 2299 | 7 | `mkcarlos.py` |
 | Castle of Dr. Brain | US (SPS 1287) | 18 | `mksci.py` |
@@ -25,7 +31,9 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Champion of the Raj | SPS 2300 | 32 | `mkchampionraj.py` |
 | Champions of Krynn | English (SPS 0986) | 1 | `mkssi.py` |
 | Code-Name: Iceman | SPS 0468 | 33 | `mksci0.py` |
+| Cohort II - Fighting for Rome | SPS 2941 | 2 | `mkdiskmods.py` |
 | Combat Course | US (SPS 2316) | 1 | `mkinfogrames.py` |
+| Computer Third Reich | SPS 1499 | 3 | `mkdiskmods.py` |
 | Conan: The Cimmerian | SPS 2657 | 25 | `mkwff.py` |
 | Conflict: Europe | SPS 0307, 2648 | 1 | `mkconflicteurope.py` |
 | Conquests of Camelot | SPS 1112 | 67 | `mksci0.py` |
@@ -36,14 +44,19 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Curse of the Azure Bonds | SPS 0982 | 3 | `mkslb.py` |
 | DarkSpyre | SPS 0111 | 1 | `mktrackmods.py` |
 | Das Boot | SPS 1996 | 1 | `mkartech.py` |
+| Das Punica Computerspiel | SPS 1812 | 8 | `mkamos.py` |
 | Death Knights of Krynn | English (SPS 0987) | 7 | `mkssi.py` |
 | Deluxe Strip Poker | SPS 1022 | 1 | `mkcds.py` |
 | Demon's Winter | US (SPS 1995) | 1 | `mkdemonswinter.py` |
+| Der Reeder | SPS 0566 | 12 | `mkdiskmods.py` |
 | Detroit | English (SPS 1861), German (Rüsselsheim, SPS 2215) | 8 | `mkprotracker.py` |
 | Die Kathedrale | SPS 0518 | 1 | `mkprotracker.py` |
+| Dominium | SPS 2846 | 5 | `mkdiskmods.py` |
+| Dragon Fighter | SPS 1023 | 2 | `mkdiskmods.py` |
 | DragonStrike | SPS 1479 | 5 | `mkdragonstrike.py` |
 | Dreadnoughts | SPS 0861 | 1 | `mkdreadnoughts.py` |
 | EbonStar | SPS 0915 | 1 | `mkebonstar.py` |
+| Eco Phantoms | SPS 2471 | 1 | `mkdiskmods.py` |
 | Eishockey Manager | SPS 2062, Limited Edition (0472) | 1 | `mktrackmods.py` |
 | Euro Soccer | SPS 2905 | 1 | `mktrackmods.py` |
 | European Soccer Challenge | SPS 2906 | 1 | `mktrackmods.py` |
@@ -52,27 +65,39 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Eye of the Beholder | English (SPS 0116) | 3 | `mkbeholder.py` |
 | Eye of the Beholder II | English (SPS 0834) | 39 | `mkbeholder.py` |
 | Falcon | The game and both mission disks, European and US (SPS 0268, 0269, 0368, 1197, 1205, 1206, 1271, 1754) | 1 | `mkfalcon.py` |
+| Firehawk | SPS 2624 | 1 | `mkdiskmods.py` |
 | First Person Pinball | SPS 0418 | 4 | `mkpinball.py` |
+| Flamingo Tours | SPS 0328 | 2 | `mkdiskmods.py` |
+| Fun School Special - Spelling Fair | SPS 2934 | 8 | `mkamos.py` |
+| Future Space | SPS 2820 | 3 | `mkdiskmods.py` |
 | Gateway to the Savage Frontier | SPS 2160 | 3 | `mkslb.py` |
 | GBA Championship Basketball: Two-on-Two | SPS 2948 | 1 | `mkgba.py` |
+| Germ Crazy | SPS 0507 | 1 | `mkdiskmods.py` |
 | GFL Championship Baseball | SPS 2571 | 1 | `mkbaseball.py` |
+| Gulp! | SPS 2632 | 6 | `mktrackmods.py` |
 | Gunship | SPS 0658, SPS 1489 | 2 | `mkgunship.py` |
 | HardBall! | SPS 0490 | 4 | `mkhardball.py` |
+| Heart of the Dragon | SPS 2267 | 1 | `mkdiskmods.py` |
 | Helicopter Mission | SPS 0491 | 3 | `mktrackmods.py` |
 | Hellbent | SPS 1119 | 1 | `mkhellbent.py` |
 | Hero's Quest | SPS 0795 | 40 | `mksci0.py` |
+| High Seas Trader | SPS 2108 | 2 | `mkdiskmods.py` |
 | High Steel | SPS 1397 | 1 | `mkhighsteel.py` |
 | Hopp oder Top | SPS 2686 | 2 | `mktrackmods.py` |
 | Hoversprint | SPS 2109 | 1 | `mkhoversprint.py` |
 | Hoyle's Book of Games 1 | SPS 2084 | 24 | `mksci0.py` |
 | Hoyle's Book of Games 2 | SPS 2539 | 6 | `mksci0.py` |
 | Hoyle's Book of Games 3 | SPS 2085 | 13 | `mksci.py` |
+| Hungary for Fun | SPS 1170 | 1 | `mkdiskmods.py` |
 | Indiana Jones and the Fate of Atlantis | English 1.06 (SPS 0851), French (SPS 1639) | 36 | `mkimuse.py` |
+| International Sports Challenge | SPS 2815 | 1 | `mkdiskmods.py` |
 | It Came from the Desert | SPS 0014; same music in Antheads (SPS 0262) | 17 | `mkdesert.py` |
+| Italian Night 1999 | SPS 2324 | 1 | `mkdiskmods.py` |
 | Jack Nicklaus' Unlimited Golf & Course Design | US (SPS 2007) | 1 | `mkgolf.py` |
 | Jimmy White's 'Whirlwind' Snooker | SPS 2467 | 2 | `mkpool.py` |
 | Jonathan: The Next Artventure | SPS 0515 | 43 | `mkoctamed.py` |
 | K240 | SPS 1565 | 2 | `mkprotracker.py` |
+| Khalaan | SPS 1433, 2395 | 1 | `mkdiskmods.py` |
 | King's Quest I (remake) | SPS 1436 | 50 | `mksci.py` |
 | King's Quest IV | SPS 0822 | 70 | `mksci0.py` |
 | King's Quest V | SPS 0348 | 123 | `mksci.py` |
@@ -83,18 +108,24 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Les Manley in: Search for the King | SPS 2671 | 15 | `mkmanley.py` |
 | Little Computer People | SPS 0912, 0913 | 22 | `mklittlecomputer.py` |
 | Lords of the Rising Sun | US (SPS 1779), Mirrorsoft (SPS 0133) | 19 | `mklords.py` |
+| Magic Fly | SPS 0134 | 1 | `mkdiskmods.py` |
 | Match Pairs | SPS 2341 | 13 | `mkmatchpairs.py` |
+| Matrix | SPS 1419 | 1 | `mkamos.py` |
+| Megafortress - Flight of the Old Dog | SPS 1576 | 1 | `mkdiskmods.py` |
+| MiG-29M Super Fulcrum | SPS 2944 | 2 | `mkdiskmods.py` |
 | Moebius | SPS 1385 | 31 | `mkmoebius.py` |
 | Monkey Island 2: LeChuck's Revenge | English (SPS 0020) | 84 | `mkimuse.py` |
 | Moonwalker | SPS 0875 | 3 | `mkmoonwalker.py` |
 | Mouse Trap | SPS 0235 | 1 | `mkmousetrap.py` |
 | Nathan Never | SPS 2667 | 16 | `mkprotracker.py` |
+| NightHawk F-117A Stealth Fighter 2.0 | SPS 1209 | 1 | `mkdiskmods.py` |
 | Nova 9: The Return of Gir Draxon | SPS 2253 | 1 | `mkdynamix.py` |
 | Omni-Play Basketball | SPS 2548 | 7 | `mkomniplay.py` |
 | Orbital Destroyer | SPS 2230 | 5 | `mksoundimages.py` |
 | P.O.W. | SPS 0080 | 1 | `mkactionware.py` |
 | Peter Beardsley's International Football | SPS 0952 | 1 | `mksource.py` |
 | Phantom Fighter | SPS 2995 | 1 | `mkmusicmachine.py` |
+| Playdays | SPS 1577 | 1 | `mkdiskmods.py` |
 | Police Quest II | SPS 1849 | 29 | `mksci0.py` |
 | Police Quest III | US (SPS 1341) | 57 | `mksci.py` |
 | Power Boat USA | SPS 1852 | 2 | `mkartech.py` |
@@ -106,10 +137,13 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Renegade | SPS 1966 | 1 | `mkrenegade.py` |
 | Rise of the Dragon | English (SPS 1793), German (SPS 2938) | 59 | `mkdragon.py` |
 | Rules of Engagement | SPS 1463, 2940 | 1 | `mkomnitrend.py` |
+| Samurai - The Way of the Warrior | SPS 2993 | 3 | `mkdiskmods.py` |
+| Sci-Fi | SPS 2464 | 1 | `mkdiskmods.py` |
 | SimLife | SPS 0576, 0889, 2379, 2380, 2585, 2587 | 8 | `mkoctamed.py` |
 | Skweek | SPS 2401 | 4 | `mkloriciel.py` |
 | Slip Stream | SPS 1629 | 1 | `mkslipstream.py` |
 | Snapperazzi | SPS 2534 | 8 | `mktrackmods.py` |
+| Soccer Team Manager | SPS 2618 | 1 | `mkdiskmods.py` |
 | Solitaire's Journey | SPS 1975 | 6 | `mkoctamed.py` |
 | Space Quest I (remake) | SPS 2222 | 71 | `mksci.py` |
 | Space Quest III | English (SPS 0292) | 20 | `mksci0.py` |
@@ -121,8 +155,12 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Star Trash | SPS 0695 | 1 | `mktrackmods.py` |
 | Star Wars | SPS 0403, 2926, 0939 | 1 | `mkstarwars.py` |
 | Starflight | SPS 0855 | 14 | `mkslb.py` |
+| Strikefleet | SPS 0583 | 1 | `mkdiskmods.py` |
+| Super Sport Challenge | SPS 2547 | 7 | `mkdiskmods.py` |
+| Super Tennis Champs | SPS 1153 | 1 | `mkdiskmods.py` |
 | Superstar Ice Hockey | SPS 0088 | 5 | `mksuperstar.py` |
 | Sword of Aragon | SPS 2277 | 2 | `mkssi.py` |
+| Table Tennis Simulation | SPS 1912 | 1 | `mkdiskmods.py` |
 | Tass Times in Tonetown | SPS 0390 | 3 | `mktasstimes.py` |
 | Tee Off! | SPS 1710 | 1 | `mkteeoff.py` |
 | Tennis Cup | SPS 1638 | 17 | `mkloriciel.py` |
@@ -130,6 +168,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Test Drive | SPS 0089; same music in SPS 2094 | 5 | `mktestdrive.py` |
 | The Adventures of Willy Beamish | SPS 1814 | 110 | `mkdynamix.py` |
 | The Colonel's Bequest | SPS 0796 | 50 | `mksci0.py` |
+| The Cool Croc Twins | SPS 0920 | 10 | `mkamos.py` |
 | The Deep | SPS 1218 | 1 | `mkmusicmachine.py` |
 | The Fool's Errand | SPS 1025 | 2 | `mkwff.py` |
 | The Games: Winter Edition | SPS 2892, 2893 | 31 | `mkwinter.py` |
@@ -143,6 +182,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | The Twilight Zone | US (SPS 1486) | 1 | `mksonix.py` |
 | Theme Park | SPS 0153 (AGA) | 21 | `mkthemepark.py` |
 | Thunder Burner | SPS 2412 | 2 | `mkloriciel.py` |
+| Time | SPS 1697, 2644 | 1 | `mkdiskmods.py` |
 | Time Race | SPS 2420 | 16 | `mktimerace.py` |
 | Times of Lore | SPS 2777 | 11 | `mktimesoflore.py` |
 | Tracers | SPS 2990 | 15 | `mktracers.py` |
@@ -155,6 +195,8 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Ultima IV: Quest of the Avatar | US (SPS 1390) | 26 | `mkultima4.py` |
 | UMS II - Nations at War | SPS 2137 | 3 | `mkums2.py` |
 | Vigilante | SPS 1188 | 1 | `mkmusicmachine.py` |
+| War Machine | SPS 2074, 2075 | 1 | `mkdiskmods.py` |
+| Wargame Construction Set | SPS 1464 | 1 | `mkdiskmods.py` |
 | Waxworks | SPS 1229, 2274, 2394 | 27 | `mkwaxworks.py` |
 | Wayne Gretzky Hockey II | SPS 1317 | 1 | `mkgretzky.py` |
 | Welltris | SPS 1622 | 8 | `mkwelltris.py` |
@@ -162,6 +204,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Windwalker | SPS 1391 | 6 | `mkslb.py` |
 | Wolfpack | SPS 0255 | 3 | `mkwolfpack.py` |
 | Wonderland | SPS 0277 | 6 | `mkmagnetic.py` |
+| World Cup - All Time Greats | SPS 2620 | 1 | `mkdiskmods.py` |
 | Wrangler | SPS 2980 | 2 | `mkwrangler.py` |
 
 ## Usage
@@ -1295,7 +1338,7 @@ uade123 "rips/Prince of Persia.cus"
 - The player sets its timer anew for each note, so the tempo depends a little on the speed of
   the processor. In UADE the songs are about 1 % slower than written, and short ones up to 2 %.
 
-### Trackers: DarkSpyre, Snapperazzi and seven others
+### Trackers: DarkSpyre, Snapperazzi and eight others
 
 ```sh
 python3 src/mktrackmods.py "DarkSpyre.zip" rips/DarkSpyre.mod
@@ -1303,12 +1346,44 @@ uade123 rips/DarkSpyre.mod
 ```
 
 - The source is the SPS zip of DarkSpyre, Eishockey Manager, Euro Soccer, European Soccer
-  Challenge, Helicopter Mission, Hopp oder Top, Snapperazzi, Star Trash or Trained Assassin.
+  Challenge, Gulp!, Helicopter Mission, Hopp oder Top, Snapperazzi, Star Trash or Trained
+  Assassin.
 - The output is a tracker module as the game has it, or a folder with one for each song. Star
   Trash's and Trained Assassin's are from Soundtracker, with 15 instruments.
 - Five of the games have disks with tracks in a format of their own, which the script reads.
 - Euro Soccer's disk also names tunes for a match won and lost, which the script doesn't find.
   Hopp oder Top's effects, also a module, are left out.
+
+### AMOS: The Cool Croc Twins, Spelling Fair and three others
+
+```sh
+python3 src/mkamos.py "The Cool Croc Twins.zip" "rips/The Cool Croc Twins.cus"
+uade123 "rips/The Cool Croc Twins.cus"
+```
+
+- The source is the SPS zip of Amiga Cricket, The Cool Croc Twins, Fun School Special -
+  Spelling Fair, Matrix or Das Punica Computerspiel. They are written in AMOS, a BASIC.
+- The output is one module with AMOS's own player, from the game, and the songs as they are.
+  UADE plays such files without the module, but ignores the volumes that AMOS sets, takes
+  files with one song only, and stays silent with some.
+- Matrix and Das Punica Computerspiel play their music at a lower volume, and so do their
+  modules. The fades that programs add are left out.
+- Songs named in the game have that name, and those of Spelling Fair that of their file.
+
+### Trackers: Der Reeder, Super Sport Challenge, Dominium and 34 others
+
+```sh
+python3 src/mkdiskmods.py "Der Reeder.zip" "rips/Der Reeder"
+uade123 "rips/Der Reeder/title.mod"
+```
+
+- The source is the SPS zip of a game that the list above gives `mkdiskmods.py` for.
+- The modules lie unpacked on the disks, as files or inside a program, and are copied as
+  they are. They are from ProTracker, Soundtracker and OctaMED.
+- Each is known by its checksum, as some games have different files by the same name.
+- Modules that Modland has under the same title are left out, and so are the seven of Der
+  Reeder that are only sound effects.
+- Khalaan's last sample is 400 bytes short on the disk, and is filled up with silence.
 
 ### Sound Images: Aliex, Orbital Destroyer
 
