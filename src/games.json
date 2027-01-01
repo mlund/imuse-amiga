@@ -3420,5 +3420,81 @@
       "packing": null,
       "addresses": "Addresses count from 0, with the program's hunks laid end to end"
     }
+  },
+  "blueangels": {
+    "title": "Blue Angels: Formation Flight Simulation",
+    "author": null,
+    "year": 1989,
+    "developer": "Artech",
+    "publisher": "Accolade",
+    "platform": "Amiga",
+    "format": "MIDI file with samples, as a DeliTracker custom module",
+    "sps": [
+      "1467"
+    ],
+    "notes": [
+      "The game stops its scores 256 bytes early, by mistake. Songs 1 and 2 do so too; 3 and 4 are the same tunes in full.",
+      "The program never asks for the bolero, which is the one from Power Boat USA. Names are from the scores."
+    ],
+    "rip": {
+      "method": "The game's own player and songs, in a module",
+      "files": [
+        "ba",
+        "ba.dat"
+      ],
+      "packing": null,
+      "addresses": "Addresses count from 0, with the program's hunks laid end to end"
+    }
+  },
+  "powerboat": {
+    "title": "Power Boat USA: Offshore Superboat Racing",
+    "author": null,
+    "year": 1990,
+    "developer": "Artech",
+    "publisher": "Accolade",
+    "platform": "Amiga",
+    "format": "MIDI file with samples, as a DeliTracker custom module",
+    "sps": [
+      "1852"
+    ],
+    "notes": [
+      "The game stops its score 256 bytes early, by mistake. Song 1 does so too; song 2 is the same tune in full.",
+      "The name is from the score. Blue Angels has the same tune."
+    ],
+    "rip": {
+      "method": "The game's own player and songs, in a module",
+      "files": [
+        "pbopen",
+        "powerboat.dat"
+      ],
+      "packing": null,
+      "addresses": "Addresses count from 0, with the program's hunks laid end to end"
+    }
+  },
+  "dasboot": {
+    "title": "Das Boot: German U-Boat Simulation",
+    "author": "Paul Butler",
+    "author_source": "The credits in the game: \"SOUND/MUSIC BY: PAUL BUTLER\"",
+    "year": 1991,
+    "developer": "Artech",
+    "publisher": "Three-Sixty",
+    "platform": "Amiga",
+    "format": "MIDI file with samples, as a DeliTracker custom module",
+    "sps": [
+      "1996"
+    ],
+    "notes": [
+      "The name is from the score."
+    ],
+    "rip": {
+      "method": "The game's own player and songs, in a module",
+      "files": [
+        "sub",
+        "dasboot-1.dat",
+        "dasboot-2.dat"
+      ],
+      "packing": null,
+      "addresses": "Addresses count from 0, with the program's hunks laid end to end"
+    }
   }
 }

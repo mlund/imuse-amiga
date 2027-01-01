@@ -12,6 +12,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Altered Destiny | SPS 0237 | 30 | `mkmanley.py` |
 | AutoDuel | SPS 0916 | 6 | `mkslb.py` |
 | Bill Elliott's NASCAR Challenge | SPS 1676 | 5 | `mknascar.py` |
+| Blue Angels | SPS 1467 | 4 | `mkartech.py` |
 | Breach 2 | SPS 1195 | 3 | `mkomnitrend.py` |
 | Buck Rogers: Countdown to Doomsday | English (SPS 1994), German (SPS 0445) | 7 | `mkssi.py` |
 | BuilderLand | SPS 1923 | 5 | `mkloriciel.py` |
@@ -32,6 +33,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Creature | SPS 0846 | 1 | `mkactionware.py` |
 | Crown | SPS 1090 | 6 | `mkprotracker.py` |
 | Curse of the Azure Bonds | SPS 0982 | 3 | `mkslb.py` |
+| Das Boot | SPS 1996 | 1 | `mkartech.py` |
 | Death Knights of Krynn | English (SPS 0987) | 7 | `mkssi.py` |
 | Deluxe Strip Poker | SPS 1022 | 1 | `mkcds.py` |
 | Demon's Winter | US (SPS 1995) | 1 | `mkdemonswinter.py` |
@@ -80,6 +82,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Phantom Fighter | SPS 2995 | 1 | `mkmusicmachine.py` |
 | Police Quest II | SPS 1849 | 29 | `mksci0.py` |
 | Police Quest III | US (SPS 1341) | 57 | `mksci.py` |
+| Power Boat USA | SPS 1852 | 2 | `mkartech.py` |
 | Quadrel | SPS 0380, 2407 | 1 | `mkloriciel.py` |
 | Quest for Glory II | SPS 1868 | 65 | `mksci.py` |
 | Recognize Me | SPS 1916 | 1 | `mkinfogrames.py` |
@@ -1054,6 +1057,22 @@ uade123 "rips/Bill Elliott's NASCAR Challenge.cus"
 - The output is one module with the game's own music code, without effects. The code is
   a relative of what 4D Sports Boxing has.
 - The menu, pit and winning songs loop in the game; here each plays once.
+
+### Artech: Blue Angels, Das Boot, Power Boat USA
+
+```sh
+python3 src/mkartech.py "Das Boot.zip" "rips/Das Boot.cus"
+uade123 "rips/Das Boot.cus"
+```
+
+- The source is the SPS zip.
+- The output is a custom module, played by the game's own code. The songs are MIDI files with
+  samples; the games ignore the tempo in them.
+- Blue Angels and Power Boat USA get the length of a score wrong and stop 256 bytes early. Those
+  songs are there again in full, after the game's own.
+- Blue Angels never plays its second song, a bolero that Power Boat USA has too.
+- In the bolero, some notes that take over a busy channel do not start afresh: the player gives
+  the sound chip too little time to let go of the old note. Das Boot waits longer.
 
 ### Sound Images: Aliex, Orbital Destroyer
 
