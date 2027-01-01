@@ -65,7 +65,7 @@ from custom import (
 )
 from gameinfo import write_info
 
-FILES = ("prog", "amigasnd.drv", "9.pat", "resource.map")
+PROGRAM, DRIVER, MAP = "prog", "amigasnd.drv", "resource.map"
 
 
 class Driver(NamedTuple):
@@ -74,11 +74,24 @@ class Driver(NamedTuple):
     memory: int  # where it asks for its buffers
     claim: int  # and where for the channels
     servers: tuple[int, int, int, int]
+    call: int = 0x2E0
+    buffers_size: int = 0x700
 
 
 NEW_DRIVER = Driver(0x14FE, 0x1572, (0x1C90, 0x1CE4, 0x1D3C, 0x1D94))
 OLD_DRIVER = Driver(0x14FE, 0x1572, (0x1C7C, 0x1CD0, 0x1D28, 0x1D80))
 OLDEST_DRIVER = Driver(0x14FC, 0x1570, (0x1C56, 0x1CAA, 0x1D02, 0x1D5A))
+FIRST_DRIVER = Driver(0x2D16, 0x2D92, (0x2604, 0x265C, 0x26B4, 0x270C), 0, 0x200)
+
+
+class Playing(NamedTuple):
+    """The interpreter's description of a playing song."""
+
+    volume: int = 0x15E
+    signal: int = 0x158
+
+
+OLD_PLAYING = Playing(0x13F, 0x13A)
 
 
 class Game(NamedTuple):
@@ -86,7 +99,7 @@ class Game(NamedTuple):
     title: str
     year: int
     author: str
-    contents: int  # CRC of FILES
+    contents: int  # CRC of the files it needs
     sound_code: int  # where that is in the interpreter
     variables: int  # and where its variables are
     a4_after: int  # the distance from those to where register a4 points
@@ -94,6 +107,13 @@ class Game(NamedTuple):
     songs: tuple[int, ...]  # without recordings and short signals
     sound_code_size: int = 0x22BE
     tick: int = 0x1792  # from its start
+    bank: str = "9.pat"  # the instruments
+    place_bits: int = 28  # in the resource map, below the number of the volume
+    playing: Playing = Playing()
+
+    @property
+    def files(self) -> tuple[str, str, str, str]:
+        return PROGRAM, DRIVER, self.bank, MAP
 
 
 GAMES = (
@@ -677,12 +697,163 @@ GAMES = (
             1,
         ),
     ),
+    Game(
+        key="questforglory2",
+        title="Quest for Glory II",
+        year=1991,
+        author="Mark Seibert & Chris Braymen (composers)",
+        contents=0x500ECDEE,
+        sound_code=0x15048,
+        variables=0x21832,
+        a4_after=0x7568,
+        driver=FIRST_DRIVER,
+        songs=(
+            50,
+            52,
+            53,
+            54,
+            55,
+            100,
+            106,
+            109,
+            112,
+            130,
+            171,
+            180,
+            200,
+            210,
+            211,
+            215,
+            220,
+            250,
+            260,
+            290,
+            293,
+            305,
+            340,
+            361,
+            380,
+            397,
+            410,
+            420,
+            430,
+            431,
+            470,
+            480,
+            500,
+            520,
+            530,
+            550,
+            560,
+            570,
+            580,
+            600,
+            620,
+            640,
+            642,
+            643,
+            645,
+            660,
+            661,
+            750,
+            756,
+            757,
+            770,
+            790,
+            792,
+            795,
+            800,
+            802,
+            803,
+            820,
+            821,
+            830,
+            831,
+            832,
+            865,
+            10,
+            11,
+        ),
+        sound_code_size=0x2066,
+        tick=0x156C,
+        bank="patch.005",
+        place_bits=26,
+        playing=OLD_PLAYING,
+    ),
+    Game(
+        key="kingsquest1",
+        title="King's Quest I",
+        year=1991,
+        author="Ken Allen (composer)",
+        contents=0xCC648672,
+        sound_code=0x15336,
+        variables=0x21A22,
+        a4_after=0x7568,
+        driver=FIRST_DRIVER,
+        songs=(
+            1,
+            2,
+            3,
+            4,
+            6,
+            7,
+            8,
+            10,
+            11,
+            17,
+            28,
+            30,
+            31,
+            32,
+            34,
+            35,
+            36,
+            39,
+            40,
+            41,
+            42,
+            44,
+            45,
+            47,
+            48,
+            50,
+            52,
+            53,
+            54,
+            55,
+            57,
+            60,
+            61,
+            64,
+            66,
+            67,
+            68,
+            72,
+            73,
+            75,
+            81,
+            82,
+            84,
+            85,
+            88,
+            93,
+            94,
+            98,
+            101,
+            102,
+        ),
+        sound_code_size=0x2066,
+        tick=0x156C,
+        bank="patch.005",
+        place_bits=26,
+        playing=OLD_PLAYING,
+    ),
 )
 
 MAP_ENTRY = struct.Struct("<HI")  # type and number, volume and place
 PACKED = struct.Struct("<4H")  # a resource: type and number, sizes, method
 SOUND_TYPE, MAP_END = 4 << 11, 0xFFFF
-PLACE_BITS, STORED, LZW = 28, 0, 2
+STORED, LZW = 0, 2
 CLEAR, END, FIRST_FREE = 0x100, 0x101, 0x102
 LONGEST_CODE = 12
 
@@ -691,16 +862,13 @@ VARIABLES_SIZE = 0x1F8
 
 # In the driver, and what replaces its requests to the system: the memory for its
 # buffers, and a way around the claiming of the channels.
-CALL, BUFFERS_SIZE = 0x2E0, 0x700
 SKIP_CLAIM = (0x6000, 0x0134)
 
-# The interpreter's description of a playing song
-PLAYING_SIZE, HANDLE, VOLUME, SIGNAL = 0x168, 8, 0x15E, 0x158
-ENDED = 0xFF
+PLAYING_SIZE, HANDLE, ENDED = 0x168, 8, 0xFF
 
 # The interpreter replaces the start of a song by a table of where its voices are.
 REPLACED = 36
-# It counts sixtieths of a second. Only on a PAL Amiga it skips every sixth 50th.
+# It counts sixtieths of a second. On a PAL Amiga it is slower.
 TIMER = 709379 // 60 - 1
 
 # What the interpreter's sound code can be asked
@@ -713,25 +881,24 @@ def read_game(source: Path) -> tuple[Game, dict[str, bytes], dict[int, bytes]]:
     for disk in read_disks(source):
         for name, data in adf_tree(disk):
             disk_files.setdefault(name.rpartition("/")[2], data)
-    if any(name not in disk_files for name in FILES):
-        raise GameError("not a supported game")
-    files = {name: disk_files[name] for name in FILES}
-    sums = zlib.crc32(b"".join(files.values()))
     for game in GAMES:
-        if sums == game.contents:
-            return game, files, read_sounds(disk_files, game.songs)
-    raise GameError("not a supported release")
+        files = {name: disk_files.get(name, b"") for name in game.files}
+        if zlib.crc32(b"".join(files.values())) == game.contents:
+            return game, files, read_sounds(disk_files, game.songs, game.place_bits)
+    raise GameError("not a supported game or release")
 
 
-def read_sounds(files: dict[str, bytes], numbers: Iterable[int]) -> dict[int, bytes]:
+def read_sounds(
+    files: dict[str, bytes], numbers: Iterable[int], place_bits: int = 28
+) -> dict[int, bytes]:
     sounds = {}
-    for key, place in MAP_ENTRY.iter_unpack(files["resource.map"]):
+    for key, place in MAP_ENTRY.iter_unpack(files[MAP]):
         if key == MAP_END:
             break
         if (number := key - SOUND_TYPE) not in numbers or number in sounds:
             continue
-        volume = files[f"resource.{place >> PLACE_BITS:03}"]
-        at = place % (1 << PLACE_BITS)
+        volume = files[f"resource.{place >> place_bits:03}"]
+        at = place % (1 << place_bits)
         _, packed, size, method = PACKED.unpack_from(volume, at)
         data = volume[at + PACKED.size :][: packed - 4]
         if method not in (STORED, LZW):
@@ -776,7 +943,7 @@ def build_module(
     add_texts(asm, "Sierra SCI", game.title, game.author)
     _add_functions(asm, game, sounds)
 
-    program, pointers = load_executable(files["prog"], 0)
+    program, pointers = load_executable(files[PROGRAM], 0)
     code = range(game.sound_code, game.sound_code + game.sound_code_size)
     variables = range(game.variables, game.variables + VARIABLES_SIZE)
     if any(at in code or at in variables for at in pointers):
@@ -789,13 +956,14 @@ def build_module(
     _add_state(
         asm,
         game.driver,
-        files["amigasnd.drv"],
+        game.playing,
+        files[DRIVER],
         program[variables.start : variables.stop],
     )
 
     asm.align(4)
     asm.label("bank")
-    asm.blob(files["9.pat"][2:])
+    asm.blob(files[game.bank][2:])
     for number, sound in sounds.items():
         asm.align(4)
         asm.label(f"start {number}")
@@ -805,22 +973,24 @@ def build_module(
     return asm.executable(CHIP_MEMORY)
 
 
-def _add_state(asm: Assembler, places: Driver, driver: bytes, variables: bytes) -> None:
+def _add_state(
+    asm: Assembler, places: Driver, song: Playing, driver: bytes, variables: bytes
+) -> None:
     """Add all that changes while playing, and a copy of how it is before.
 
     The driver keeps its variables among its code, so that is part of it.
     """
     image, pointers = load_executable(driver, 0)
     pointers = {at: f"driver {to}" for at, to in pointers.items()}
-    labels = {to: f"driver {to}" for to in (0, CALL, *places.servers)}
+    labels = {to: f"driver {to}" for to in (0, places.call, *places.servers)}
     labels |= {int(name.split()[1]): name for name in pointers.values()}
     size = len(image)
     image += variables
     labels[size] = "variables"
     playing = (len(image) + 3) // 4 * 4
     image += bytes(playing - len(image) + PLAYING_SIZE)
-    labels |= {playing: "playing", playing + SIGNAL: "signal"}
-    image[playing + VOLUME] = 127
+    labels |= {playing: "playing", playing + song.signal: "signal"}
+    image[playing + song.volume] = 127
     pointers[playing + HANDLE] = "handle"
 
     for at, words in (
@@ -852,7 +1022,7 @@ def _add_state(asm: Assembler, places: Driver, driver: bytes, variables: bytes) 
     asm.label("handle")
     asm.words(0, 0)
     asm.label("buffers")
-    asm.blob(bytes(BUFFERS_SIZE))
+    asm.blob(bytes(places.buffers_size))
 
 
 def _add_functions(asm: Assembler, game: Game, sounds: Iterable[int]) -> None:
@@ -868,7 +1038,7 @@ def _add_functions(asm: Assembler, game: Game, sounds: Iterable[int]) -> None:
     asm.words(JSR, "find variables")
     for _ in range(3):  # for three answers nobody reads
         asm.words(0x4879, "answers")
-    asm.words(0x4879, f"driver {CALL}")
+    asm.words(0x4879, f"driver {game.driver.call}")
     _add_request(asm, SET_DRIVER, 18)
     asm.words(0x4879, "bank")
     _add_request(asm, SET_BANK, 6)

@@ -3240,5 +3240,66 @@
       ],
       "packing": "LZW and Huffman codes for the songs"
     }
+  },
+  "questforglory2": {
+    "title": "Quest for Glory II: Trial by Fire",
+    "composer": [
+      "Mark Seibert",
+      "Chris Braymen"
+    ],
+    "composer_source": "credits in the game",
+    "author": null,
+    "year": 1991,
+    "developer": "Sierra On-Line",
+    "publisher": "Sierra On-Line",
+    "platform": "Amiga",
+    "format": "Sierra SCI, as a DeliTracker custom module",
+    "sps": [
+      "1868"
+    ],
+    "notes": [
+      "The numbers are those of the game's sound resources.",
+      "Without recordings, short effects and background noises."
+    ],
+    "rip": {
+      "method": "The songs, the instruments, the game's own sound driver and the part of its interpreter that reads songs",
+      "files": [
+        "65 sounds in the resource files",
+        "patch.005 (instruments)",
+        "amigasnd.drv",
+        "prog"
+      ],
+      "packing": "LZW"
+    }
+  },
+  "kingsquest1": {
+    "title": "King's Quest I: Quest for the Crown (remake)",
+    "composer": [
+      "Ken Allen"
+    ],
+    "composer_source": "credits in the game",
+    "author": null,
+    "year": 1991,
+    "developer": "Sierra On-Line",
+    "publisher": "Sierra On-Line",
+    "platform": "Amiga",
+    "format": "Sierra SCI, as a DeliTracker custom module",
+    "sps": [
+      "1436"
+    ],
+    "notes": [
+      "The numbers are those of the game's sound resources.",
+      "Without recordings, short effects and background noises."
+    ],
+    "rip": {
+      "method": "The songs, the instruments, the game's own sound driver and the part of its interpreter that reads songs",
+      "files": [
+        "50 sounds in the resource files",
+        "patch.005 (instruments)",
+        "amigasnd.drv",
+        "prog"
+      ],
+      "packing": "LZW"
+    }
   }
 }

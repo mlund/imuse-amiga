@@ -56,6 +56,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Jack Nicklaus' Unlimited Golf & Course Design | US (SPS 2007) | 1 | `mkgolf.py` |
 | Jonathan: The Next Artventure | SPS 0515 | 43 | `mkoctamed.py` |
 | K240 | SPS 1565 | 2 | `mkprotracker.py` |
+| King's Quest I (remake) | SPS 1436 | 50 | `mksci.py` |
 | King's Quest V | SPS 0348 | 123 | `mksci.py` |
 | Leisure Suit Larry 2 | SPS 0193 | 19 | `mksci0.py` |
 | Leisure Suit Larry 3 | SPS 0690 | 59 | `mksci0.py` |
@@ -77,6 +78,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Police Quest II | SPS 1849 | 29 | `mksci0.py` |
 | Police Quest III | US (SPS 1341) | 57 | `mksci.py` |
 | Quadrel | SPS 0380, 2407 | 1 | `mkloriciel.py` |
+| Quest for Glory II | SPS 1868 | 65 | `mksci.py` |
 | Recognize Me | SPS 1916 | 1 | `mkinfogrames.py` |
 | Red Baron | English (SPS 1595), German (SPS 2068) | 9 | `mkdynamix.py` |
 | Renegade | SPS 1966 | 1 | `mkrenegade.py` |
@@ -579,7 +581,7 @@ uade123 rips/Waxworks/theme.mod
 - The game plays three channels and keeps the fourth for effects. Only the title song has
   notes there.
 
-### Sierra: Space Quest I and IV, King's Quest V, Police Quest III, Larry 5, Longbow, Dr. Brain and Hoyle 3
+### Sierra: Space Quest I and IV, King's Quest I and V, Quest for Glory II, Police Quest III, Larry 5, Longbow, Dr. Brain and Hoyle 3
 
 ```sh
 python3 src/mksci.py "Space Quest IV.zip" "rips/Space Quest IV.cus"
@@ -588,13 +590,16 @@ uade123 "rips/Space Quest IV.cus"
 ```
 
 - The source is the SPS zip. The script knows each game by its files, so the command is the
-  same for all eight.
+  same for all ten.
 - The output is a custom module, played by the game's own code: its sound driver, and the
   part of Sierra's interpreter that reads songs. Later Sierra adventures share both.
 - The songs have the numbers of the game's sound resources. Recordings, short signals and
   background noises are left out.
 - The game counts 60 steps a second, and so does the module. On a PAL Amiga the game is
-  slower, at 42, as it skips every sixth frame there.
+  slower, at 42, as it skips every sixth frame there. *King's Quest I* and *Quest for
+  Glory II* don't skip, so they run at 50.
+- Those two are older, with the instruments in `patch.005`. This *King's Quest I* is the
+  remake; the original's music is in another format, and archived.
 - In the game, the driver may interrupt such a step in its middle, and then a note that
   just ended can sound on. That depends on chance, so the module doesn't let it happen.
 
