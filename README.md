@@ -38,6 +38,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Rise of the Dragon | English (SPS 1793), German (SPS 2938) | 59 | `mkdragon.py` |
 | SimLife | SPS 0576, 0889, 2379, 2380, 2585, 2587 | 8 | `mkoctamed.py` |
 | Solitaire's Journey | SPS 1975 | 6 | `mkoctamed.py` |
+| Space Ranger | SPS 0763 | 3 | `mkspaceranger.py` |
 | Spider-Man and Captain America in Dr. Doom's Revenge! | US (SPS 1496) | 2 | `mksonix.py` |
 | Spot: The Computer Game | SPS 1558 | 31 | `mksonix.py` |
 | The Games: Winter Edition | SPS 2892, 2893 | 31 | `mkwinter.py` |
@@ -338,6 +339,20 @@ uade123 rips/EbonStar.cus
   and does the same.
 - The random numbers start from a fixed seed, so the music is the same on every play. The
   song ends after eight parts, in which all ten tracks are heard.
+- It plays at the speed of an NTSC Amiga.
+
+### Space Ranger
+
+```sh
+python3 src/mkspaceranger.py "Space Ranger.zip" "rips/Space Ranger.cus"
+uade123 "rips/Space Ranger.cus"
+```
+
+- The source is the SPS zip.
+- The output is a custom module, played by the game's own code. The songs are Sonix scores,
+  but the game sets the tempo itself, and plays the notes left and right in turn.
+- Each song is a single line for bass guitar. The disk also has a trumpet and a vibraphone,
+  which no song uses.
 - It plays at the speed of an NTSC Amiga.
 
 ### Sound Images: Aliex, Orbital Destroyer

@@ -1186,5 +1186,31 @@
       "packing": null,
       "addresses": "Addresses count from 0, with the program's hunks laid end to end"
     }
+  },
+  "spaceranger": {
+    "title": "Space Ranger",
+    "author": "David Schroeder",
+    "author_source": "https://www.lemonamiga.com/game/space-ranger",
+    "year": 1987,
+    "developer": "Synergistic Software",
+    "publisher": "Mastertronic",
+    "platform": "Amiga",
+    "format": "IFF SMUS, as a DeliTracker custom module",
+    "sps": [
+      "0763"
+    ],
+    "notes": [
+      "The songs repeat every three levels. The names are from the songs' own; level 2 has no other."
+    ],
+    "rip": {
+      "method": "The game's own player and songs, in a module",
+      "files": [
+        "spaceranger",
+        "elecbass",
+        "level0-2.smus"
+      ],
+      "packing": null,
+      "addresses": "Addresses count from 0, with the program's hunks laid end to end"
+    }
   }
 }
