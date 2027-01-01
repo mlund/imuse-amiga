@@ -172,6 +172,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | The Deep | SPS 1218 | 1 | `mkmusicmachine.py` |
 | The Fool's Errand | SPS 1025 | 2 | `mkwff.py` |
 | The Games: Winter Edition | SPS 2892, 2893 | 31 | `mkwinter.py` |
+| The Kristal | SPS 0024, 1194 | 1 | `mkkristal.py` |
 | The Light Corridor | SPS 0526 | 1 | `mkinfogrames.py` |
 | The Magician | SPS 2417 | 2 | `mkloriciel.py` |
 | The Munsters | SPS 1265 | 1 | `mkmunsters.py` |
@@ -1384,6 +1385,18 @@ uade123 "rips/Der Reeder/title.mod"
 - Modules that Modland has under the same title are left out, and so are the seven of Der
   Reeder that are only sound effects.
 - Khalaan's last sample is 400 bytes short on the disk, and is filled up with silence.
+
+### The Kristal
+
+```sh
+python3 src/mkkristal.py "The Kristal.zip" "rips/The Kristal.cus"
+uade123 "rips/The Kristal.cus"
+```
+
+- The title tune, by Giulio Zicchi, with the game's own player.
+- The third voice is shorter than the others, so it takes three rounds (154 seconds) until
+  the song starts over as a whole. The module ends there.
+- The US release has the same song, but plays it faster on an American Amiga.
 
 ### Sound Images: Aliex, Orbital Destroyer
 

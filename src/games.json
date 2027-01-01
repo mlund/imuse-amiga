@@ -5148,5 +5148,29 @@
       ],
       "packing": null
     }
+  },
+  "kristal": {
+    "title": "The Kristal",
+    "author": "Giulio Zicchi",
+    "author_source": "Credits on the Amiga disk: \"Game music by\"",
+    "year": 1989,
+    "developer": null,
+    "publisher": "Addictive",
+    "platform": "Amiga",
+    "format": "The game's own player, with IFF samples",
+    "sps": [
+      "0024",
+      "1194"
+    ],
+    "notes": [
+      "The only tune on the disks. The four recordings there are played one by one, without notes."
+    ],
+    "rip": {
+      "method": "The game's own player and its song, in a custom module",
+      "files": [
+        "tracks of disk 1"
+      ],
+      "packing": null
+    }
   }
 }
