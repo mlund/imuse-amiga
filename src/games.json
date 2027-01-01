@@ -3551,5 +3551,110 @@
       "packing": null,
       "addresses": "Addresses count from the start of the loaded program"
     }
+  },
+  "foolserrand": {
+    "title": "The Fool's Errand",
+    "author": null,
+    "year": 1990,
+    "developer": "Cliff Johnson; Amiga version by Synergistic Software and Manley & Associates",
+    "publisher": "Miles Computing",
+    "platform": "Amiga",
+    "format": "Synergistic .wff, as a DeliTracker custom module",
+    "sps": [
+      "1025"
+    ],
+    "notes": [
+      "The names are those of the files. The long title is played in the finale and the short one in the prologue.",
+      "Both are the same tune. The short one is its first half, a little faster and with its own ending."
+    ],
+    "rip": {
+      "method": "The songs' notes, worked out by the rules of the game's own player, and the game's sounds",
+      "files": [
+        "2 wff files",
+        "2 instruments"
+      ],
+      "packing": null
+    }
+  },
+  "tracers": {
+    "title": "Tracers",
+    "author": null,
+    "year": 1988,
+    "developer": "Hackercorp",
+    "publisher": "MicroIllusions",
+    "platform": "Amiga",
+    "format": "The game's own drum patterns, as a DeliTracker custom module",
+    "sps": [
+      "2990"
+    ],
+    "notes": [
+      "The game names nobody for its music. Its makers are Peter da Silva and Karl Lehenbauer.",
+      "The songs are drums only, and the titles are the game's. One of its sixteen, EDEN (no drums), is silence and left out.",
+      "The tempo is that of the level where the game starts, on a European Amiga. It rises with the level.",
+      "The year is from the SPS name; the game says \"COPYRIGHT 1987\"."
+    ],
+    "rip": {
+      "method": "Notes worked out from the patterns by the rules of the system's audio device",
+      "files": [
+        "tracers",
+        "tracers.8svx.cat"
+      ],
+      "packing": null,
+      "addresses": "Addresses count from 0, with the program's hunks laid end to end"
+    }
+  },
+  "trivial": {
+    "title": "Trivial Pursuit",
+    "author": null,
+    "year": 1986,
+    "developer": "Oxford Digital Enterprises",
+    "publisher": "Domark",
+    "platform": "Amiga",
+    "format": "The game's own scores and player, as a DeliTracker custom module",
+    "sps": [
+      "0595",
+      "2147"
+    ],
+    "notes": [
+      "The German and the French release have different questions, so each has tunes that the other lacks.",
+      "The edition in The Language Laboratory (SPS 1841) has the same questions and tunes as the German one.",
+      "Songs are named after the question that they belong to, with its answer.",
+      "Some questions play a tune backwards, and forwards once they are answered. Both are here.",
+      "In the French release, one tune uses an instrument that isn't there. What one hears then depends on the machine, and in UADE it is silent. The last song has the instrument from Trivial Pursuit - A New Beginning."
+    ],
+    "rip": {
+      "method": "The game's own player and scores, in a module",
+      "files": [
+        "(a program whose name is a space)",
+        "block.1-8"
+      ],
+      "packing": null,
+      "addresses": "Addresses count from the start of the program, which is loaded at 0x400"
+    }
+  },
+  "trivial2": {
+    "title": "Trivial Pursuit - A New Beginning",
+    "author": null,
+    "year": 1988,
+    "developer": "Oxford Digital Enterprises",
+    "publisher": "Domark",
+    "platform": "Amiga",
+    "format": "The game's own scores and player, as a DeliTracker custom module",
+    "sps": [
+      "1785"
+    ],
+    "notes": [
+      "The German release (SPS 0091) has 61 of these 111 tunes and no others.",
+      "Songs are named after the question that they belong to, with its answer."
+    ],
+    "rip": {
+      "method": "The game's own player and scores, in a module",
+      "files": [
+        "g2",
+        "block.a-p"
+      ],
+      "packing": null,
+      "addresses": "Addresses count from the start of the loaded program"
+    }
   }
 }

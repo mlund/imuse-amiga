@@ -25,12 +25,13 @@
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
-"""Rip The Third Courier and Conan: The Cimmerian (Synergistic Software) for UADE.
+"""Rip games with Synergistic Software's .wff scores for UADE.
 
 usage: mkwff.py SOURCE OUTFILE    (Python 3.10 or newer)
 
-SOURCE is the SPS zip (0593 or 2657). OUTFILE is a DeliTracker custom module. By
-convention its name ends in .cus.
+SOURCE is the SPS zip of The Third Courier (0593), Conan: The Cimmerian (2657) or The
+Fool's Errand (1025). OUTFILE is a DeliTracker custom module. By convention its name
+ends in .cus.
 
 The player is part of the program, which needs the system. So this script works out the
 notes by its rules, and the module has a small player for those.
@@ -90,6 +91,13 @@ CONAN = Game(
     0xAB9149C1,
     8,
     tuple(CONAN_SONGS.split()),
+)
+FOOL = Game(
+    "foolserrand",
+    Credits("The Fool's Errand", "The Fool's Errand", "unknown", 1990),
+    0xA8298D4B,
+    11,
+    ("Title", "ShortTitle"),
 )
 
 
@@ -234,8 +242,14 @@ class Performance:
     def _start(self, channel: int, voice: Voice, event: Event) -> None:
         voice.octave = event.octave
         now = voice.instrument[min(event.octave, len(voice.instrument) - 1)]
-        voice.loop_in = min(event.value, _attack_frames(now, event.pitch))
         period = event.pitch // now.wave
+        if not now.attack_size:  # it starts in its loop, so nothing takes over
+            voice.loop_in, length = 0, now.loop_size // 2
+            self.step.starts[channel] = Start(
+                now.loop, length, now.loop, length, period, voice.volume
+            )
+            return
+        voice.loop_in = min(event.value, _attack_frames(now, event.pitch))
         attack, loop, size = now.attack, now.attack, now.attack_size
         if voice.loop_in < voice.left:
             after = self._find_loop(voice)
@@ -268,7 +282,7 @@ def read_files(source: Path) -> tuple[Game, dict[str, bytes]]:
     files: dict[str, bytes] = {}
     for disk in read_disks(source):
         files = dict(adf_tree(disk)) | files
-    for game in (COURIER, CONAN):
+    for game in (COURIER, CONAN, FOOL):
         scores = [files.get(f"{song.lower()}.wff", b"") for song in game.songs]
         if zlib.crc32(b"".join(scores)) == game.contents:
             return game, files

@@ -110,6 +110,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | The Adventures of Willy Beamish | SPS 1814 | 110 | `mkdynamix.py` |
 | The Colonel's Bequest | SPS 0796 | 50 | `mksci0.py` |
 | The Deep | SPS 1218 | 1 | `mkmusicmachine.py` |
+| The Fool's Errand | SPS 1025 | 2 | `mkwff.py` |
 | The Games: Winter Edition | SPS 2892, 2893 | 31 | `mkwinter.py` |
 | The Light Corridor | SPS 0526 | 1 | `mkinfogrames.py` |
 | The Quest for the Time-Bird | SPS 0564, French (SPS 2343) | 9 | `mkinfogrames.py` |
@@ -120,7 +121,10 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Theme Park | SPS 0153 (AGA) | 21 | `mkthemepark.py` |
 | Time Race | SPS 2420 | 16 | `mktimerace.py` |
 | Times of Lore | SPS 2777 | 11 | `mktimesoflore.py` |
+| Tracers | SPS 2990 | 15 | `mktracers.py` |
 | Treasures of the Savage Frontier | SPS 0992 | 1 | `mkslb.py` |
+| Trivial Pursuit | German and French (SPS 0595, 2147) | 74, 67 | `mktrivial.py` |
+| Trivial Pursuit - A New Beginning | English (SPS 1785) | 111 | `mktrivial.py` |
 | TV Sports: Basketball | Mirrorsoft (SPS 2122) | 1 | `mkbasketball.py` |
 | Ultima III: Exodus | US (SPS 2800) | 10 | `mkultima4.py` |
 | Ultima IV: Quest of the Avatar | US (SPS 1390) | 26 | `mkultima4.py` |
@@ -548,7 +552,7 @@ uade123 "rips/UMS II.cus"
   Sheldon, which needs the system. So the script works out the notes by its rules.
 - As in the game, a sound without a loop starts over if its note is longer.
 
-### Synergistic: Conan and The Third Courier
+### Synergistic: Conan, The Third Courier and The Fool's Errand
 
 ```sh
 python3 src/mkwff.py "Conan.zip" "rips/Conan.cus"
@@ -564,6 +568,8 @@ uade123 "rips/Conan.cus"
   and add corrected versions of the songs it affects, after the others.
 - Most instruments of The Third Courier's short songs are not on its disks. The game plays
   a plain chip sound instead, and so do we.
+- The Fool's Errand has one tune in two lengths: the short one, for the prologue, is the
+  first half, a little faster and with its own ending.
 
 ### CDS: Centrefold Squares and Deluxe Strip Poker
 
@@ -1111,6 +1117,50 @@ uade123 "rips/Tee Off!.cus"
 - There is one tune. The game repeats it until you go on, and plays it in three places. The
   module ends where it repeats.
 - The other sounds are short effects. They are left out.
+
+### Tracers
+
+```sh
+python3 src/mktracers.py "Tracers.zip" rips/Tracers.cus
+uade123 rips/Tracers.cus
+```
+
+- The source is the SPS zip.
+- F3 picks one of 16 theme songs, all drum patterns. One is silence, for those who want no
+  drums, and is left out. SNAFU and CLICKETY CLAP are a single sound that repeats, and last
+  under three seconds here.
+- Up to eight sounds share four channels. The game leaves that to the system's audio device,
+  so the script follows the device's rules for which sound must give way.
+- The tempo rises with the level. Here it is that of the level where the game starts. The
+  sounds that the players cause by steering are not part of a song.
+
+### Trivial Pursuit, Trivial Pursuit - A New Beginning
+
+```sh
+python3 src/mktrivial.py "Trivial Pursuit (DE).zip" "rips/Trivial Pursuit (German).cus"
+python3 src/mktrivial.py "Trivial Pursuit (FR).zip" "rips/Trivial Pursuit (French).cus"
+python3 src/mktrivial.py "Trivial Pursuit - A New Beginning.zip" "rips/Trivial Pursuit - A New Beginning.cus"
+uade123 "rips/Trivial Pursuit - A New Beginning.cus"
+```
+
+- The source is the SPS zip: 0595 or 2147 for the first game, 1785 for the second. The
+  German release of the second game (0091) has nothing that 1785 lacks, and *The Language
+  Laboratory* (1841) has the same tunes as 0595.
+- Both games ask about music and play a short tune with the question. The tunes are stored
+  among the questions, which is why they are easy to miss. Song 1 is for the winner.
+- A song is named after its question, as the game doesn't say what it is called. The names
+  are in the `.json` file.
+- The score format is the same in both, but the first game's player writes to the sound chip
+  and the second's goes through the system. The module has the game's own player, and for the
+  second also what the system would have done.
+- The first game has fixed addresses for its variables. The script changes those
+  instructions, so that the player can run anywhere.
+- The first game plays some tunes backwards, and then forwards when the question is answered.
+  The module has both.
+- It also repeats a tune until the question is answered. Here each is played once.
+- One French tune, the American anthem, uses an instrument that the game lacks. It is silent
+  in UADE. The last song has the instrument from the second game, which is likely what was
+  meant.
 
 ### Sound Images: Aliex, Orbital Destroyer
 
