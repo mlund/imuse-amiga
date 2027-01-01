@@ -56,6 +56,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Time Race | SPS 2420 | 16 | `mktimerace.py` |
 | Times of Lore | SPS 2777 | 11 | `mktimesoflore.py` |
 | TV Sports: Basketball | Mirrorsoft (SPS 2122) | 1 | `mkbasketball.py` |
+| Welltris | SPS 1622 | 8 | `mkwelltris.py` |
 | Wrangler | SPS 2980 | 2 | `mkwrangler.py` |
 
 ## Usage
@@ -316,6 +317,20 @@ uade123 "rips/Tass Times in Tonetown.cus"
 - This game too computes its sounds once, here for ennio. The third song is troy with the
   sounds from its own file. Those are for one side each, so some of its chords lose notes.
 - It plays at the speed and pitch of a PAL Amiga.
+
+### Welltris
+
+```sh
+python3 src/mkwelltris.py "Welltris.zip" rips/Welltris.cus
+uade123 rips/Welltris.cus
+```
+
+- The source is the SPS zip.
+- The output is a custom module, played by the game's own sequencer. Its second program,
+  which plays the notes with `audio.device`, is replaced by a few lines for the chip.
+- The songs are title, setup, speed 1 to 5 and high scores. The game plays each once.
+- It plays at the speed and pitch of a PAL Amiga. The tempos in the songs are beats per
+  minute only on an NTSC one, where they play a fifth faster.
 
 ### Magnetic Fields: Wrangler
 

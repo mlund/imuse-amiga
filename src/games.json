@@ -1410,5 +1410,35 @@
       ],
       "packing": "ByteKiller"
     }
+  },
+  "welltris": {
+    "title": "Welltris",
+    "author": "Ed Bogas, Dan Kaufman, Paul Mogg",
+    "author_source": "credits in the game",
+    "year": 1990,
+    "developer": "Sphere",
+    "publisher": "Infogrames",
+    "platform": "Amiga",
+    "format": "The game's own, as a DeliTracker custom module",
+    "sps": [
+      "1622"
+    ],
+    "notes": [
+      "Kevin Seghetti wrote the sound drivers.",
+      "The names are those of the files. Speed 1 to 5 play during the game, one for each speed."
+    ],
+    "rip": {
+      "method": "The game's own sequencer, songs and sounds, in a module",
+      "files": [
+        "musicplayer",
+        "titlesong",
+        "setupsong",
+        "speed1-speed5",
+        "hiscoresong",
+        "the instruments they name"
+      ],
+      "packing": null,
+      "addresses": "Addresses count from 0, with the program's hunks laid end to end"
+    }
   }
 }
