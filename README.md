@@ -16,6 +16,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Crazy Shot | SPS 2404 | 1 | `mkloriciel.py` |
 | Creature | SPS 0846 | 1 | `mkactionware.py` |
 | Crown | SPS 1090 | 6 | `mkprotracker.py` |
+| Detroit | English (SPS 1861), German (Rüsselsheim, SPS 2215) | 8 | `mkprotracker.py` |
 | EbonStar | SPS 0915 | 1 | `mkebonstar.py` |
 | Eye of the Beholder | English (SPS 0116) | 3 | `mkbeholder.py` |
 | Eye of the Beholder II | English (SPS 0834) | 39 | `mkbeholder.py` |
@@ -377,10 +378,11 @@ uade123 "rips/SimLife/simlife 1.mmd1"
 - The source is the SPS zip.
 - The output is the game's modules, unchanged. Those of SimLife have no names in the game.
 
-### ProTracker: Crown, K240, Die Kathedrale
+### ProTracker: Crown, Detroit, K240, Die Kathedrale
 
 ```sh
 python3 src/mkprotracker.py "Crown.zip" rips/Crown
+python3 src/mkprotracker.py "Detroit.zip" rips/Detroit
 python3 src/mkprotracker.py "K240.zip" rips/K240
 python3 src/mkprotracker.py "Die Kathedrale.zip" "rips/Die Kathedrale.mod"
 uade123 "rips/K240/intro 1.mod"
@@ -390,6 +392,9 @@ uade123 "rips/K240/intro 1.mod"
 - Crown has six: the intro, and one for each of five countries. The game skips the start of
   the strings in `intro-musik`, `england` and `russia`, and in the last two loops them from
   another place. A player does as the module says.
+- Detroit has two. `intro` is one tune, and `detroit` has seven. UADE lists only six of
+  them; `uade123 -s 7` plays the last, which goes on to the first. The file on the disk
+  lacks most of its patterns and all samples, which the game takes from the intro's.
 - K240 has two, both from the intro. The game itself has no music.
 - `intro 1` uses the effects `9xx` and `E9x`, which the intro's own replayer ignores. So
   three notes of `lurch` start later in a player than in the game, and some blips repeat.

@@ -1233,5 +1233,34 @@
       "files": [],
       "packing": null
     }
+  },
+  "detroit": {
+    "title": "Detroit",
+    "author": [
+      "Chris Denman",
+      "Jason P. Rinaldi"
+    ],
+    "author_source": "credits in the game",
+    "year": 1994,
+    "developer": "Impressions",
+    "publisher": "Impressions",
+    "platform": "Amiga",
+    "format": "ProTracker module",
+    "sps": [
+      "1861",
+      "2215"
+    ],
+    "notes": [
+      "The German version is called Rüsselsheim, and has the same music.",
+      "The module detroit has seven tunes. They start at positions 0, 20, 24, 30, 34, 37 and 45. The last goes on to the first."
+    ],
+    "rip": {
+      "method": "Modules unpacked, and the second completed from the first as the game does",
+      "files": [
+        "mod.intro",
+        "mod.detroit"
+      ],
+      "packing": "ProPack, method 2"
+    }
   }
 }

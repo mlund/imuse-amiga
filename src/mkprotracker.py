@@ -25,12 +25,12 @@
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
-"""Extract the ProTracker modules of Crown, K240 and Die Kathedrale.
+"""Extract the ProTracker modules of Crown, Detroit, K240 and Die Kathedrale.
 
 usage: mkprotracker.py SOURCE OUT    (Python 3.10 or newer)
 
-SOURCE is the SPS zip (1090, 1565 or 0518). OUT is a folder for Crown and K240, and
-a file for Die Kathedrale, which has a single module.
+SOURCE is the SPS zip: 1090, 1861 (or 2215, in German), 1565 or 0518. OUT is a folder,
+but a file for Die Kathedrale, which has a single module.
 
 The licence above covers this script, not the music.
 """
@@ -43,6 +43,7 @@ from pathlib import Path
 from amigadisk import GameError, adf_tree, read_disks, u32
 from crunchmania import decrunch
 from gameinfo import write_info
+from propack import unpack
 
 # The songs' files on the first disk
 SONGS = {
@@ -59,6 +60,8 @@ CROWN = {
     "arabia": (1, 0x69721),
 }
 TITLE_BYTES = 20
+DETROIT = "mod.intro", "mod.detroit"  # one on each disk
+DETROIT_PACKED = b"LZWH"
 MODULE_POINTER = 8  # in K240's unpacked files
 SAMPLES, SAMPLE_BYTES = 31, 30
 ORDER, ORDER_BYTES, TAG = 952, 128, 1080
@@ -81,11 +84,16 @@ def _find_modules(source: Path) -> tuple[str, dict[str, bytes]]:
         ):
             return "crown", found
     files = dict(adf_tree(disks[0]))
+    if DETROIT[0] in files:
+        files |= adf_tree(disks[1])
+        intro, tunes = (unpack(files[name], DETROIT_PACKED) for name in DETROIT)
+        # The game loads the second over the first, which has the rest of it.
+        return "detroit", {"intro": intro, "detroit": tunes + intro[len(tunes) :]}
     game = next((g for g, songs in SONGS.items() if songs.keys() <= files.keys()), "")
     if not game:
         raise GameError("not a supported game")
-    unpack = _unpack_k240 if game == "k240" else bytes
-    return game, {song: unpack(files[name]) for name, song in SONGS[game].items()}
+    unpacker = _unpack_k240 if game == "k240" else bytes
+    return game, {song: unpacker(files[name]) for name, song in SONGS[game].items()}
 
 
 def _read_module(module: bytes) -> bytes:
