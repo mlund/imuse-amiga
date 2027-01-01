@@ -1470,5 +1470,37 @@
       "packing": null,
       "addresses": "Addresses count from 0, with the program's hunks laid end to end"
     }
+  },
+  "testdrive": {
+    "title": "Test Drive",
+    "author": "Patrick Payne, Rick Millson",
+    "author_source": "credits in the game",
+    "year": 1987,
+    "developer": "Distinctive Software",
+    "publisher": "Accolade",
+    "platform": "Amiga",
+    "format": "IFF SMUS, as a DeliTracker custom module",
+    "sps": [
+      "0089"
+    ],
+    "notes": [
+      "The names are from the files and the songs' own."
+    ],
+    "rip": {
+      "method": "The game's own player, songs and sounds, in a module",
+      "files": [
+        "td",
+        "buzzsynth",
+        "drum",
+        "drum2",
+        "test2.iff.sng",
+        "testgas.iff.sng",
+        "endsuccess.iff.sng",
+        "loser.iff.sng",
+        "testdrive.iff.sng"
+      ],
+      "packing": null,
+      "addresses": "Addresses count from 0, with the program's hunks laid end to end"
+    }
   }
 }

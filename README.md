@@ -48,6 +48,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Spider-Man and Captain America in Dr. Doom's Revenge! | US (SPS 1496) | 2 | `mksonix.py` |
 | Spot: The Computer Game | SPS 1558 | 31 | `mksonix.py` |
 | Tass Times in Tonetown | SPS 0390 | 3 | `mktasstimes.py` |
+| Test Drive | SPS 0089; same music in SPS 2094 | 5 | `mktestdrive.py` |
 | The Games: Winter Edition | SPS 2892, 2893 | 31 | `mkwinter.py` |
 | The Light Corridor | SPS 0526 | 1 | `mkinfogrames.py` |
 | The Quest for the Time-Bird | SPS 0564, French (SPS 2343) | 9 | `mkinfogrames.py` |
@@ -425,6 +426,20 @@ uade123 rips/HardBall.cus
   but the game sets the tempo itself, and plays every one with an organ and a drum,
   whatever instruments the score names.
 - It plays at the speed of an NTSC Amiga.
+
+### Test Drive
+
+```sh
+python3 src/mktestdrive.py "Test Drive.zip" "rips/Test Drive.cus"
+uade123 "rips/Test Drive.cus"
+```
+
+- The source is the SPS zip.
+- The output is a custom module, played by the game's own code. The songs are Sonix scores,
+  but the game plays them all at one tempo, with a synthesizer and one or two drums.
+- In fast rolls about every other drum is silent. That is a bug in the game: when it cuts a
+  drum short to start the next, a late interrupt often stops the new one.
+- The songs repeat in the game. It plays at the speed of an NTSC Amiga.
 
 ### Sound Images: Aliex, Orbital Destroyer
 
