@@ -5,6 +5,9 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 
 | Game | Release | Songs | Script |
 |---|---|---|---|
+| Centrefold Squares | SPS 0467 | 1 | `mkcds.py` |
+| Conan: The Cimmerian | SPS 2657 | 25 | `mkwff.py` |
+| Deluxe Strip Poker | SPS 1022 | 1 | `mkcds.py` |
 | Monkey Island 2: LeChuck's Revenge | English (SPS 0020) | 84 | `mkimuse.py` |
 | Indiana Jones and the Fate of Atlantis | English 1.06 (SPS 0851), French (SPS 1639) | 36 | `mkimuse.py` |
 | 4D Sports Boxing | SPS 0421 | 4 | `mkboxing.py` |
@@ -53,6 +56,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | The Games: Winter Edition | SPS 2892, 2893 | 31 | `mkwinter.py` |
 | The Light Corridor | SPS 0526 | 1 | `mkinfogrames.py` |
 | The Quest for the Time-Bird | SPS 0564, French (SPS 2343) | 9 | `mkinfogrames.py` |
+| The Third Courier | SPS 0593 | 6 | `mkwff.py` |
 | The Three Stooges | US (SPS 0740) | 13 | `mkstooges.py` |
 | The Toyottes | SPS 2623 | 1 | `mkinfogrames.py` |
 | The Twilight Zone | US (SPS 1486) | 1 | `mksonix.py` |
@@ -469,6 +473,33 @@ uade123 "rips/UMS II.cus"
   Sonix scores with plain samples. The game plays them with a program of its own, by Mike
   Sheldon, which needs the system. So the script works out the notes by its rules.
 - As in the game, a sound without a loop starts over if its note is longer.
+
+### Synergistic: Conan and The Third Courier
+
+```sh
+python3 src/mkwff.py "Conan.zip" "rips/Conan.cus"
+uade123 "rips/Conan.cus"
+```
+
+- The source is the SPS zip.
+- The output is a custom module. The player is part of the game's program, which needs the
+  system. So the script works out the notes by its rules, and a small player of our own
+  plays them, at the speed of an NTSC Amiga.
+- When the sustained part of a sound begins, the game takes it from the octave of the next
+  note, or from the lowest before a rest. So some long notes drop by octaves. We keep that.
+- Most instruments of The Third Courier's short songs are not on its disks. The game plays
+  a plain chip sound instead, and so do we.
+
+### CDS: Centrefold Squares and Deluxe Strip Poker
+
+```sh
+python3 src/mkcds.py "Deluxe Strip Poker.zip" "rips/Deluxe Strip Poker.cus"
+uade123 "rips/Deluxe Strip Poker.cus"
+```
+
+- The source is the SPS zip.
+- The output is a custom module. The song is a text file, which the game plays through the
+  system's audio device. So a small player of our own plays it, once. The game repeats it.
 
 ### Sound Images: Aliex, Orbital Destroyer
 

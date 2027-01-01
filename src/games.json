@@ -1547,5 +1547,101 @@
       "files": ["3 smus files", "instruments"],
       "packing": null
     }
+  },
+  "thirdcourier": {
+    "title": "The Third Courier",
+    "author": "Chris Barker",
+    "author_source": "credits in the game",
+    "year": 1990,
+    "developer": "Manley & Associates, Synergistic Software",
+    "publisher": "Accolade",
+    "platform": "Amiga",
+    "format": "Synergistic .wff, as a DeliTracker custom module",
+    "sps": [
+      "0593"
+    ],
+    "notes": [
+      "The names are those of the files. All but the intro ask for instruments that are not on the disk, and play on a plain chip sound, as in the game."
+    ],
+    "rip": {
+      "method": "The songs' notes, worked out by the rules of the game's own player, and the game's sounds",
+      "files": [
+        "6 wff files",
+        "3 instruments"
+      ],
+      "packing": null
+    }
+  },
+  "conan": {
+    "title": "Conan: The Cimmerian",
+    "author": "Christopher Barker",
+    "author_source": "credits in the game",
+    "year": 1991,
+    "developer": "Synergistic Software",
+    "publisher": "Virgin Games",
+    "platform": "Amiga",
+    "format": "Synergistic .wff, as a DeliTracker custom module",
+    "sps": [
+      "2657"
+    ],
+    "notes": [
+      "The names are those in the program."
+    ],
+    "rip": {
+      "method": "The songs' notes, worked out by the rules of the game's own player, and the game's sounds",
+      "files": [
+        "25 wff files",
+        "7 instruments"
+      ],
+      "packing": null
+    }
+  },
+  "centrefold": {
+    "title": "Centrefold Squares",
+    "author": "unknown",
+    "author_source": "not credited in the game",
+    "year": 1988,
+    "developer": "Artworx",
+    "publisher": "CDS",
+    "platform": "Amiga",
+    "format": "text score with 8SVX sounds, as a DeliTracker custom module",
+    "sps": [
+      "0467"
+    ],
+    "notes": [
+      "The game plays the song ten times, then pauses for ten seconds."
+    ],
+    "rip": {
+      "method": "The songs' notes, worked out by the rules of the game's own player, and the game's sounds",
+      "files": [
+        "theme.song",
+        "4 sounds"
+      ],
+      "packing": null
+    }
+  },
+  "deluxestrippoker": {
+    "title": "Deluxe Strip Poker",
+    "author": "unknown",
+    "author_source": "not credited in the game",
+    "year": 1988,
+    "developer": "Artworx",
+    "publisher": "CDS",
+    "platform": "Amiga",
+    "format": "text score with 8SVX sounds, as a DeliTracker custom module",
+    "sps": [
+      "1022"
+    ],
+    "notes": [
+      "The game plays the song twice, then pauses for 30 seconds."
+    ],
+    "rip": {
+      "method": "The songs' notes, worked out by the rules of the game's own player, and the game's sounds",
+      "files": [
+        "strip.song",
+        "4 sounds"
+      ],
+      "packing": null
+    }
   }
 }
