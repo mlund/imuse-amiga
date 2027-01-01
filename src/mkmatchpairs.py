@@ -44,25 +44,13 @@ import sys
 import zipfile
 import zlib
 from collections.abc import Iterator
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
 
 from amigadisk import GameError, adf_tree, read_disks
-from amigahunk import CHIP_MEMORY, Assembler
-from custom import (
-    BEQ,
-    CALL_A0,
-    JSR,
-    RESTORE,
-    RTS,
-    SAVE,
-    add_header,
-    add_servers,
-    add_setup,
-    add_texts,
-)
 from gameinfo import write_info
 from smus import INSTRUMENT, REST, read_score
+from steps import CHANNELS, Credits, Start, Step, build_module
 
 # In the order the game lists them. It has no mention of the last.
 SONGS = {
@@ -90,6 +78,7 @@ SOUNDS += (
     "strings",
     "trumpet",
 )
+CREDITS = Credits("Match Pairs", "Match Pairs", "Lynn Beckstrom (arranger)", 1989)
 CONTENTS = 0xE8F5A6C3  # CRC of these files
 
 # More score events, and what a note's second byte has besides its length
@@ -99,7 +88,6 @@ WHOLE, TICK = 3072, 32  # a tick is a 24th of a quarter note
 TUPLETS = ((1, 1), (2, 3), (4, 5), (6, 7))
 MICROSECONDS, CLOCK_1000 = 60_000_000, 1397  # in a minute; in 1000 timer cycles
 
-CHANNELS = 4
 # The channels a voice tries, by whether its number is even or odd: each has its side
 SIDES = ((2, 1, 3, 0), (3, 0, 2, 1))
 
@@ -110,10 +98,6 @@ TOP_PITCHES += (59200, 62720, 66448, 70400, 74586, 79022)
 CLOCK = 35795450  # NTSC, in tenths of a hertz
 SHORTEST_PERIOD = 124
 VOLUME = 64  # all notes are at full volume
-
-# In screen lines. A channel plays up to four more samples before it stops.
-STOP_LINES, START_LINES = 10, 4
-BMI = 0x6B00
 
 
 @dataclass
@@ -127,6 +111,21 @@ class Sound:
     lowest: int  # note
     periods: list[int]
     data: bytes
+
+    def play(self, note: int) -> Start:
+        octave, period = self.find(note)
+        size = 1 << (self.octaves - 1 - octave)
+        attack, loop = self.attack * size // 2, self.loop * size // 2
+        name = f"{self.name} {octave}"
+        return Start(name, attack or loop, f"{name} loop", loop, period, VOLUME)
+
+    def samples(self) -> Iterator[tuple[str, bytes]]:
+        at = 0
+        for octave in reversed(range(self.octaves)):
+            size = 1 << (self.octaves - 1 - octave)
+            for part, length in (("", self.attack), (" loop", self.loop)):
+                yield f"{self.name} {octave}{part}", self.data[at : at + length * size]
+                at += length * size
 
     def find(self, note: int) -> tuple[int, int]:
         """Return the octave and the period for a note."""
@@ -184,16 +183,6 @@ class Note:
     note: int
     channel: int
     held: bool = True
-
-
-@dataclass
-class Step:
-    """What happens at one time: a new timer, and channels to stop and to start."""
-
-    wait: int  # ticks before it
-    timer: int = 0
-    stops: set[int] = field(default_factory=set)
-    starts: dict[int, tuple[Sound, int, int]] = field(default_factory=dict)
 
 
 def _length(byte: int) -> int:
@@ -294,7 +283,7 @@ class Performance:
         channel = next(c for c in SIDES[voice.number % 2] if c not in taken)
         note = Note(voice.number, pitch, channel)
         self.notes[self.notes.index(None)] = note
-        self.step.starts[channel] = (voice.sound, *voice.sound.find(pitch))
+        self.step.starts[channel] = voice.sound.play(pitch)
 
     def _stop(self, voice: Voice, *, unless_held: bool = False) -> None:
         for i, note in enumerate(self.notes):
@@ -312,120 +301,11 @@ def read_files(source: Path) -> dict[str, bytes]:
     return {name: files[name] for name in names}
 
 
-def build_module(files: dict[str, bytes]) -> bytes:
-    asm = Assembler()
-    add_header(asm, "Match Pairs (Amiga, 1989), custom module", len(SONGS))
-    add_setup(asm, _timer(120))
-    _add_player_functions(asm)
-    _add_step_player(asm)
-    add_servers(asm, ["unused_server"] * CHANNELS)
-    asm.label("unused_server")
-    asm.words(RTS)
-    add_texts(asm, "Match Pairs", "Match Pairs", "Lynn Beckstrom (arranger)")
-
+def build(files: dict[str, bytes]) -> bytes:
     sounds = {name: read_sound(name, files[name]) for name in SOUNDS}
-    asm.align(2)
-    for name in SONGS:
-        asm.label(name)
-        for step in Performance(files[name], sounds).steps():
-            _add_step(asm, step)
-        asm.words(0, 0x8000)  # the end, at once
-    for sound in sounds.values():
-        _add_sound(asm, sound)
-    return asm.executable(CHIP_MEMORY)
-
-
-def _add_step(asm: Assembler, step: Step) -> None:
-    asm.words(step.wait, step.timer, sum(1 << channel for channel in step.stops))
-    started = sum(1 << channel for channel in step.starts)
-    asm.words(0x8000 | started if started else 0, max(0, len(step.starts) - 1))
-    for channel, (sound, octave, period) in step.starts.items():
-        size = 1 << (sound.octaves - 1 - octave)
-        attack, loop = sound.attack * size // 2, sound.loop * size // 2
-        name = f"{sound.name} {octave}"
-        asm.words(0xA0 + 16 * channel, name, attack or loop, period, VOLUME)
-        asm.words(f"{name} loop", loop)
-
-
-def _add_sound(asm: Assembler, sound: Sound) -> None:
-    asm.align(2)
-    at = 0
-    for octave in reversed(range(sound.octaves)):
-        size = 1 << (sound.octaves - 1 - octave)
-        for part, length in (("", sound.attack), (" loop", sound.loop)):
-            asm.label(f"{sound.name} {octave}{part}")
-            asm.blob(sound.data[at : at + length * size])
-            at += length * size
-
-
-def _add_player_functions(asm: Assembler) -> None:
-    """Add what DeliTracker calls with a5 pointing at its globals."""
-    asm.label("init_sound")
-    asm.words(*SAVE, JSR, "silence")
-    asm.words(0x302D, 44, 0x5340, 0xE548)  # 4 * (dtg_SndNum - 1)
-    asm.words(0x41F9, "songs", 0x47F9, "state", 0x2470, 0x0000)
-    asm.words(0x375A, 4, 0x268A, 0x526B, 4)  # one tick from now
-    asm.words(0x3B52, 54, 0x206D, 100, CALL_A0)  # dtg_Timer, dtg_SetTimer
-    asm.words(*RESTORE, RTS)
-    asm.label("songs")
-    asm.words(*SONGS)
-    asm.label("state")  # the next step, and how many ticks until then
-    asm.words(0, 0, 0)
-
-    asm.label("end_sound")
-    asm.words(*SAVE, JSR, "silence", *RESTORE, RTS)
-
-    asm.label("silence")
-    asm.words(0x41F9, 0x00DF, 0xF000, 0x7000)
-    asm.words(0x317C, 0x0780, 0x009A, 0x317C, 0x000F, 0x0096)
-    for volume in (0xA8, 0xB8, 0xC8, 0xD8):
-        asm.words(0x3140, volume)
-    asm.words(RTS)
-
-
-def _add_step_player(asm: Assembler) -> None:
-    """Add what plays the steps, laid out as _add_step does."""
-    asm.label("interrupt")
-    asm.words(*SAVE, 0x47F9, "state", 0x4A93)  # a3
-    asm.branch(BEQ, "tick_done")
-    asm.words(0x536B, 4)
-    asm.branch(BEQ, "play_step")
-    asm.label("tick_done")
-    asm.words(*RESTORE, RTS)
-
-    asm.label("play_step")
-    asm.words(0x2453, 0x301A)  # a2: the step
-    asm.branch(BEQ, "same_timer")
-    asm.branch(BMI, "song_over")
-    asm.words(0x3B40, 54, 0x206D, 100, CALL_A0)  # dtg_Timer, dtg_SetTimer
-    asm.label("same_timer")
-    asm.words(0x49F9, 0x00DF, 0xF000, 0x301A)
-    asm.branch(BEQ, "none_stop")
-    asm.words(0x3940, 0x0096, 0x7000 | STOP_LINES - 1, JSR, "wait_lines")
-    asm.label("none_stop")
-    asm.words(0x3A1A, 0x3E1A, 0x4A45)  # d5: DMA, d7: number less one
-    asm.branch(BEQ, "none_start")
-    asm.words(0x2C4A, 0x3C07)
-    asm.label("next_start")
-    asm.words(0x305A, 0xD1CC, 0x209A, 0x215A, 4, 0x315A, 8, 0x5C8A, 0x51CF, 0xFFEE)
-    asm.words(0x3945, 0x0096, 0x7000 | START_LINES - 1, JSR, "wait_lines")
-    asm.label("next_loop")
-    asm.words(0x305E, 0xD1CC, 0x4DEE, 10, 0x209E, 0x315E, 4, 0x51CE, 0xFFF0)
-    asm.label("none_start")
-    asm.words(0x301A, 0x268A, 0x3740, 4)
-    asm.branch(BEQ, "play_step")
-    asm.words(*RESTORE, RTS)
-
-    asm.label("song_over")
-    asm.words(0x4293, JSR, "silence", 0x206D, 92, CALL_A0)  # dtg_SongEnd
-    asm.words(*RESTORE, RTS)
-
-    asm.label("wait_lines")
-    asm.words(0x122C, 6)
-    asm.label("same_line")
-    asm.words(0xB22C, 6)
-    asm.branch(BEQ, "same_line")
-    asm.words(0x51C8, 0xFFF4, RTS)
+    songs = (Performance(files[name], sounds).steps() for name in SONGS)
+    samples = {k: v for sound in sounds.values() for k, v in sound.samples()}
+    return build_module(CREDITS, songs, samples)
 
 
 def main() -> None:
@@ -433,7 +313,7 @@ def main() -> None:
         sys.exit(__doc__)
     source, target = map(Path, sys.argv[1:])
     try:
-        module = build_module(read_files(source))
+        module = build(read_files(source))
     except (GameError, OSError, zipfile.BadZipFile, zlib.error) as e:
         sys.exit(f"{source}: {e}")
     except (IndexError, KeyError, StopIteration, ValueError, struct.error) as e:
