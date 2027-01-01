@@ -78,7 +78,7 @@ SOUNDS += (
     "strings",
     "trumpet",
 )
-CREDITS = Credits("Match Pairs", "Match Pairs", "Lynn Beckstrom (arranger)", 1989)
+CREDITS = Credits("Match Pairs", "Match Pairs", "Lynn Beckstrom", 1989)
 CONTENTS = 0xE8F5A6C3  # CRC of these files
 
 # More score events, and what a note's second byte has besides its length

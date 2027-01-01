@@ -155,7 +155,8 @@ def build_module(files: dict[str, bytes], sounds: dict[int, bytes]) -> bytes:
     add_header(asm, "Hoyle's Book of Games 3 (Amiga, 1992), custom module", len(SONGS))
     add_setup(asm, TIMER)
     add_servers(asm, [f"driver {at}" for at in SERVERS])
-    add_texts(asm, "Sierra SCI", "Hoyle's Book of Games Volume 3", "Rob Atesalp")
+    author = "Rob Atesalp (composer), Aubrey Hodges (Amiga)"
+    add_texts(asm, "Sierra SCI", "Hoyle's Book of Games Volume 3", author)
     _add_functions(asm)
 
     program, pointers = load_executable(files["prog"], 0)

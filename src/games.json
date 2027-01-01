@@ -1,10 +1,15 @@
 {
   "monkey2": {
     "title": "Monkey Island 2: LeChuck's Revenge",
-    "author": [
+    "composer": [
       "Michael Z. Land",
       "Peter McConnell",
       "Clint Bajakian"
+    ],
+    "composer_source": "game credits",
+    "author": [
+      "J. Anthony White",
+      "Robin Goldstein"
     ],
     "author_source": "game credits",
     "year": 1992,
@@ -16,7 +21,6 @@
       "0020"
     ],
     "notes": [
-      "Amiga arrangement by J. Anthony White and Robin Goldstein.",
       "Some songs start with silence or have a beep for instruments missing from the disks."
     ],
     "rip": {
@@ -33,12 +37,14 @@
   },
   "atlantis": {
     "title": "Indiana Jones and the Fate of Atlantis",
-    "author": [
+    "composer": [
       "Clint Bajakian",
       "Peter McConnell",
       "Michael Z. Land"
     ],
-    "author_source": "game credits",
+    "composer_source": "game credits",
+    "author": "Robin Goldstein",
+    "author_source": "game credits: \"amiga music conversion by\"",
     "year": 1992,
     "developer": "LucasArts",
     "publisher": "LucasArts / U.S. Gold",
@@ -50,7 +56,6 @@
     ],
     "notes": [
       "Indiana Jones theme by John Williams.",
-      "Amiga conversion by Robin Goldstein.",
       "The French release (SPS 1639) is from 1993."
     ],
     "rip": {
@@ -233,10 +238,11 @@
   },
   "moonwalker": {
     "title": "Moonwalker",
-    "author": [
+    "composer": [
       "Michael Jackson"
     ],
-    "author_source": "Wikipedia",
+    "composer_source": "Wikipedia",
+    "author": null,
     "year": 1989,
     "developer": "Emerald Software",
     "publisher": "U.S. Gold",
@@ -246,7 +252,7 @@
       "0875"
     ],
     "notes": [
-      "Repeats recordings of Speed Demon, Bad and Smooth Criminal. Who made the Amiga version is unknown."
+      "Repeats recordings of Speed Demon, Bad and Smooth Criminal."
     ],
     "rip": {
       "method": "Scores and instruments converted for the Sonix replayer",
@@ -258,11 +264,12 @@
   },
   "dragon": {
     "title": "Rise of the Dragon",
-    "author": [
+    "composer": [
       "Don Latarski",
       "Christopher Stevens"
     ],
-    "author_source": "credits of the DOS version",
+    "composer_source": "credits of the DOS version",
+    "author": null,
     "year": 1991,
     "developer": "Dynamix",
     "publisher": "Dynamix / Sierra On-Line",
@@ -451,10 +458,11 @@
   },
   "basketball": {
     "title": "TV Sports: Basketball",
-    "author": [
+    "composer": [
       "Jim Simmons"
     ],
-    "author_source": "credits of the DOS version",
+    "composer_source": "credits of the DOS version",
+    "author": null,
     "year": 1990,
     "developer": "Cinemaware",
     "publisher": "Cinemaware",
@@ -724,10 +732,11 @@
   },
   "mousetrap": {
     "title": "Mouse Trap",
-    "author": [
+    "composer": [
       "Claude Debussy"
     ],
-    "author_source": "the title in the song file; the arranger is not named",
+    "composer_source": "the title in the song file",
+    "author": null,
     "year": 1987,
     "developer": "Tynesoft",
     "publisher": "MicroValue",
@@ -870,8 +879,9 @@
   },
   "lightcorridor": {
     "title": "The Light Corridor",
-    "author": "Frédéric Mentzen",
-    "author_source": "Atarimania, for the Atari ST version",
+    "composer": "Frédéric Mentzen",
+    "composer_source": "Atarimania, for the Atari ST version",
+    "author": null,
     "year": 1990,
     "developer": "Infogrames",
     "publisher": "Infogrames",
@@ -916,8 +926,9 @@
   },
   "timebird": {
     "title": "The Quest for the Time-Bird",
-    "author": "Charles Callet",
-    "author_source": "French National Library catalogue; Atarimania, for the Atari ST version",
+    "composer": "Charles Callet",
+    "composer_source": "French National Library catalogue; Atarimania, for the Atari ST version",
+    "author": null,
     "year": 1989,
     "developer": "Infogrames",
     "publisher": "Infogrames",
@@ -1505,8 +1516,8 @@
   },
   "matchpairs": {
     "title": "Match Pairs",
-    "author": "Lynn Beckstrom (arranger)",
-    "author_source": "credits in the game",
+    "author": "Lynn Beckstrom",
+    "author_source": "credits in the game, as arranger",
     "year": 1989,
     "developer": "Computer Sight",
     "publisher": "Electronic Arts",
@@ -1537,14 +1548,19 @@
     "publisher": "Rainbird",
     "platform": "Amiga",
     "format": "IFF SMUS, as a DeliTracker custom module",
-    "sps": ["2137"],
+    "sps": [
+      "2137"
+    ],
     "notes": [
       "Mike Sheldon wrote the program that plays the music.",
       "The names are those of the scenarios, each with its own song."
     ],
     "rip": {
       "method": "The songs' notes, worked out by the rules of the game's own player, and the game's sounds",
-      "files": ["3 smus files", "instruments"],
+      "files": [
+        "3 smus files",
+        "instruments"
+      ],
       "packing": null
     }
   },
@@ -1672,7 +1688,9 @@
   },
   "hoyle3": {
     "title": "Hoyle's Book of Games Volume 3",
-    "author": "Rob Atesalp",
+    "composer": "Rob Atesalp",
+    "composer_source": "credits in the game",
+    "author": "Aubrey Hodges",
     "author_source": "credits in the game",
     "year": 1992,
     "developer": "Sierra On-Line",
@@ -1683,8 +1701,8 @@
       "2085"
     ],
     "notes": [
-      "Aubrey Hodges arranged the music for the Amiga. Mark Seibert was music director.",
-      "The numbers are those of the game's sound resources. 810 is 807 with other notes in one voice."
+      "The numbers are those of the game's sound resources. 810 is 807 with other notes in one voice.",
+      "Mark Seibert was music director."
     ],
     "rip": {
       "method": "The songs, the instruments, the game's own sound driver and the part of its interpreter that reads songs",
@@ -1875,8 +1893,9 @@
   },
   "starwars": {
     "title": "Star Wars",
-    "author": "John Williams",
-    "author_source": "the film's theme; the arranger is unknown",
+    "composer": "John Williams",
+    "composer_source": "the film's theme",
+    "author": null,
     "year": 1988,
     "developer": null,
     "publisher": "Domark",
@@ -1902,8 +1921,9 @@
   },
   "highsteel": {
     "title": "High Steel",
-    "author": "Scott Joplin",
-    "author_source": "the song, by its name in the score; the arranger is unknown",
+    "composer": "Scott Joplin",
+    "composer_source": "the song, by its name in the score",
+    "author": null,
     "year": 1989,
     "developer": null,
     "publisher": "Screen 7",
@@ -1997,6 +2017,268 @@
         "5 sfx files"
       ],
       "packing": null
+    }
+  },
+  "dreadnoughts": {
+    "title": "Dreadnoughts",
+    "author": null,
+    "year": 1993,
+    "developer": "Turcan Research Systems",
+    "publisher": "Turcan Research Systems",
+    "platform": "Amiga",
+    "format": "Own player, as a DeliTracker custom module",
+    "sps": [
+      "0861"
+    ],
+    "notes": [
+      "The game repeats the song."
+    ],
+    "rip": {
+      "method": "The game's own player and song, in a module",
+      "files": [
+        "programdata/musicdata"
+      ],
+      "packing": null,
+      "addresses": "Addresses count from the start of the file"
+    }
+  },
+  "fourthinches": {
+    "title": "4th & Inches",
+    "author": null,
+    "year": 1988,
+    "developer": null,
+    "publisher": "Accolade",
+    "platform": "Amiga",
+    "format": "Own player, as a DeliTracker custom module",
+    "sps": [
+      "1230"
+    ],
+    "notes": [
+      "Plays at NTSC speed.",
+      "The game stops each song after a set time, and so does the module. Only overtime loses a little by it.",
+      "The names are those of the files. \"ssb\" is The Star-Spangled Banner."
+    ],
+    "rip": {
+      "method": "The game's own player and songs, in a module",
+      "files": [
+        "foot1",
+        "fourtheme",
+        "manager",
+        "quarter",
+        "half",
+        "ot",
+        "ssb",
+        "charge",
+        "wyd2",
+        "wckick",
+        "fatsnare"
+      ],
+      "packing": "The program is encrypted, with its own code as part of the key",
+      "addresses": "Addresses count from 0, with the program's hunks laid end to end"
+    }
+  },
+  "slipstream": {
+    "title": "Slip Stream",
+    "author": null,
+    "year": 1989,
+    "developer": null,
+    "publisher": "Microdeal",
+    "platform": "Amiga",
+    "format": "Own form of SMUS, as a DeliTracker custom module",
+    "sps": [
+      "1629"
+    ],
+    "notes": [
+      "The song calls itself UnknownQuantity."
+    ],
+    "rip": {
+      "method": "The song's notes, worked out by the rules of the game's own player, and the game's sounds",
+      "files": [
+        "slipstream",
+        "music"
+      ],
+      "packing": null
+    }
+  },
+  "wembley": {
+    "title": "Wembley International Soccer",
+    "author": null,
+    "year": 1994,
+    "developer": null,
+    "publisher": "Audiogenic",
+    "platform": "Amiga",
+    "format": "ProTracker, packed by The Player 4.1",
+    "sps": [
+      "1704"
+    ],
+    "notes": [
+      "This is the release for the A1200."
+    ],
+    "rip": {
+      "method": "Cut out of a file, unchanged",
+      "files": [
+        "music.bin"
+      ],
+      "packing": "The Player 4.1, which UADE plays as it is"
+    }
+  },
+  "dragonstrike": {
+    "title": "DragonStrike",
+    "composer": [
+      "Paul Mudra"
+    ],
+    "composer_source": "MobyGames' credits for the DOS version, and Modland for the C64 version",
+    "author": null,
+    "year": 1990,
+    "developer": "Westwood Associates",
+    "publisher": "SSI",
+    "platform": "Amiga",
+    "format": "SMUS, as a DeliTracker custom module",
+    "sps": [
+      "1479"
+    ],
+    "notes": [
+      "Without effects.",
+      "Plays at NTSC speed.",
+      "The songs play once; they don't loop.",
+      "The names tell where the game plays the songs."
+    ],
+    "rip": {
+      "method": "The game's own player and songs, in a module",
+      "files": [
+        "dstrike",
+        "themes.cps"
+      ],
+      "packing": "Westwood's CPS files: LZW or run-length packing",
+      "addresses": "Addresses count from 0, with the program's hunks laid end to end"
+    }
+  },
+  "gunship": {
+    "title": "Gunship",
+    "author": "Ken Lagace",
+    "author_source": "credits in the program",
+    "year": 1989,
+    "developer": "MicroProse",
+    "publisher": "MicroProse",
+    "platform": "Amiga",
+    "format": "MicroProse's own, as a DeliTracker custom module",
+    "sps": [
+      "0658",
+      "1489"
+    ],
+    "notes": [
+      "Without the sound of the rotor, which the game plays when the first channel is free.",
+      "Plays at NTSC speed: the game counts 60 frames a second.",
+      "Both releases have the same songs."
+    ],
+    "rip": {
+      "method": "The songs' notes, worked out by the rules of the game's own player, and the game's sounds",
+      "files": [
+        "titlmule",
+        "6 wv files"
+      ],
+      "packing": null
+    }
+  },
+  "wolfpack": {
+    "title": "Wolfpack",
+    "author": "Thom Clement",
+    "author_source": "credits in the program",
+    "year": 1990,
+    "developer": "NovaLogic",
+    "publisher": "Mirrorsoft",
+    "platform": "Amiga",
+    "format": "Music-X, as a DeliTracker custom module",
+    "sps": [
+      "0255"
+    ],
+    "notes": [
+      "The songs were made with Music-X, says the program.",
+      "The tempo is the same on any Amiga. The envelopes of the sounds count frames; here they get 60 a second, as on an NTSC one.",
+      "The song for a lost game has five notes at once in one place; the game cuts one of them at once, as it has four channels."
+    ],
+    "rip": {
+      "method": "The songs' notes, worked out by the rules of the game's own player, and the game's sounds",
+      "files": [
+        "music.seg",
+        "wpall.mxp"
+      ],
+      "packing": null
+    }
+  },
+  "superstarhockey": {
+    "title": "Superstar Ice Hockey",
+    "author": null,
+    "year": 1988,
+    "developer": "SportTime",
+    "publisher": "Mindscape",
+    "platform": "Amiga",
+    "format": "Own player, as a DeliTracker custom module",
+    "sps": [
+      "0088"
+    ],
+    "notes": [
+      "The program never plays the first song, which we call \"unused\". The names of the others are those of the screens.",
+      "The bass is silent in the game, as its wave is a flat line. The songs with a bass have a triangle there instead. How loud it should be is our guess."
+    ],
+    "rip": {
+      "method": "The songs' notes, worked out by the rules of the game's own player, and the game's sounds",
+      "files": [
+        "title",
+        "ping_paddle"
+      ],
+      "packing": null
+    }
+  },
+  "hoversprint": {
+    "title": "Hoversprint",
+    "author": "P. Webb",
+    "author_source": "credits in the game",
+    "year": 1992,
+    "developer": null,
+    "publisher": "Codemasters",
+    "platform": "Amiga",
+    "format": "Own player, as a DeliTracker custom module",
+    "sps": [
+      "2109"
+    ],
+    "notes": [
+      "The game repeats the song."
+    ],
+    "rip": {
+      "method": "The songs' notes, worked out by the rules of the game's own player, and the game's sounds",
+      "files": [
+        "hover2.mus",
+        "hover2.set"
+      ],
+      "packing": null
+    }
+  },
+  "lesmanley": {
+    "title": "Les Manley in: Search for the King",
+    "author": "Russell Shiffer",
+    "author_source": "manual",
+    "year": 1991,
+    "developer": "Accolade",
+    "publisher": "Accolade",
+    "platform": "Amiga",
+    "format": "Own player, as a DeliTracker custom module",
+    "sps": [
+      "2671"
+    ],
+    "notes": [
+      "The songs have no names on the disks. Ours are from the rooms they play in; \"yellr\" is what the game calls that scene.",
+      "Most songs never end in the game. Here they end where they go back."
+    ],
+    "rip": {
+      "method": "The songs' notes, worked out by the rules of the game's own player, and the game's sounds",
+      "files": [
+        "king",
+        "dataa.dat to datae.dat",
+        "inst.dat",
+        ".snd files"
+      ],
+      "packing": "LZW"
     }
   }
 }

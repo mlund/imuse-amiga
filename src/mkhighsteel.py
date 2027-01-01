@@ -108,7 +108,7 @@ def build_module(files: dict[str, bytes]) -> bytes:
     add_servers(asm, [f"server {voice}" for voice in range(VOICES)])
     for voice in range(VOICES):
         _add_server(asm, voice)
-    add_texts(asm, "High Steel", "Fig Leaf Rag", "Scott Joplin")
+    add_texts(asm, "High Steel", "Fig Leaf Rag", "Scott Joplin (composer)")
     _add_player(asm, files[PROGRAM])
     for name in (SOUND, SCORE):
         asm.align(2)

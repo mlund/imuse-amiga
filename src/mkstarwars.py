@@ -126,7 +126,7 @@ def build(score: bytes, trumpet: bytes) -> bytes:
     samples["bass"] = bytes(map(int, wave))
     steps = list(find_steps(score))
     steps[0].timer = FRAME
-    credits = Credits("Star Wars", "Star Wars", "John Williams", 1988)
+    credits = Credits("Star Wars", "Star Wars", "John Williams (composer)", 1988)
     return build_module(credits, [steps], samples)
 
 

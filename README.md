@@ -5,14 +5,20 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 
 | Game | Release | Songs | Script |
 |---|---|---|---|
+| 4th & Inches | SPS 1230 | 7 | `mkfourthinches.py` |
 | Breach 2 | SPS 1195 | 3 | `mkomnitrend.py` |
 | Carlos | SPS 2299 | 7 | `mkcarlos.py` |
 | Centrefold Squares | SPS 0467 | 1 | `mkcds.py` |
 | Conan: The Cimmerian | SPS 2657 | 25 | `mkwff.py` |
 | Deluxe Strip Poker | SPS 1022 | 1 | `mkcds.py` |
+| DragonStrike | SPS 1479 | 5 | `mkdragonstrike.py` |
+| Dreadnoughts | SPS 0861 | 1 | `mkdreadnoughts.py` |
 | GFL Championship Baseball | SPS 2571 | 1 | `mkbaseball.py` |
+| Gunship | SPS 0658, SPS 1489 | 2 | `mkgunship.py` |
 | High Steel | SPS 1397 | 1 | `mkhighsteel.py` |
+| Hoversprint | SPS 2109 | 1 | `mkhoversprint.py` |
 | Hoyle's Book of Games 3 | SPS 2085 | 13 | `mkhoyle3.py` |
+| Les Manley in: Search for the King | SPS 2671 | 15 | `mkmanley.py` |
 | Moebius | SPS 1385 | 31 | `mkmoebius.py` |
 | Monkey Island 2: LeChuck's Revenge | English (SPS 0020) | 84 | `mkimuse.py` |
 | Indiana Jones and the Fate of Atlantis | English 1.06 (SPS 0851), French (SPS 1639) | 36 | `mkimuse.py` |
@@ -56,11 +62,13 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Rise of the Dragon | English (SPS 1793), German (SPS 2938) | 59 | `mkdragon.py` |
 | Rules of Engagement | SPS 1463, 2940 | 1 | `mkomnitrend.py` |
 | SimLife | SPS 0576, 0889, 2379, 2380, 2585, 2587 | 8 | `mkoctamed.py` |
+| Slip Stream | SPS 1629 | 1 | `mkslipstream.py` |
 | Solitaire's Journey | SPS 1975 | 6 | `mkoctamed.py` |
 | Space Ranger | SPS 0763 | 3 | `mkspaceranger.py` |
 | Spider-Man and Captain America in Dr. Doom's Revenge! | US (SPS 1496) | 2 | `mksonix.py` |
 | Spot: The Computer Game | SPS 1558 | 31 | `mksonix.py` |
 | Star Wars | SPS 0403, 2926, 0939 | 1 | `mkstarwars.py` |
+| Superstar Ice Hockey | SPS 0088 | 5 | `mksuperstar.py` |
 | Tass Times in Tonetown | SPS 0390 | 3 | `mktasstimes.py` |
 | Test Drive | SPS 0089; same music in SPS 2094 | 5 | `mktestdrive.py` |
 | The Deep | SPS 1218 | 1 | `mkmusicmachine.py` |
@@ -79,6 +87,8 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Waxworks | SPS 1229, 2274, 2394 | 27 | `mkwaxworks.py` |
 | Wayne Gretzky Hockey II | SPS 1317 | 1 | `mkgretzky.py` |
 | Welltris | SPS 1622 | 8 | `mkwelltris.py` |
+| Wembley International Soccer | SPS 1704 | 1 | `mkwembley.py` |
+| Wolfpack | SPS 0255 | 3 | `mkwolfpack.py` |
 | Wrangler | SPS 2980 | 2 | `mkwrangler.py` |
 
 ## Usage
@@ -88,8 +98,12 @@ The examples write to `rips/`, which git ignores.
 
 Each rip comes with a JSON file of its title, author, year, publisher, songs and notes:
 `info.json` in the folder, or the file's name plus `.json` for a rip that is a single
-file. Unknown fields are `null`, and `author_source` says where the credit is from. The
-facts are kept in `src/games.json`.
+file. The facts are kept in `src/games.json`, and unknown fields are `null`.
+
+The `author` is who made the music for the Amiga. Where somebody else wrote the tunes, as
+with a film's theme, there is also a `composer`. People credited only for another
+computer's version are composers too. `author_source` and `composer_source` say where a
+credit is from.
 
 Its `rip` part says how the rip was made: the script and disk image, the game's files, any
 packing, and where the player is in the game's program.
@@ -651,6 +665,134 @@ uade123 "rips/High Steel.cus"
 - The source is the SPS zip.
 - The output is a custom module, played by the game's own code. The song is a Sonix score
   of Scott Joplin's Fig Leaf Rag, which repeats in the game.
+
+### Dreadnoughts
+
+```sh
+python3 src/mkdreadnoughts.py "Dreadnoughts.zip" "rips/Dreadnoughts.cus"
+uade123 "rips/Dreadnoughts.cus"
+```
+
+- The source is the SPS zip.
+- The output is a custom module with the game's own player, which comes in one file with
+  its song. The game repeats the song, and the module ends after one pass.
+
+### 4th & Inches
+
+```sh
+python3 src/mkfourthinches.py "4th & Inches.zip" "rips/4th & Inches.cus"
+uade123 "rips/4th & Inches.cus"
+```
+
+- The source is the SPS zip.
+- The output is a custom module with the game's own player. The program is encrypted, and
+  the script decrypts the part it needs.
+- It plays at the speed of an NTSC Amiga. Songs stop when the game stops them.
+
+### Slip Stream
+
+```sh
+python3 src/mkslipstream.py "Slip Stream.zip" "rips/Slip Stream.cus"
+uade123 "rips/Slip Stream.cus"
+```
+
+- The source is the SPS zip.
+- The output is a custom module. The game's player needs the system. So the script works
+  out the notes by its rules, and a small player of our own plays them.
+
+### Wembley International Soccer
+
+```sh
+python3 src/mkwembley.py "Wembley International Soccer.zip" "rips/P41A.Wembley International Soccer"
+uade123 "rips/P41A.Wembley International Soccer"
+```
+
+- The source is the SPS zip.
+- The output is a tracker module as the game has it, packed by The Player 4.1. UADE knows
+  such a file by the start of its name.
+
+### Westwood: DragonStrike
+
+```sh
+python3 src/mkdragonstrike.py "DragonStrike.zip" "rips/DragonStrike.cus"
+uade123 "rips/DragonStrike.cus"
+```
+
+- The source is the SPS zip.
+- The output is one module with the game's own music code, without effects. The code is
+  an older version of what Eye of the Beholder has.
+- It plays at the speed of an NTSC Amiga, which matches the tempo in the scores.
+- The songs are named after where the game plays them.
+
+### Gunship
+
+```sh
+python3 src/mkgunship.py "Gunship.zip" "rips/Gunship.cus"
+uade123 "rips/Gunship.cus"
+```
+
+- The source is the SPS zip, of either release. Both give the same module.
+- The output is a custom module. The script works out the notes by the rules of the game's
+  player, and a small player of our own plays them.
+- It plays at the speed of an NTSC Amiga, as the game counts 60 frames a second.
+- The game adds the sound of a rotor when the music leaves a channel free; that one is
+  left out.
+
+### Wolfpack
+
+```sh
+python3 src/mkwolfpack.py "Wolfpack.zip" "rips/Wolfpack.cus"
+uade123 "rips/Wolfpack.cus"
+```
+
+- The source is the SPS zip.
+- The output is a custom module, made in the same way. The songs were written with
+  Music-X.
+- The tempo is the same on any Amiga, but sounds fade by the frame. Here they do so as on
+  an NTSC Amiga.
+
+### Superstar Ice Hockey
+
+```sh
+python3 src/mksuperstar.py "Superstar Ice Hockey.zip" "rips/Superstar Ice Hockey.cus"
+uade123 "rips/Superstar Ice Hockey.cus"
+```
+
+- The source is the SPS zip.
+- The output is a custom module. The player is part of the game's program, which needs the
+  system. So the script works out the notes by its rules, and a small player of our own
+  plays them, at the speed of an NTSC Amiga.
+- The program never plays the first song.
+- The bass is silent in the game: its wave is a flat line, likely by a mistake. The songs
+  are as in the game, and two follow again with a triangle for the bass.
+
+### Hoversprint
+
+```sh
+python3 src/mkhoversprint.py "Hoversprint.zip" "rips/Hoversprint.cus"
+uade123 "rips/Hoversprint.cus"
+```
+
+- The source is the SPS zip.
+- The output is a custom module. The player is part of the game's program, which needs the
+  system. So the script works out the notes by its rules, and a small player of our own
+  plays them.
+- The game repeats the song, and the module ends after one pass.
+
+### Les Manley in: Search for the King
+
+```sh
+python3 src/mkmanley.py "Les Manley.zip" "rips/Les Manley.cus"
+uade123 "rips/Les Manley.cus"
+```
+
+- The source is the SPS zip.
+- The output is a custom module. The player is part of the game's program, which needs the
+  system. So the script works out the notes by its rules, and a small player of our own
+  plays them, at the speed of an NTSC Amiga.
+- The songs have no names on the disks. Ours are from the rooms they play in.
+- Most songs never end in the game, as two repeats share one counter. The module ends such
+  a song where it goes back after all of it has been heard.
 
 ### Sound Images: Aliex, Orbital Destroyer
 

@@ -102,7 +102,7 @@ def build_module(files: dict[str, bytes]) -> bytes:
     add_setup(asm, FRAME)
     _add_player_functions(asm)
     add_servers(asm, ["unused_server"] * 4)
-    add_texts(asm, "Mouse Trap", "Mouse Trap", "Claude Debussy")
+    add_texts(asm, "Mouse Trap", "Mouse Trap", "Claude Debussy (composer)")
 
     links = {at: _at(target) for at, target in pointers.items()}
     # The game copies its wave to a fixed address. Here it stays in place.
