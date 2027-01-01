@@ -1870,5 +1870,131 @@
       "packing": null,
       "addresses": "Addresses count from 0, with the program's hunks laid end to end"
     }
+  },
+  "starwars": {
+    "title": "Star Wars",
+    "author": "John Williams",
+    "author_source": "the film's theme; the arranger is unknown",
+    "year": 1988,
+    "developer": null,
+    "publisher": "Domark",
+    "platform": "Amiga",
+    "format": "IFF SMUS, as a DeliTracker custom module",
+    "sps": [
+      "0403",
+      "2926",
+      "0939"
+    ],
+    "notes": [
+      "Juergen Friedrich made the Amiga version.",
+      "The game plays the song once, and uses only one of the score's two instruments."
+    ],
+    "rip": {
+      "method": "The song's notes, worked out by the rules of the game's own player, and the game's sounds",
+      "files": [
+        "starwars.smus",
+        "trumpet"
+      ],
+      "packing": null
+    }
+  },
+  "highsteel": {
+    "title": "High Steel",
+    "author": "Scott Joplin",
+    "author_source": "the song, by its name in the score; the arranger is unknown",
+    "year": 1989,
+    "developer": null,
+    "publisher": "Screen 7",
+    "platform": "Amiga",
+    "format": "IFF SMUS, as a DeliTracker custom module",
+    "sps": [
+      "1397"
+    ],
+    "notes": [
+      "The song is Fig Leaf Rag."
+    ],
+    "rip": {
+      "method": "The game's own player, its score and its sound",
+      "files": [
+        "ObjectCode",
+        "FigLeafRag",
+        "HollowSyn"
+      ],
+      "packing": null
+    }
+  },
+  "thedeep": {
+    "title": "The Deep",
+    "author": null,
+    "year": 1988,
+    "developer": null,
+    "publisher": "U.S. Gold",
+    "platform": "Amiga",
+    "format": "IFF SMUS, as a DeliTracker custom module",
+    "sps": [
+      "1218"
+    ],
+    "notes": [
+      "The score is called NewDeep2.",
+      "The player ignores the score's tempo and volumes. Each game has its own."
+    ],
+    "rip": {
+      "method": "The song's notes, worked out by the rules of the game's own player, and the game's sounds",
+      "files": [
+        "test.obj",
+        "beat.smus",
+        "6 sfx files"
+      ],
+      "packing": null
+    }
+  },
+  "phantomfighter": {
+    "title": "Phantom Fighter",
+    "author": null,
+    "year": 1988,
+    "developer": null,
+    "publisher": "Martech",
+    "platform": "Amiga",
+    "format": "IFF SMUS, as a DeliTracker custom module",
+    "sps": [
+      "2995"
+    ],
+    "notes": [
+      "The score is called Beat10.",
+      "The player ignores the score's tempo and volumes. Each game has its own."
+    ],
+    "rip": {
+      "method": "The song's notes, worked out by the rules of the game's own player, and the game's sounds",
+      "files": [
+        "test1.obj",
+        "beat.smus",
+        "5 sfx files"
+      ],
+      "packing": null
+    }
+  },
+  "vigilante": {
+    "title": "Vigilante",
+    "author": null,
+    "year": 1989,
+    "developer": "Emerald Software",
+    "publisher": "U.S. Gold",
+    "platform": "Amiga",
+    "format": "IFF SMUS, as a DeliTracker custom module",
+    "sps": [
+      "1188"
+    ],
+    "notes": [
+      "The player ignores the score's tempo and volumes. Each game has its own."
+    ],
+    "rip": {
+      "method": "The song's notes, worked out by the rules of the game's own player, and the game's sounds",
+      "files": [
+        "test.obj",
+        "beat.smus",
+        "5 sfx files"
+      ],
+      "packing": null
+    }
   }
 }

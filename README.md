@@ -11,6 +11,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Conan: The Cimmerian | SPS 2657 | 25 | `mkwff.py` |
 | Deluxe Strip Poker | SPS 1022 | 1 | `mkcds.py` |
 | GFL Championship Baseball | SPS 2571 | 1 | `mkbaseball.py` |
+| High Steel | SPS 1397 | 1 | `mkhighsteel.py` |
 | Hoyle's Book of Games 3 | SPS 2085 | 13 | `mkhoyle3.py` |
 | Moebius | SPS 1385 | 31 | `mkmoebius.py` |
 | Monkey Island 2: LeChuck's Revenge | English (SPS 0020) | 84 | `mkimuse.py` |
@@ -49,6 +50,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Omni-Play Basketball | SPS 2548 | 7 | `mkomniplay.py` |
 | Orbital Destroyer | SPS 2230 | 5 | `mksoundimages.py` |
 | P.O.W. | SPS 0080 | 1 | `mkactionware.py` |
+| Phantom Fighter | SPS 2995 | 1 | `mkmusicmachine.py` |
 | Quadrel | SPS 0380, 2407 | 1 | `mkloriciel.py` |
 | Recognize Me | SPS 1916 | 1 | `mkinfogrames.py` |
 | Rise of the Dragon | English (SPS 1793), German (SPS 2938) | 59 | `mkdragon.py` |
@@ -58,8 +60,10 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Space Ranger | SPS 0763 | 3 | `mkspaceranger.py` |
 | Spider-Man and Captain America in Dr. Doom's Revenge! | US (SPS 1496) | 2 | `mksonix.py` |
 | Spot: The Computer Game | SPS 1558 | 31 | `mksonix.py` |
+| Star Wars | SPS 0403, 2926, 0939 | 1 | `mkstarwars.py` |
 | Tass Times in Tonetown | SPS 0390 | 3 | `mktasstimes.py` |
 | Test Drive | SPS 0089; same music in SPS 2094 | 5 | `mktestdrive.py` |
+| The Deep | SPS 1218 | 1 | `mkmusicmachine.py` |
 | The Games: Winter Edition | SPS 2892, 2893 | 31 | `mkwinter.py` |
 | The Light Corridor | SPS 0526 | 1 | `mkinfogrames.py` |
 | The Quest for the Time-Bird | SPS 0564, French (SPS 2343) | 9 | `mkinfogrames.py` |
@@ -71,6 +75,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Times of Lore | SPS 2777 | 11 | `mktimesoflore.py` |
 | TV Sports: Basketball | Mirrorsoft (SPS 2122) | 1 | `mkbasketball.py` |
 | UMS II - Nations at War | SPS 2137 | 3 | `mkums2.py` |
+| Vigilante | SPS 1188 | 1 | `mkmusicmachine.py` |
 | Waxworks | SPS 1229, 2274, 2394 | 27 | `mkwaxworks.py` |
 | Wayne Gretzky Hockey II | SPS 1317 | 1 | `mkgretzky.py` |
 | Welltris | SPS 1622 | 8 | `mkwelltris.py` |
@@ -610,6 +615,41 @@ uade123 rips/Carlos/music1.mod
 - The songs share their samples, which are files of their own. The script joins them.
 - `music0` names one sample twice. The game's loader then leaves the second instrument
   empty. Here it has its sample.
+
+### The Deep, Phantom Fighter and Vigilante
+
+```sh
+python3 src/mkmusicmachine.py "The Deep.zip" "rips/The Deep.cus"
+uade123 "rips/The Deep.cus"
+```
+
+- The source is the SPS zip. The games share a disk format of their own.
+- The output is a custom module. The song is a Sonix score, but the game takes only the
+  notes from it, and has its own sounds, volumes and speed. The script works out the
+  notes by its rules, and a small player of our own plays them.
+- The songs repeat in the game.
+
+### Star Wars
+
+```sh
+python3 src/mkstarwars.py "Star Wars.zip" "rips/Star Wars.cus"
+uade123 "rips/Star Wars.cus"
+```
+
+- The source is the SPS zip, of either release or of the compilation with Licence to Kill.
+- The output is a custom module, made in the same way. The game plays the tune with a
+  sampled trumpet and the bass with half a sine wave.
+
+### High Steel
+
+```sh
+python3 src/mkhighsteel.py "High Steel.zip" "rips/High Steel.cus"
+uade123 "rips/High Steel.cus"
+```
+
+- The source is the SPS zip.
+- The output is a custom module, played by the game's own code. The song is a Sonix score
+  of Scott Joplin's Fig Leaf Rag, which repeats in the game.
 
 ### Sound Images: Aliex, Orbital Destroyer
 
