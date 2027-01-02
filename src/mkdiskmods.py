@@ -53,7 +53,11 @@ class Module:
     start: int
     size: int
     crc: int
+    # If they lie apart: start and size, or the name of a file and size
+    samples: tuple[tuple[int | str, int], ...] = ()
 
+
+MED_TAG, OTHER_TAG = b"MMD0", b"RLSM"  # Vikings has a name of its own for it
 
 GAMES = {
     "advancedfruitmachinesimulator": {
@@ -63,6 +67,21 @@ GAMES = {
     "amigaspielesammlungband1": {
         "jumbo.space.ende": Module("menu", 37636, 168436, 0x0A7765EA),
         "jumbo.mega-roll": Module("rc", 37546, 97224, 0x655FB534),
+    },
+    "beambender": {
+        "introduction": Module("music_y", 0, 58820, 0xA1F722AE),
+        "midnightgroove": Module("music_a", 0, 35016, 0xBF7D0E36),
+        "bunnys riddm": Module("music_b", 0, 36130, 0x6BC7D97E),
+        "in a blue funk": Module("music_c", 0, 34798, 0x12D91B0A),
+        "et cetera (new)": Module("music_d", 0, 32960, 0x7ECED0A4),
+        "original sound": Module("music_e", 0, 32902, 0x3F7D1EC2),
+        "creepy noise": Module("music_f", 0, 33196, 0x850786B2),
+        "trump n dump": Module("music_g", 0, 34354, 0x8EA61F3B),
+        "bunnys latest": Module("music_h", 0, 34584, 0x17168B65),
+        "freaks": Module("music_i", 0, 26818, 0xC3AB922E),
+        "the spirit of it": Module("music_j", 0, 29974, 0xD90FE7F7),
+        "hiscore": Module("music_x", 0, 18608, 0x9FAB2935),
+        "the end": Module("music_w", 0, 38456, 0x86AB79FE),
     },
     "billiardsiisimulator": {
         "BILLe": Module("contact.mod", 0, 31774, 0xFF782DB4),
@@ -96,6 +115,90 @@ GAMES = {
     "ecophantoms": {
         "ecomix2": Module("tune", 0, 112480, 0x3BAF2157),
     },
+    "espionage": {
+        "the game to play": Module(
+            "the game to play",
+            0,
+            106240,
+            0xEAFEE79C,
+            (
+                ("bassdrum2", 3000),
+                ("popsnare2", 4000),
+                ("hihat2", 2000),
+                ("electom", 3000),
+                ("claps1", 2300),
+                ("funkbass", 5300),
+                ("jetes", 9600),
+                ("blast", 9900),
+                ("panflute", 9900),
+                ("heavysynth", 9800),
+                ("licks", 6200),
+                ("marimba", 8000),
+                ("nice", 6600),
+                ("metalkeys", 9400),
+                ("organ", 6400),
+            ),
+        ),
+    },
+    "evilgarden": {
+        "title": Module(
+            "title",
+            0,
+            110946,
+            0xAEDB187C,
+            (
+                ("hooman", 6500),
+                ("hihat1", 1400),
+                ("bassdrum4", 3500),
+                ("deepbass", 8200),
+                ("snare5", 4000),
+                ("koto", 7100),
+                ("leader", 3400),
+                ("nightmare", 9900),
+                ("electom", 3000),
+                ("outlaw", 8400),
+                ("mechanic1", 7500),
+                ("demonpresent2", 8474),
+                ("evilgarden1", 9042),
+                ("evilgarden2", 8800),
+                ("demonpresent1", 8842),
+            ),
+        ),
+        "winner": Module(
+            "winner",
+            0,
+            65636,
+            0x6DA5275F,
+            (
+                ("bassdrum4", 3500),
+                ("shaker", 2300),
+                ("snare5", 4000),
+                ("hihat1", 1400),
+                ("monsterbass", 9000),
+                ("nightmare", 9900),
+                ("touch", 9200),
+                ("electom", 3000),
+                ("outlaw", 8400),
+            ),
+        ),
+        "game": Module(
+            "game",
+            0,
+            64612,
+            0x474817D6,
+            (
+                ("bassdrum4", 3500),
+                ("shaker", 2300),
+                ("snare5", 4000),
+                ("hihat1", 1400),
+                ("monsterbass", 9000),
+                ("nightmare", 9900),
+                ("touch", 9200),
+                ("electom", 3000),
+                ("outlaw", 8400),
+            ),
+        ),
+    },
     "firehawk": {
         "firehawk": Module("firehawk", 0, 65118, 0x9CCDDEF2),
     },
@@ -111,12 +214,43 @@ GAMES = {
     "germcrazy": {
         "tune": Module("tune.chp", 0, 202216, 0xEFD8523E),
     },
+    "gravity": {
+        "riemann": Module(
+            "disk 0",
+            0x16A00,
+            82734,
+            0x6B9565D3,
+            (
+                (0x1CA00, 8800),
+                (0x1EE00, 9900),
+                (0x21600, 9900),
+                (0x23E00, 9400),
+                (0x26400, 3500),
+                (0x27200, 8402),
+                (0x29400, 3400),
+                (0x2A200, 2000),
+                (0x2AA00, 3500),
+                (0x1B600, 4900),
+            ),
+        ),
+    },
     "heartofthedragon": {
         "approach": Module("strack1", 0, 79750, 0x4ACBF2C2),
     },
     "highseastrader": {
         "hst": Module("mod.hst", 0, 65962, 0x2E26D78A),
         "intro": Module("mod.intro", 0, 79026, 0x48406B3F),
+    },
+    "humansiii": {
+        "high": Module("mod.high", 0, 197856, 0xE54636B2),
+        "evo": Module("mod.evo", 0, 32796, 0x837228A6),
+        "moon": Module("moonmusic.crm", 0, 41772, 0x0FF8CA1D),
+        "egypt": Module("egyptmusic.crm", 0, 40198, 0xD5A928D3),
+        "japan": Module("japanmusic.crm", 0, 30686, 0x86DCF3F2),
+        "china": Module("chinamusic.crm", 0, 38110, 0x81F44391),
+        "viking": Module("vikingmusic.crm", 0, 34340, 0x698220F5),
+        "camelot": Module("camelotmusic.crm", 0, 59792, 0x6D81EDAF),
+        "forest": Module("forestmusic.crm", 0, 33290, 0xEC073B44),
     },
     "hungaryforfun": {
         "imagine--(short)": Module("menu.exe", 88898, 25130, 0x16AF10F5),
@@ -171,6 +305,12 @@ GAMES = {
     "soccerteammanager": {
         "tunder of fire": Module("mac", 0, 105518, 0xE27FCE46),
     },
+    "sophelie": {
+        "sophelie": Module("disk 0", 0x22000, 158426, 0x079C0A5B),
+        "sophelie 2bis": Module("disk 0", 0x71200, 43732, 0xBD15F5C5),
+        "vent": Module("disk 0", 0x57000, 73674, 0x46E7BB33),
+        "essai": Module("disk 0", 0x8A800, 33880, 0x5F1C3137),
+    },
     "strikefleet": {
         "jason": Module("strikeiv.prg", 3816, 207550, 0x8ED3512E),
     },
@@ -201,6 +341,10 @@ GAMES = {
     "worldcupalltimegreats": {
         "wcup": Module("wcup", 67948, 92456, 0x9B60BE9C),
     },
+    "worldrugby": {"cricket": Module("disk 0", 0x96000, 99292, 0x3E476295)},
+    "vikings": {
+        "vm": Module("vm", 0, 102154, 0x5E8066F2),
+    },
 }
 
 
@@ -209,18 +353,28 @@ def _files(source: Path) -> list[tuple[str, bytes]]:
     files = []
     for number, disk in enumerate(read_disks(source)):
         try:
-            files += [(n.rpartition("/")[2], data) for n, data in adf_tree(disk)]
+            tree = [(n.rpartition("/")[2], data) for n, data in adf_tree(disk)]
         except GameError:
-            files.append((f"disk {number}", disk))
+            tree = []
+        files += tree or [(f"disk {number}", disk)]
     return files
 
 
 def _find(module: Module, files: list[tuple[str, bytes]]) -> bytes | None:
+    by_name = dict(files)
     for name, data in files:
-        song = data[module.start : module.start + module.size]
+        if name != module.file:
+            continue
+        end = module.start + module.size
+        if module.samples:
+            end -= sum(size for _, size in module.samples)
+        song = data[module.start : end]
+        for at, size in module.samples:
+            source = data[at:] if isinstance(at, int) else by_name.get(at, b"")
+            song += source[:size]
         song = song.ljust(module.size, b"\0")  # Khalaan's last sample is cut short
-        if name == module.file and zlib.crc32(song) == module.crc:
-            return song
+        if zlib.crc32(song) == module.crc:
+            return MED_TAG + song[4:] if song.startswith(OTHER_TAG) else song
     return None
 
 
@@ -233,6 +387,15 @@ def read_game(source: Path) -> tuple[str, dict[str, bytes]]:
         if len(found) == len(modules):
             return game, found
     raise GameError("not a supported game")
+
+
+def _kind(game: str, song: bytes) -> str:
+    """Return the ending that players expect in the name."""
+    if song.startswith(b"MMD"):
+        return song[:4].decode().lower()
+    if song[8:12] == b"EMOD":
+        return "emod"
+    return "p60a" if game == "humansiii" else "mod"  # The Player 6.0A, for Humans III
 
 
 def main() -> None:
@@ -250,7 +413,7 @@ def main() -> None:
     else:
         target.parent.mkdir(parents=True, exist_ok=True)
     for name, song in songs.items():
-        kind = song[:4].decode().lower() if song.startswith(b"MMD") else "mod"
+        kind = _kind(game, song)
         path = target / f"{name}.{kind}" if len(songs) > 1 else target
         path.write_bytes(song)
         print(f"{path}: {len(song)} bytes")

@@ -95,7 +95,7 @@ def ipf_to_adf(ipf: bytes, protected: bool = False) -> bytes:
     for track, raw in ipf_blocks(ipf):
         if len(raw) < 540:
             continue
-        mark, on_track, number, _ = _join_odd_even(raw[:4])
+        mark, on_track, number, _ = join_odd_even(raw[:4])
         sector = raw[28:540]
         if (
             (mark, on_track) == (0xFF, track)
@@ -103,7 +103,7 @@ def ipf_to_adf(ipf: bytes, protected: bool = False) -> bytes:
             and _checksum_ok(raw[20:24], raw[:20])
             and _checksum_ok(raw[24:28], sector)
         ):
-            sectors[track * 11 + number] = _join_odd_even(sector)
+            sectors[track * 11 + number] = join_odd_even(sector)
     if len(sectors) != SECTORS and not protected:
         raise GameError(f"{SECTORS - len(sectors)} unreadable sectors")
     return b"".join(sectors.get(i, bytes(512)) for i in range(SECTORS))
@@ -123,7 +123,7 @@ def _ipf_block(payload: bytes, block: int) -> bytes:
     return out
 
 
-def _join_odd_even(data: bytes) -> bytes:
+def join_odd_even(data: bytes) -> bytes:
     """Undo AmigaDOS's split of a block into its odd bits, then its even bits."""
     spread = bytearray(2 * len(data))
     spread[::2] = data.translate(_SPREAD_HIGH)

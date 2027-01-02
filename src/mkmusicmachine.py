@@ -42,7 +42,7 @@ from collections.abc import Iterator
 from dataclasses import dataclass
 from pathlib import Path
 
-from amigadisk import GameError, _join_odd_even, ipf_blocks, read_images
+from amigadisk import GameError, ipf_blocks, join_odd_even, read_images
 from gameinfo import write_info
 from smus import INSTRUMENT, REST, read_score
 from steps import Credits, Start, Step, build_module
@@ -161,7 +161,7 @@ def read_files(source: Path) -> dict[str, bytes]:
 def _read_track(block: bytes) -> bytes:
     for start in range(3):  # the disk may have a second sync mark here, or not
         parts = range(start, start + PARTS * PART_AND_GAP, PART_AND_GAP)
-        data = _join_odd_even(b"".join(block[p : p + PART] for p in parts))
+        data = join_odd_even(b"".join(block[p : p + PART] for p in parts))
         if len(data) == TRACK + 2:
             *words, checksum = struct.unpack(f">{len(data) // 2}H", data)
             if sum(words) & 0xFFFF == checksum:

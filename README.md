@@ -15,6 +15,8 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Amiga Spielesammlung Band 1 | SPS 2673 | 2 | `mkdiskmods.py` |
 | Archer Maclean's Pool | SPS 1096 | 2 | `mkpool.py` |
 | AutoDuel | SPS 0916 | 6 | `mkslb.py` |
+| Battlemaster | SPS 0635 | 1 | `mkbattlemaster.py` |
+| Beambender | SPS 1233 | 13 | `mkdiskmods.py` |
 | Bill Elliott's NASCAR Challenge | SPS 1676 | 5 | `mknascar.py` |
 | Billiards II Simulator | SPS 1865 | 1 | `mkdiskmods.py` |
 | Blitz Tennis | SPS 2765 | 1 | `mkdiskmods.py` |
@@ -28,6 +30,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Castle of Dr. Brain | US (SPS 1287) | 18 | `mksci.py` |
 | Cattivik: The Videogame | SPS 2752 | 8 | `mkprotracker.py` |
 | Centrefold Squares | SPS 0467 | 1 | `mkcds.py` |
+| Century | SPS 0640 | 2 | `mkcentury.py` |
 | Champion of the Raj | SPS 2300 | 32 | `mkchampionraj.py` |
 | Champions of Krynn | English (SPS 0986) | 1 | `mkssi.py` |
 | Code-Name: Iceman | SPS 0468 | 33 | `mksci0.py` |
@@ -38,33 +41,40 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Conflict: Europe | SPS 0307, 2648 | 1 | `mkconflicteurope.py` |
 | Conquests of Camelot | SPS 1112 | 67 | `mksci0.py` |
 | Conquests of the Longbow | SPS 1968 | 71 | `mksci.py` |
+| Corx | SPS 0930 | 5 | `mkcorx.py` |
 | Crazy Shot | SPS 2404 | 1 | `mkloriciel.py` |
 | Creature | SPS 0846 | 1 | `mkactionware.py` |
 | Crown | SPS 1090 | 6 | `mkprotracker.py` |
 | Curse of the Azure Bonds | SPS 0982 | 3 | `mkslb.py` |
+| D-Day - The Beginning of the End | SPS 0455 | 4 | `mkimpressions.py` |
 | DarkSpyre | SPS 0111 | 1 | `mktrackmods.py` |
 | Das Boot | SPS 1996 | 1 | `mkartech.py` |
 | Das Punica Computerspiel | SPS 1812 | 8 | `mkamos.py` |
 | Death Knights of Krynn | English (SPS 0987) | 7 | `mkssi.py` |
 | Deluxe Strip Poker | SPS 1022 | 1 | `mkcds.py` |
 | Demon's Winter | US (SPS 1995) | 1 | `mkdemonswinter.py` |
+| Der Produzent - Die Welt des Films | SPS 0558 | 18 | `mkproduzent.py` |
 | Der Reeder | SPS 0566 | 12 | `mkdiskmods.py` |
 | Detroit | English (SPS 1861), German (Rüsselsheim, SPS 2215) | 8 | `mkprotracker.py` |
 | Die Kathedrale | SPS 0518 | 1 | `mkprotracker.py` |
 | Dominium | SPS 2846 | 5 | `mkdiskmods.py` |
+| Donk! - The Samurai Duck! | SPS 0647 | 13 | `mkdonk.py` |
 | Dragon Fighter | SPS 1023 | 2 | `mkdiskmods.py` |
 | DragonStrike | SPS 1479 | 5 | `mkdragonstrike.py` |
 | Dreadnoughts | SPS 0861 | 1 | `mkdreadnoughts.py` |
 | EbonStar | SPS 0915 | 1 | `mkebonstar.py` |
 | Eco Phantoms | SPS 2471 | 1 | `mkdiskmods.py` |
 | Eishockey Manager | SPS 2062, Limited Edition (0472) | 1 | `mktrackmods.py` |
+| Espionage | SPS 0011 | 1 | `mkdiskmods.py` |
 | Euro Soccer | SPS 2905 | 1 | `mktrackmods.py` |
 | European Soccer Challenge | SPS 2906 | 1 | `mktrackmods.py` |
 | European Superleague | SPS 0868 | 1 | `mksuperleague.py` |
 | EuroSoccer '88 | SPS 0679 | 1 | `mksource.py` |
+| Evil-Garden | SPS 2847 | 3 | `mkdiskmods.py` |
 | Eye of the Beholder | English (SPS 0116) | 3 | `mkbeholder.py` |
 | Eye of the Beholder II | English (SPS 0834) | 39 | `mkbeholder.py` |
 | Falcon | The game and both mission disks, European and US (SPS 0268, 0269, 0368, 1197, 1205, 1206, 1271, 1754) | 1 | `mkfalcon.py` |
+| Feudal Lords | SPS 2991 | 4 | `mkfeudal.py` |
 | Firehawk | SPS 2624 | 1 | `mkdiskmods.py` |
 | First Person Pinball | SPS 0418 | 4 | `mkpinball.py` |
 | Flamingo Tours | SPS 0328 | 2 | `mkdiskmods.py` |
@@ -74,6 +84,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | GBA Championship Basketball: Two-on-Two | SPS 2948 | 1 | `mkgba.py` |
 | Germ Crazy | SPS 0507 | 1 | `mkdiskmods.py` |
 | GFL Championship Baseball | SPS 2571 | 1 | `mkbaseball.py` |
+| Gravity | SPS 0488 | 1 | `mkdiskmods.py` |
 | Gulp! | SPS 2632 | 6 | `mktrackmods.py` |
 | Gunship | SPS 0658, SPS 1489 | 2 | `mkgunship.py` |
 | HardBall! | SPS 0490 | 4 | `mkhardball.py` |
@@ -88,6 +99,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Hoyle's Book of Games 1 | SPS 2084 | 24 | `mksci0.py` |
 | Hoyle's Book of Games 2 | SPS 2539 | 6 | `mksci0.py` |
 | Hoyle's Book of Games 3 | SPS 2085 | 13 | `mksci.py` |
+| Humans III - Evolution - Lost in Time | SPS 2382 (AGA) | 9 | `mkdiskmods.py` |
 | Hungary for Fun | SPS 1170 | 1 | `mkdiskmods.py` |
 | Indiana Jones and the Fate of Atlantis | English 1.06 (SPS 0851), French (SPS 1639) | 36 | `mkimuse.py` |
 | International Sports Challenge | SPS 2815 | 1 | `mkdiskmods.py` |
@@ -101,12 +113,14 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | King's Quest I (remake) | SPS 1436 | 50 | `mksci.py` |
 | King's Quest IV | SPS 0822 | 70 | `mksci0.py` |
 | King's Quest V | SPS 0348 | 123 | `mksci.py` |
+| Legend of the Lost | SPS 2971 | 3 | `mklegend.py` |
 | Leisure Suit Larry 1 (remake) | SPS 2838 | 39 | `mksci.py` |
 | Leisure Suit Larry 2 | SPS 0193 | 19 | `mksci0.py` |
 | Leisure Suit Larry 3 | SPS 0690 | 59 | `mksci0.py` |
 | Leisure Suit Larry 5 | SPS 2244 | 64 | `mksci.py` |
 | Les Manley in: Search for the King | SPS 2671 | 15 | `mkmanley.py` |
 | Little Computer People | SPS 0912, 0913 | 22 | `mklittlecomputer.py` |
+| Lords of the Realm | SPS 1566, 2445 (AGA) | 21 | `mktrackmods.py` |
 | Lords of the Rising Sun | US (SPS 1779), Mirrorsoft (SPS 0133) | 19 | `mklords.py` |
 | Magic Fly | SPS 0134 | 1 | `mkdiskmods.py` |
 | Match Pairs | SPS 2341 | 13 | `mkmatchpairs.py` |
@@ -145,6 +159,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Snapperazzi | SPS 2534 | 8 | `mktrackmods.py` |
 | Soccer Team Manager | SPS 2618 | 1 | `mkdiskmods.py` |
 | Solitaire's Journey | SPS 1975 | 6 | `mkoctamed.py` |
+| Sophelie | SPS 2325 | 4 | `mkdiskmods.py` |
 | Space Quest I (remake) | SPS 2222 | 71 | `mksci.py` |
 | Space Quest III | English (SPS 0292) | 20 | `mksci0.py` |
 | Space Quest III (German) | SPS 0579 | 23 | `mksci.py` |
@@ -194,18 +209,23 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | TV Sports: Basketball | Mirrorsoft (SPS 2122) | 1 | `mkbasketball.py` |
 | Ultima III: Exodus | US (SPS 2800) | 10 | `mkultima4.py` |
 | Ultima IV: Quest of the Avatar | US (SPS 1390) | 26 | `mkultima4.py` |
+| Ultimate Soccer Manager | SPS 2613 | 2 | `mkimpressions.py` |
 | UMS II - Nations at War | SPS 2137 | 3 | `mkums2.py` |
 | Vigilante | SPS 1188 | 1 | `mkmusicmachine.py` |
+| Vikings - Fields of Conquest | SPS 0926 | 1 | `mkdiskmods.py` |
+| Vortex | SPS 1412 | 1 | `mkvortex.py` |
 | War Machine | SPS 2074, 2075 | 1 | `mkdiskmods.py` |
 | Wargame Construction Set | SPS 1464 | 1 | `mkdiskmods.py` |
 | Waxworks | SPS 1229, 2274, 2394 | 27 | `mkwaxworks.py` |
 | Wayne Gretzky Hockey II | SPS 1317 | 1 | `mkgretzky.py` |
 | Welltris | SPS 1622 | 8 | `mkwelltris.py` |
 | Wembley International Soccer | SPS 1704 | 1 | `mkwembley.py` |
+| Wild Cup Soccer | SPS 0229 | 10 | `mkwildcup.py` |
 | Windwalker | SPS 1391 | 6 | `mkslb.py` |
 | Wolfpack | SPS 0255 | 3 | `mkwolfpack.py` |
 | Wonderland | SPS 0277 | 6 | `mkmagnetic.py` |
 | World Cup - All Time Greats | SPS 2620 | 1 | `mkdiskmods.py` |
+| World Rugby | SPS 2544 | 1 | `mkdiskmods.py` |
 | Wrangler | SPS 2980 | 2 | `mkwrangler.py` |
 
 ## Usage
@@ -1339,7 +1359,7 @@ uade123 "rips/Prince of Persia.cus"
 - The player sets its timer anew for each note, so the tempo depends a little on the speed of
   the processor. In UADE the songs are about 1 % slower than written, and short ones up to 2 %.
 
-### Trackers: DarkSpyre, Snapperazzi and eight others
+### Trackers: DarkSpyre, Snapperazzi and nine others
 
 ```sh
 python3 src/mktrackmods.py "DarkSpyre.zip" rips/DarkSpyre.mod
@@ -1347,13 +1367,15 @@ uade123 rips/DarkSpyre.mod
 ```
 
 - The source is the SPS zip of DarkSpyre, Eishockey Manager, Euro Soccer, European Soccer
-  Challenge, Gulp!, Helicopter Mission, Hopp oder Top, Snapperazzi, Star Trash or Trained
-  Assassin.
+  Challenge, Gulp!, Helicopter Mission, Hopp oder Top, Lords of the Realm, Snapperazzi, Star
+  Trash or Trained Assassin.
 - The output is a tracker module as the game has it, or a folder with one for each song. Star
   Trash's and Trained Assassin's are from Soundtracker, with 15 instruments.
 - Five of the games have disks with tracks in a format of their own, which the script reads.
 - Euro Soccer's disk also names tunes for a match won and lost, which the script doesn't find.
   Hopp oder Top's effects, also a module, are left out.
+- Lords of the Realm has 20 short pieces in one module, each repeating by itself. They are
+  split into modules of their own, as a player would only find the first.
 
 ### AMOS: The Cool Croc Twins, Spelling Fair and three others
 
@@ -1371,7 +1393,7 @@ uade123 "rips/The Cool Croc Twins.cus"
   modules. The fades that programs add are left out.
 - Songs named in the game have that name, and those of Spelling Fair that of their file.
 
-### Trackers: Der Reeder, Super Sport Challenge, Dominium and 34 others
+### Trackers: Der Reeder, Super Sport Challenge, Dominium and 42 others
 
 ```sh
 python3 src/mkdiskmods.py "Der Reeder.zip" "rips/Der Reeder"
@@ -1380,7 +1402,9 @@ uade123 "rips/Der Reeder/title.mod"
 
 - The source is the SPS zip of a game that the list above gives `mkdiskmods.py` for.
 - The modules lie unpacked on the disks, as files or inside a program, and are copied as
-  they are. They are from ProTracker, Soundtracker and OctaMED.
+  they are. They are from ProTracker, Soundtracker, MED, QuadraComposer and The Player 6.0A.
+- Espionage, Evil-Garden and Gravity have their songs and samples apart; the script joins
+  them. Vikings has a tag of its own on its MED module, which gets the usual one.
 - Each is known by its checksum, as some games have different files by the same name.
 - Modules that Modland has under the same title are left out, and so are the seven of Der
   Reeder that are only sound effects.
@@ -1397,6 +1421,112 @@ uade123 "rips/The Kristal.cus"
 - The third voice is shorter than the others, so it takes three rounds (154 seconds) until
   the song starts over as a whole. The module ends there.
 - The US release has the same song, but plays it faster on an American Amiga.
+
+### Impressions: D-Day, Ultimate Soccer Manager
+
+```sh
+python3 src/mkimpressions.py "D-Day - The Beginning of the End.zip" "rips/D-Day - The Beginning of the End.cus"
+uade123 "rips/D-Day - The Beginning of the End.cus"
+```
+
+- The source is the SPS zip of either game.
+- The songs have ProTracker's notes, but packed for a player that comes with each music
+  file. The module calls that player.
+- The games repeat their songs forever. The module finds where each starts over, and ends it
+  there.
+
+### Feudal Lords, Legend of the Lost
+
+```sh
+python3 src/mkfeudal.py "Feudal Lords.zip" "rips/Feudal Lords.cus"
+uade123 "rips/Feudal Lords.cus"
+python3 src/mklegend.py "Legend of the Lost.zip" "rips/Legend of the Lost.cus"
+uade123 "rips/Legend of the Lost.cus"
+```
+
+- The source is the SPS zip. Both are also by Impressions, and have tracker songs in a
+  format of their own.
+- The output is one module with the game's own player.
+- Modland has the first two songs of Feudal Lords, turned into ProTracker modules. The other
+  two, which play once and stop, are new.
+
+### Der Produzent
+
+```sh
+python3 src/mkproduzent.py "Der Produzent.zip" "rips/Der Produzent"
+uade123 "rips/Der Produzent/kom.mod"
+```
+
+- The source is the SPS zip. The output is a ProTracker module for each song.
+- The game packs notes and samples apart, so that two short tunes can share their samples.
+
+### Corx
+
+```sh
+python3 src/mkcorx.py "Corx.zip" "rips/Corx.cus"
+uade123 "rips/Corx.cus"
+```
+
+- The title tune and the four songs of the game, by Peter Kummert, with the game's own
+  player.
+- The disk has no files, so the script takes them from fixed places.
+
+### Wild Cup Soccer
+
+```sh
+python3 src/mkwildcup.py "Wild Cup Soccer.zip" "rips/Wild Cup Soccer.cus"
+uade123 "rips/Wild Cup Soccer.cus"
+```
+
+- Songs and jingles by Steve Morgan, with the game's own player.
+- The last three are in the program, but the game never plays them. Their speed is a guess.
+
+### Battlemaster
+
+```sh
+python3 src/mkbattlemaster.py "Battlemaster.zip" "rips/Battlemaster.cus"
+uade123 "rips/Battlemaster.cus"
+```
+
+- The title tune, recorded from a MIDI keyboard in the format of Yamaha's sequencers, with
+  the game's own player.
+
+### Donk! - The Samurai Duck!
+
+```sh
+python3 src/mkdonk.py "Donk.zip" "rips/Donk! - The Samurai Duck!"
+uade123 "rips/Donk! - The Samurai Duck!/title.mod"
+```
+
+- The source is the SPS zip. The output is a ProTracker module for each song, by Carl Jermy.
+- The disks are in the encrypted PDOS format. The script finds the songs by their places in
+  the program.
+- The names are ours. Which song goes with which level is read from the program's table, and
+  not checked in the game.
+
+### Vortex
+
+```sh
+python3 src/mkvortex.py "Vortex.zip" "rips/Vortex.cus"
+uade123 "rips/Vortex.cus"
+```
+
+- The song is a stream of MIDI bytes, played with the game's own player and samples.
+- The disk's format is the game's own, and so is the packer.
+
+### Century
+
+```sh
+python3 src/mkcentury.py "Century.zip" "rips/Century.cus"
+uade123 "rips/Century.cus"
+```
+
+- The songs look like tracker modules, but the game's player treats them in its own way. It
+  is tied up with the rest of the program, so the script works out the notes by its rules.
+- The module keeps its mistakes: volumes that come late, and samples that start with a
+  click, as they play from the start of their files.
+- The second song, for a low score, would after two rounds run into a pattern it doesn't
+  have. The module ends there.
 
 ### Sound Images: Aliex, Orbital Destroyer
 

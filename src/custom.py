@@ -21,10 +21,14 @@
 # SOFTWARE.
 """The DeliTracker side of a custom module: what is the same whatever it plays."""
 
+from collections.abc import Container, Iterable
+from itertools import pairwise
+
 from amigahunk import Assembler
 
 JSR, RTS = 0x4EB9, 0x4E75
 BRA, BNE, BEQ = 0x6000, 0x6600, 0x6700
+BHI, BLS, BCS = 0x6200, 0x6300, 0x6500
 SAVE = (0x48E7, 0x3F3E)  # movem.l d2-d7/a2-a6,-(sp)
 RESTORE = (0x4CDF, 0x7CFC)
 CALL_A0 = 0x4E90
@@ -91,6 +95,42 @@ def add_setup(asm: Assembler, frame: int) -> None:
     asm.words(0x5283, 0x0C43, 11)
     asm.branch(BNE, "next_old")
     asm.words(0x206D, 80, CALL_A0, *RESTORE, RTS)  # dtg_AudioFree
+
+
+def find_addresses(data: bytes, load: int, targets: Container[int]) -> set[int]:
+    """Return where `data`, made to run at `load`, has an address among the targets."""
+    return {
+        load + at
+        for at in range(0, len(data) - 3, 2)
+        if int.from_bytes(data[at : at + 4]) in targets
+    }
+
+
+def add_parts(
+    asm: Assembler, parts: dict[int, bytes], addresses: set[int], labels: Iterable[int]
+) -> None:
+    """Add code and data made to run at fixed places, so that they run anywhere.
+
+    The keys of `parts` are those places. `addresses` is where there is an address to
+    change, and `labels` the places the caller needs; they become `at_` and the place.
+    """
+    values = {}
+    for load, data in parts.items():
+        for at in addresses:
+            if load <= at < load + len(data):
+                values[at] = int.from_bytes(data[at - load : at - load + 4])
+    wanted = {*labels, *values.values()}
+    for load, data in parts.items():
+        end = load + len(data)
+        asm.align(4)
+        edges = {load, end, *wanted, *values, *(at + 4 for at in values)}
+        for at, after in pairwise(sorted(e for e in edges if load <= e <= end)):
+            if at in wanted:
+                asm.label(f"at_{at:x}")
+            if at in values:
+                asm.words(f"at_{values[at]:x}")
+            else:
+                asm.blob(data[at - load : after - load])
 
 
 def add_servers(asm: Assembler, handlers: list[str]) -> None:

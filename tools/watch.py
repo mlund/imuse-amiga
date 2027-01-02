@@ -4,7 +4,8 @@ usage: watch.py DISK KICKSTART OUT [--for SECONDS] [INPUT@SECOND ...]
 
 Helps when a disk has tracks of its own, or its music can't be found: the game loads
 and unpacks it for us. DISK is an IPF or ADF, or a zip with them. An INPUT is fire,
-click or a key such as space or f1. OUT is a folder, which gets:
+click, a key such as space or f1, or disk2 to change the disk. OUT is a folder, which
+gets:
 
     sound.csv            sound chip writes: time, register, value, code address
     chip.bin, slow.bin   the memory at the end, from address 0 and 0xC00000
@@ -35,7 +36,7 @@ WRITE = re.compile(
 NOTE_PERIODS = 8  # as many on one channel are a tune, or an engine; fewer a recording
 
 
-def _inputs(wanted: list[str]) -> list[str]:
+def _inputs(wanted: list[str], disks: list[Path]) -> list[str]:
     flags = []
     for entry in wanted:
         what, _, second = entry.partition("@")
@@ -43,6 +44,9 @@ def _inputs(wanted: list[str]) -> list[str]:
             flags += ["--joy-after", second, "red", "200"]
         elif what == "click":
             flags += ["--click-after", second, "left", "200"]
+        elif what.startswith("disk"):
+            disk = disks[int(what[4:]) - 1]
+            flags += ["--insert-disk-after", second, "df0", str(disk)]
         else:
             flags += ["--press-after", second, what]
     return flags
@@ -67,8 +71,8 @@ def run(options: argparse.Namespace) -> list[tuple[float, int, int, int]]:
         sys.exit("Copperline not found: set COPPERLINE")
     out, seconds = options.out.resolve(), str(options.seconds)
     command = [program, "--factory", "--model", "A500", "--noaudio"]
-    command += [options.kickstart.resolve(), *_disks(options.disk.resolve(), out)]
-    command += _inputs(options.inputs)
+    disks = _disks(options.disk.resolve(), out)
+    command += [options.kickstart.resolve(), *disks, *_inputs(options.inputs, disks)]
     watches = [{"MMIO": SOUND, "MAXHITS": "10000000"}]
     for name, start in MEMORY.items():
         dump = f"{start:X}:{HALF_MB:X}:{out / name}"

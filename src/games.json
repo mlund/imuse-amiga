@@ -5172,5 +5172,420 @@
       ],
       "packing": null
     }
+  },
+  "beambender": {
+    "title": "Beambender",
+    "author": "Mark Wittmann, Bernd Aichinger",
+    "author_source": "Sample names (\"bbtheme by mark\", \"blown up\") and the end text on the disk, which credits \"Music & FX\"",
+    "year": 1998,
+    "developer": null,
+    "publisher": "Epic Marketing",
+    "platform": "Amiga",
+    "format": "QuadraComposer",
+    "sps": [
+      "1233"
+    ],
+    "notes": [
+      "The file music_z has only sound effects."
+    ],
+    "rip": {
+      "method": "Modules copied from the disks",
+      "files": [
+        "music_a to music_j, music_w to music_y"
+      ],
+      "packing": null
+    }
+  },
+  "produzent": {
+    "title": "Der Produzent - Die Welt des Films",
+    "author": null,
+    "year": 1996,
+    "developer": null,
+    "publisher": "Games 4 Europe",
+    "platform": "Amiga",
+    "format": "ProTracker",
+    "sps": [
+      "0558"
+    ],
+    "notes": [
+      "The notes and samples are in separate files on the disks."
+    ],
+    "rip": {
+      "method": "Modules put together from their notes and samples",
+      "files": [
+        "18 files sng.*, and 17 files smp.*"
+      ],
+      "packing": "LZSS, and differences for the samples"
+    }
+  },
+  "dday": {
+    "title": "D-Day - The Beginning of the End",
+    "author": null,
+    "year": 1994,
+    "developer": null,
+    "publisher": "Impressions",
+    "platform": "Amiga",
+    "format": "ProTracker notes, packed for the game's own player",
+    "sps": [
+      "0455"
+    ],
+    "notes": [
+      "The song names are ours."
+    ],
+    "rip": {
+      "method": "The game's own player and its songs, in a custom module",
+      "files": [
+        "title.mus",
+        "ingame.mus"
+      ],
+      "packing": null
+    }
+  },
+  "ultimatesoccermanager": {
+    "title": "Ultimate Soccer Manager",
+    "author": null,
+    "year": 1995,
+    "developer": null,
+    "publisher": "Impressions",
+    "platform": "Amiga",
+    "format": "ProTracker notes, packed for the game's own player",
+    "sps": [
+      "2613"
+    ],
+    "notes": [],
+    "rip": {
+      "method": "The game's own player and its songs, in a custom module",
+      "files": [
+        "title.mus",
+        "ingame.mus"
+      ],
+      "packing": null
+    }
+  },
+  "corx": {
+    "title": "Corx",
+    "author": "Peter Kummert",
+    "author_source": "Title screen: \"Soundtrack by Peter Kummert\"",
+    "year": 1992,
+    "developer": null,
+    "publisher": "Starbyte",
+    "platform": "Amiga",
+    "format": "ProTracker notes, packed for the game's own player",
+    "sps": [
+      "0930"
+    ],
+    "notes": [
+      "Songs 3 to 5 start further on in song 2's list of patterns, as the game does."
+    ],
+    "rip": {
+      "method": "The game's own player and its songs, in a custom module",
+      "files": [
+        "tracks of the disk"
+      ],
+      "packing": null
+    }
+  },
+  "wildcupsoccer": {
+    "title": "Wild Cup Soccer",
+    "author": "Steve Morgan",
+    "author_source": "Credits in the game: \"Music and SFX by Steve Morgan, SFX driver by Colin Hughes\"",
+    "year": 1994,
+    "developer": null,
+    "publisher": "Millennium",
+    "platform": "Amiga",
+    "format": "The game's own, with a list of patterns for each voice",
+    "sps": [
+      "0229"
+    ],
+    "notes": [
+      "The game never plays the last three songs; their speed is a guess."
+    ],
+    "rip": {
+      "method": "The game's own player and its songs, in a custom module",
+      "files": [
+        "the program"
+      ],
+      "packing": null
+    }
+  },
+  "battlemaster": {
+    "title": "Battlemaster",
+    "author": null,
+    "year": 1990,
+    "developer": null,
+    "publisher": "PSS",
+    "platform": "Amiga",
+    "format": "A MIDI recording in the format of Yamaha's sequencers (\"COM-ESEQ\"), with raw samples",
+    "sps": [
+      "0635"
+    ],
+    "rip": {
+      "method": "The game's own player and its song, in a custom module",
+      "files": [
+        "places on the disk"
+      ],
+      "packing": null
+    }
+  },
+  "gravity": {
+    "title": "Gravity",
+    "author": null,
+    "year": 1990,
+    "developer": null,
+    "publisher": "Image Works",
+    "platform": "Amiga",
+    "format": "Soundtracker, 15 samples",
+    "sps": [
+      "0488"
+    ],
+    "rip": {
+      "method": "The tracker modules, copied from the disk",
+      "files": [
+        "places on the disk"
+      ],
+      "packing": null
+    }
+  },
+  "humansiii": {
+    "title": "Humans III - Evolution - Lost in Time",
+    "author": null,
+    "year": 1996,
+    "developer": null,
+    "publisher": "Gametek",
+    "platform": "Amiga",
+    "format": "The Player 6.0A",
+    "sps": [
+      "2382"
+    ],
+    "rip": {
+      "method": "The tracker modules, copied from the disk",
+      "files": [
+        "places on the disk"
+      ],
+      "packing": null
+    }
+  },
+  "sophelie": {
+    "title": "Sophelie",
+    "author": null,
+    "year": 1990,
+    "developer": null,
+    "publisher": "New Deal Productions",
+    "platform": "Amiga",
+    "format": "ProTracker",
+    "sps": [
+      "2325"
+    ],
+    "notes": [
+      "\"essai\" (a test) is a short loop; the game may not play it."
+    ],
+    "rip": {
+      "method": "The tracker modules, copied from the disk",
+      "files": [
+        "places on the disk"
+      ],
+      "packing": null
+    }
+  },
+  "worldrugby": {
+    "title": "World Rugby",
+    "author": null,
+    "year": 1992,
+    "developer": null,
+    "publisher": "Zeppelin Platinum",
+    "platform": "Amiga",
+    "format": "ProTracker",
+    "sps": [
+      "2544"
+    ],
+    "rip": {
+      "method": "The tracker modules, copied from the disk",
+      "files": [
+        "places on the disk"
+      ],
+      "packing": null
+    }
+  },
+  "espionage": {
+    "title": "Espionage",
+    "author": null,
+    "year": 1988,
+    "developer": null,
+    "publisher": "Grandslam",
+    "platform": "Amiga",
+    "format": "Soundtracker, 15 samples",
+    "sps": [
+      "0011"
+    ],
+    "rip": {
+      "method": "The song and its samples, joined into a module",
+      "files": [
+        "the game to play",
+        "15 sample files"
+      ],
+      "packing": null
+    }
+  },
+  "feudallords": {
+    "title": "Feudal Lords",
+    "author": null,
+    "year": 1991,
+    "developer": null,
+    "publisher": "Impressions",
+    "platform": "Amiga",
+    "format": "Tracker songs, changed for the game's own player",
+    "sps": [
+      "2991"
+    ],
+    "notes": [
+      "Modland has the title tune and the first game tune as modules."
+    ],
+    "rip": {
+      "method": "The game's own player and its songs, in a custom module",
+      "files": [
+        "intromusic.prg",
+        "gamemusic.prg"
+      ],
+      "packing": null
+    }
+  },
+  "donk": {
+    "title": "Donk! - The Samurai Duck!",
+    "author": "Carl Jermy",
+    "author_source": "Song titles: \"©1993 C.Jermy\"; the first name from Modland",
+    "year": 1993,
+    "developer": null,
+    "publisher": "Supervision",
+    "platform": "Amiga",
+    "format": "ProTracker",
+    "sps": [
+      "0647"
+    ],
+    "rip": {
+      "method": "The tracker modules, unpacked from the disks",
+      "files": [
+        "places on the disks"
+      ],
+      "packing": "\"LaZ\", the disks in Rob Northen's PDOS format"
+    }
+  },
+  "legendofthelost": {
+    "title": "Legend of the Lost",
+    "author": null,
+    "year": 1990,
+    "developer": null,
+    "publisher": "Impressions",
+    "platform": "Amiga",
+    "format": "Tracker songs, changed for the game's own player",
+    "sps": [
+      "2971"
+    ],
+    "rip": {
+      "method": "The game's own player and its songs, in a custom module",
+      "files": [
+        "b_legend",
+        "tune1.cpx",
+        "tune2.cpx",
+        "tune3.cpx"
+      ],
+      "packing": null
+    }
+  },
+  "evilgarden": {
+    "title": "Evil-Garden",
+    "author": null,
+    "year": 1989,
+    "developer": null,
+    "publisher": "Demonware",
+    "platform": "Amiga",
+    "format": "Soundtracker, 15 samples",
+    "sps": [
+      "2847"
+    ],
+    "rip": {
+      "method": "The songs and their samples, joined into modules",
+      "files": [
+        "songs",
+        "sample files"
+      ],
+      "packing": null
+    }
+  },
+  "vortex": {
+    "title": "Vortex",
+    "author": null,
+    "year": 1988,
+    "developer": "Visionary Design",
+    "publisher": null,
+    "platform": "Amiga",
+    "format": "A stream of MIDI bytes, with samples",
+    "sps": [
+      "1412"
+    ],
+    "rip": {
+      "method": "The game's own player, its song and samples, in a custom module",
+      "files": [],
+      "packing": "The game's own, on tracks of its own format"
+    }
+  },
+  "century": {
+    "title": "Century",
+    "author": null,
+    "year": 1991,
+    "developer": null,
+    "publisher": "Software 2000",
+    "platform": "Amiga",
+    "format": "Tracker songs, changed for the game's own player",
+    "sps": [
+      "0640"
+    ],
+    "rip": {
+      "method": "The notes, worked out by the rules of its player, in a custom module",
+      "files": [
+        "titletheme",
+        "lowtheme"
+      ],
+      "packing": null
+    }
+  },
+  "lordsoftherealm": {
+    "title": "Lords of the Realm",
+    "author": null,
+    "year": 1994,
+    "developer": null,
+    "publisher": "Impressions",
+    "platform": "Amiga",
+    "format": "ProTracker",
+    "sps": [
+      "1566",
+      "2445"
+    ],
+    "rip": {
+      "method": "The modules, unpacked; one of them holds 20 pieces, split here",
+      "files": [
+        "mod.title",
+        "mod.lords"
+      ],
+      "packing": "Pro-Pack 2, without its tag"
+    }
+  },
+  "vikings": {
+    "title": "Vikings - Fields of Conquest",
+    "author": null,
+    "year": 1992,
+    "developer": null,
+    "publisher": "Krisalis",
+    "platform": "Amiga",
+    "format": "MED (MMD0), with the tag changed to RLSM",
+    "sps": [
+      "0926"
+    ],
+    "rip": {
+      "method": "The module, with its tag put back",
+      "files": [
+        "vm"
+      ],
+      "packing": null
+    }
   }
 }

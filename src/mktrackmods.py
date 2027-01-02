@@ -25,15 +25,15 @@
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
-"""Extract the ProTracker and Soundtracker modules of ten more Amiga games.
+"""Extract the ProTracker and Soundtracker modules of eleven more Amiga games.
 
 usage: mktrackmods.py SOURCE OUT    (Python 3.10 or newer)
 
 SOURCE is the SPS zip of DarkSpyre (0111), Eishockey Manager (2062, or 0472), Euro
 Soccer (2905), European Soccer Challenge (2906), Gulp! (2632), Helicopter Mission
-(0491), Hopp oder Top (2686), Snapperazzi (2534), Star Trash (0695) or Trained Assassin
-(2792).
-OUT is a file, but a folder for the four that have more than one song.
+(0491), Hopp oder Top (2686), Lords of the Realm (1566), Snapperazzi (2534), Star Trash
+(0695) or Trained Assassin (2792).
+OUT is a file, but a folder for the five that have more than one song.
 
 The licence above covers this script, not the music.
 """
@@ -53,9 +53,9 @@ import powerpacker
 import propack
 from amigadisk import (
     GameError,
-    _join_odd_even,
     adf_tree,
     ipf_blocks,
+    join_odd_even,
     read_disks,
     read_images,
     u32,
@@ -66,7 +66,7 @@ from mkprotracker import read_module
 
 def _join_longs(data: bytes) -> bytes:
     """Undo a split of each long by itself into its odd bits, then its even bits."""
-    return b"".join(_join_odd_even(data[i : i + 4]) for i in range(0, len(data), 4))
+    return b"".join(join_odd_even(data[i : i + 4]) for i in range(0, len(data), 4))
 
 
 def _is_sum_right(block: bytes, data: bytes) -> bool:
@@ -101,7 +101,7 @@ LAYOUTS = {
     "darkspyre": Layout(
         5128,
         slice(8, None),
-        _join_odd_even,
+        join_odd_even,
         0x145F8,
         35366,
         0xAB040A1C,
@@ -111,7 +111,7 @@ LAYOUTS = {
     "trainedassassin": Layout(
         6088,
         slice(8, None),
-        _join_odd_even,
+        join_odd_even,
         0x29900,
         56588,
         0x49EC7D0E,
@@ -130,7 +130,7 @@ LAYOUTS = {
         5892, slice(2, 5886), _join_longs, 0x40A4C, 76316, 0x06CB7031, (EVEN, ODD)
     ),
     "eurosoccer": Layout(
-        540, slice(28, None), _join_odd_even, 0x137A, 141862, 0xD9D842DF, packed=0xBCE00
+        540, slice(28, None), join_odd_even, 0x137A, 141862, 0xD9D842DF, packed=0xBCE00
     ),
 }
 
@@ -152,6 +152,7 @@ FILES = {
         "subgame.mod": ("sub", 0),
     },
     "eishockeymanager": {"229": ("ice", 0)},
+    "lordsoftherealm": {"mod.title": ("title", 0), "mod.lords": ("lords", 0)},
     "hoppodertop": {
         "a": ("h.o.t title new", 60228),
         "g": ("h.o.t. 3xmusic iii", 137086),
@@ -168,6 +169,12 @@ GULP = {
 }
 GULP_TAG = b"PAC\1"  # its ProPack files
 RENAMED_TAG = b"DXS9"  # Hopp oder Top's PowerPacker files
+PROPACK_TAG = b"RNC\2"  # which Lords of the Realm leaves out
+
+# Lords of the Realm has 20 pieces in one module, each from a position of its own
+PIECE_POSITIONS = 5
+SONG_LENGTH, PATTERNS, PATTERN_SIZE = 950, 1084, 1024
+JUMP = 0xB
 
 
 def _unpack(data: bytes) -> bytes:
@@ -177,6 +184,8 @@ def _unpack(data: bytes) -> bytes:
         return propack.unpack_huffman(data, GULP_TAG)
     if data[:4] == RENAMED_TAG:
         return powerpacker.unpack(data, RENAMED_TAG)
+    if u32(data, 4) + propack.HEADER_BYTES - len(PROPACK_TAG) == len(data):
+        return propack.unpack(PROPACK_TAG + data, PROPACK_TAG)
     return imploder.unpack(data)
 
 
@@ -214,6 +223,32 @@ def _unpack_bytekiller(data: bytes) -> bytes:
     return bytekiller.unpack(words + struct.pack(">2I", checksum, size))
 
 
+def _split(module: bytes) -> dict[str, bytes]:
+    """Return each piece as a module, as a player would only find the first."""
+    table = range(SONG_LENGTH + 2, SONG_LENGTH + 130)
+    listed = module[table.start : table.stop]
+    samples = module[PATTERNS + PATTERN_SIZE * (max(listed) + 1) :]
+    pieces = {}
+    for start in range(0, module[SONG_LENGTH], PIECE_POSITIONS):
+        positions, patterns = [], {}
+        for number in listed[start : start + PIECE_POSITIONS]:
+            at = PATTERNS + PATTERN_SIZE * number
+            pattern = bytearray(module[at : at + PATTERN_SIZE])
+            jumps = [at for at in range(2, PATTERN_SIZE, 4) if pattern[at] & 15 == JUMP]
+            for at in jumps:
+                pattern[at + 1] -= start
+            patterns.setdefault(number, pattern)
+            positions.append(list(patterns).index(number))
+            if jumps:
+                break
+        head = bytearray(module[:PATTERNS])
+        head[SONG_LENGTH] = len(positions)
+        head[table.start : table.stop] = bytes(positions).ljust(len(table), b"\0")
+        name = f"lords {start // PIECE_POSITIONS + 1:02}"
+        pieces[name] = b"".join((head, *patterns.values(), samples))
+    return pieces
+
+
 def _find_modules(source: Path) -> tuple[str, dict[str, bytes]]:
     """Return which game it is, and its modules by song."""
     if found := _read_tracks(next(read_images(source))):
@@ -224,9 +259,12 @@ def _find_modules(source: Path) -> tuple[str, dict[str, bytes]]:
         files |= adf_tree(disk)
     for game, songs in FILES.items():
         if songs.keys() <= files.keys():
-            return game, {
+            modules = {
                 song: _unpack(files[name])[at:] for name, (song, at) in songs.items()
             }
+            if game == "lordsoftherealm":
+                modules |= _split(modules.pop("lords"))
+            return game, modules
     if "suces.pat" in files:
         return "gulp", {
             song: _unpack(files[f"{name}.pat"]) + _unpack(files[f"{name}.sam"])
