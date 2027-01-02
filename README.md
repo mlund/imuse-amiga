@@ -1666,7 +1666,7 @@ uade123 "rips/Barbarian II.cus"
 ```
 
 - The game by Palace, called Axe of Rage in the US. Psygnosis made another Barbarian II.
-- The composer is unknown.
+- The music is by Richard Joseph.
 - The title tune, the backgrounds of the four levels, and the voices where you choose
   your character. The sound effects are left out.
 - The two voices of a level have loops of different lengths. The module ends the song

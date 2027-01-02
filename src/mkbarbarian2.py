@@ -164,7 +164,9 @@ def build_module(files: dict[str, bytes]) -> bytes:
     add_setup(asm, PAL_CLOCK // 50)
     _add_player_functions(asm, version)
     add_servers(asm, [f"started_{channel}" for channel in range(4)])
-    add_texts(asm, "Barbarian II", "Barbarian II - The Dungeon of Drax", "unknown")
+    add_texts(
+        asm, "Barbarian II", "Barbarian II - The Dungeon of Drax", "Richard Joseph"
+    )
 
     tables = bytearray(_part(program, TABLES, version.tables))
     samples, used = _place_samples(tables, files, version.tables)
