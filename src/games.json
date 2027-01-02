@@ -5954,5 +5954,39 @@
       ],
       "packing": "none"
     }
+  },
+  "barbarian2": {
+    "title": "Barbarian II: The Dungeon of Drax",
+    "author": null,
+    "year": 1989,
+    "developer": "Palace",
+    "publisher": "Palace",
+    "platform": "Amiga",
+    "format": "The game's own",
+    "sps": [
+      "2264",
+      "1828",
+      "1829",
+      "2018"
+    ],
+    "notes": [
+      "Axe of Rage (SPS 2018, Epyx) is the US release, with the same music.",
+      "The songs have no names in the game; these say where it plays them.",
+      "The module waits for the sound chip before each note, as the game sometimes loses one by chance."
+    ],
+    "rip": {
+      "method": "The game's own player, its songs and samples, in a custom module",
+      "files": [
+        "main.bin",
+        "front6",
+        "alevels",
+        "123lev",
+        "level1stuff",
+        "level2stuff",
+        "level3stuff",
+        "level4stuff"
+      ],
+      "packing": "none, but for SPS 1829: run lengths, and a relative of Pack-Ice 1"
+    }
   }
 }

@@ -16,6 +16,7 @@ This repo has a slight preference towards non-tracker music, but anything goes.
 | Amiga Spielesammlung Band 1 | SPS 2673 | 2 | `mkdiskmods.py` |
 | Archer Maclean's Pool | SPS 1096 | 2 | `mkpool.py` |
 | AutoDuel | SPS 0916 | 6 | `mkslb.py` |
+| Barbarian II - The Dungeon of Drax / Axe of Rage | SPS 1828, 1829, 2018, 2264 | 6 | `mkbarbarian2.py` |
 | Battlemaster | SPS 0635 | 1 | `mkbattlemaster.py` |
 | Beambender | SPS 1233 | 13 | `mkdiskmods.py` |
 | Bill Elliott's NASCAR Challenge | SPS 1676 | 5 | `mknascar.py` |
@@ -1656,6 +1657,23 @@ uade123 "rips/Indiana Jones and the Temple of Doom.cus"
 - With only 512 KB, the game mixes up its two instruments from the mine cart on.
   Subsongs 5 to 7 are those versions.
 - "Title and high scores" and "caves" end with 12 and 7 seconds of rests, as in the game.
+
+### Barbarian II: The Dungeon of Drax
+
+```sh
+python3 src/mkbarbarian2.py "Barbarian II.zip" "rips/Barbarian II.cus"
+uade123 "rips/Barbarian II.cus"
+```
+
+- The game by Palace, called Axe of Rage in the US. Psygnosis made another Barbarian II.
+- The composer is unknown.
+- The title tune, the backgrounds of the four levels, and the voices where you choose
+  your character. The sound effects are left out.
+- The two voices of a level have loops of different lengths. The module ends the song
+  when the longer one has played once.
+- In the game a note sometimes fails to start, as the player doesn't wait for the sound
+  chip to end the one before. Which ones is up to chance, so the module waits.
+- SPS 1828 has a later version of the player, and gives another file with the same music.
 
 ### Sound Images: Aliex, Orbital Destroyer
 
