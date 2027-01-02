@@ -106,6 +106,7 @@ This repo has a slight preference towards non-tracker music, but anything goes.
 | Humans III - Evolution - Lost in Time | SPS 2382 (AGA) | 9 | `mkdiskmods.py` |
 | Hungary for Fun | SPS 1170 | 1 | `mkdiskmods.py` |
 | Indiana Jones and the Fate of Atlantis | English 1.06 (SPS 0851), French (SPS 1639) | 36 | `mkimuse.py` |
+| Indiana Jones and the Temple of Doom | SPS 0660 | 7 | `mktempleofdoom.py` |
 | International Sports Challenge | SPS 2815 | 1 | `mkdiskmods.py` |
 | It Came from the Desert | SPS 0014; same music in Antheads (SPS 0262) | 17 | `mkdesert.py` |
 | Italian Night 1999 | SPS 2324 | 1 | `mkdiskmods.py` |
@@ -1640,6 +1641,21 @@ uade123 "rips/Bunny Bricks/bobu.mod"
 - The level tunes have no samples of their own. They use those of the `bobuw` jingles, as
   the game does.
 - `bobuw 1` goes on for some seconds after the game's player stops.
+
+### Indiana Jones and the Temple of Doom
+
+```sh
+python3 src/mktempleofdoom.py "Indiana Jones and the Temple of Doom.zip" "rips/Indiana Jones and the Temple of Doom.cus"
+uade123 "rips/Indiana Jones and the Temple of Doom.cus"
+```
+
+- The composer is unknown.
+- The game works out how often to repeat a sample for each note, and hands that to the
+  system's audio device. The script works out the same notes, and the module gives them
+  to the sound chip as the system would.
+- With only 512 KB, the game mixes up its two instruments from the mine cart on.
+  Subsongs 5 to 7 are those versions.
+- "Title and high scores" and "caves" end with 12 and 7 seconds of rests, as in the game.
 
 ### Sound Images: Aliex, Orbital Destroyer
 

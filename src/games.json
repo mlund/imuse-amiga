@@ -5929,5 +5929,30 @@
       ],
       "packing": "None, but scrambled"
     }
+  },
+  "templeofdoom": {
+    "title": "Indiana Jones and the Temple of Doom",
+    "author": null,
+    "year": 1989,
+    "developer": "Level Systems",
+    "publisher": "Mindscape",
+    "platform": "Amiga",
+    "format": "The game's own",
+    "sps": [
+      "0660"
+    ],
+    "notes": [
+      "The songs have no names in the game; these say where it plays them.",
+      "The songs marked 512 KB have the instruments of a machine with no more memory than that."
+    ],
+    "rip": {
+      "method": "The game's notes, worked out as it does, and a small player, in a custom module",
+      "files": [
+        "indy",
+        "instrument",
+        "mineinst"
+      ],
+      "packing": "none"
+    }
   }
 }
