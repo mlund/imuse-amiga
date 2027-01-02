@@ -24,7 +24,7 @@ Aim for music that isn't from a tracker and isn't archived yet.
 | `steps.py` | games whose player needs the system: work out the notes, play them as steps |
 | `smus.py`, `sonix.py`, `musicstudio.py` | score formats that many games share |
 | `pdos.py` | disks in the encrypted PDOS format |
-| `bytekiller.py`, `imploder.py`, `packice.py`, `propack.py`, `crunchmania.py`, `bolt.py`, `powerpacker.py`, `lazpack.py`, `packfire.py` | packers |
+| `bytekiller.py`, `imploder.py`, `packice.py`, `propack.py`, `crunchmania.py`, `bolt.py`, `powerpacker.py`, `lazpack.py`, `packfire.py`, `silmarils.py` | packers |
 
 ## Tools: for finding and checking
 

@@ -1,7 +1,8 @@
-# imuse-amiga
+# Amiga Game Music
 
 Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/uade/),
 [uade-rs](https://github.com/mlund/uade-rs) or DeliTracker.
+This repo has a slight preference towards non-tracker music, but anything goes.
 
 | Game | Release | Songs | Script |
 |---|---|---|---|
@@ -24,6 +25,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Breach 2 | SPS 1195 | 3 | `mkomnitrend.py` |
 | Buck Rogers: Countdown to Doomsday | English (SPS 1994), German (SPS 0445) | 7 | `mkssi.py` |
 | BuilderLand | SPS 1923 | 5 | `mkloriciel.py` |
+| Bunny Bricks | SPS 0211 | 8 | `mkbunnybricks.py` |
 | Cap'n Carnage | SPS 2227 | 1 | `mkdiskmods.py` |
 | Capone | SPS 2359 | 1 | `mkactionware.py` |
 | Carlos | SPS 2299 | 7 | `mkcarlos.py` |
@@ -76,6 +78,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Eye of the Beholder II | English (SPS 0834) | 39 | `mkbeholder.py` |
 | Falcon | The game and both mission disks, European and US (SPS 0268, 0269, 0368, 1197, 1205, 1206, 1271, 1754) | 1 | `mkfalcon.py` |
 | Feudal Lords | SPS 2991 | 4 | `mkfeudal.py` |
+| Final Command | SPS 1964, 2668 | 1 | `mkpackedmods.py` |
 | Firehawk | SPS 2624 | 1 | `mkdiskmods.py` |
 | First Person Pinball | SPS 0418 | 4 | `mkpinball.py` |
 | Flamingo Tours | SPS 0328 | 2 | `mkdiskmods.py` |
@@ -139,6 +142,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | NightHawk F-117A Stealth Fighter 2.0 | SPS 1209 | 1 | `mkdiskmods.py` |
 | Nova 9: The Return of Gir Draxon | SPS 2253 | 1 | `mkdynamix.py` |
 | Omni-Play Basketball | SPS 2548 | 7 | `mkomniplay.py` |
+| Ooze | SPS 1255, 2315 | 1 | `mkpackedmods.py` |
 | Orbital Destroyer | SPS 2230 | 5 | `mksoundimages.py` |
 | P.O.W. | SPS 0080 | 1 | `mkactionware.py` |
 | Peter Beardsley's International Football | SPS 0952 | 1 | `mksource.py` |
@@ -206,6 +210,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | The Twilight Zone | US (SPS 1486) | 1 | `mksonix.py` |
 | Theme Park | SPS 0153 (AGA) | 21 | `mkthemepark.py` |
 | Thunder Burner | SPS 2412 | 2 | `mkloriciel.py` |
+| Tilt | SPS 1745 | 2 | `mkpackedmods.py` |
 | Time | SPS 1697, 2644 | 1 | `mkdiskmods.py` |
 | Time Race | SPS 2420 | 16 | `mktimerace.py` |
 | Times of Lore | SPS 2777 | 11 | `mktimesoflore.py` |
@@ -242,8 +247,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 
 ## Usage
 
-Clone the repo and run the scripts in `src`. They need only Python 3.10 or newer.
-The examples write to `rips/`, which git ignores.
+Run the scripts in `src`; they need Python 3.10 or newer.
 
 Each rip comes with a JSON file of its title, author, year, publisher, songs and notes:
 `info.json` in the folder, or the file's name plus `.json` for a rip that is a single
@@ -1608,20 +1612,34 @@ uade123 "rips/Top Gear 2/night train.mod"
   "topracertitle".
 - The files are called `.lzh`, but are packed with LZW.
 
-### Packed trackers: MegaTraveller 1, Poker Nights, Ryder Cup, When Two Worlds War, XP8
+### Packed trackers: Final Command, MegaTraveller 1, Ooze, Poker Nights, Ryder Cup, Tilt, When Two Worlds War, XP8
 
 ```sh
 python3 src/mkpackedmods.py "XP8.zip" rips/XP8.mod
 uade123 rips/XP8.mod
 ```
 
-- The source is the SPS zip. The output is one module: ProTracker for Poker Nights and XP8,
-  MED for MegaTraveller 1 (`.mmd0`) and Ryder Cup (`.mmd1`), and NoisePacker 3 for When Two
+- The source is the SPS zip. The output is one module, or for Tilt a folder with two:
+  ProTracker for Final Command, Poker Nights, Tilt and XP8, SoundFX for Ooze (`.sfx`), MED
+  for MegaTraveller 1 (`.mmd0`) and Ryder Cup (`.mmd1`), and NoisePacker 3 for When Two
   Worlds War (`.np3`).
 - MegaTraveller 1's player ignores the speed in the song, and plays it a third faster. The
   module has the game's speed.
 - Ryder Cup's has four notes out of range, which players move by different numbers of octaves.
   They are moved to where the game plays them.
+
+### Bunny Bricks
+
+```sh
+python3 src/mkbunnybricks.py "Bunny Bricks.zip" "rips/Bunny Bricks"
+uade123 "rips/Bunny Bricks/bobu.mod"
+```
+
+- Eight ProTracker modules by Fabrice Hautecloque, named as the game's files. `bobu` is the
+  title, `bobuw 2` comes before a level, and `bobua0` is the first level's.
+- The level tunes have no samples of their own. They use those of the `bobuw` jingles, as
+  the game does.
+- `bobuw 1` goes on for some seconds after the game's player stops.
 
 ### Sound Images: Aliex, Orbital Destroyer
 

@@ -5843,5 +5843,91 @@
       ],
       "packing": null
     }
+  },
+  "bunnybricks": {
+    "title": "Bunny Bricks",
+    "author": "Fabrice Hautecloque",
+    "author_source": "supplied by the owner of the disks",
+    "year": 1992,
+    "developer": null,
+    "publisher": "Silmarils",
+    "platform": "Amiga",
+    "format": "ProTracker",
+    "sps": [
+      "0211"
+    ],
+    "rip": {
+      "method": "ProTracker modules, put together from the game's songs and samples",
+      "files": [
+        "bobu.co",
+        "bobuw.co",
+        "and the other tunes"
+      ],
+      "packing": "Silmarils"
+    }
+  },
+  "finalcommand": {
+    "title": "Final Command",
+    "author": "Darren Lambourne",
+    "author_source": "names of the samples",
+    "year": 1989,
+    "developer": null,
+    "publisher": "Ubi Soft",
+    "platform": "Amiga",
+    "format": "ProTracker",
+    "sps": [
+      "2668",
+      "1964"
+    ],
+    "rip": {
+      "method": "The tracker module, unpacked",
+      "files": [
+        "pattern.comp",
+        "samples.comp"
+      ],
+      "packing": "Runs for the notes, steps of four bits for the samples"
+    }
+  },
+  "ooze": {
+    "title": "Ooze: Als die Geister mürbe wurden",
+    "author": "Guy Henkel",
+    "author_source": "game credits",
+    "year": 1989,
+    "developer": "Dragonware",
+    "publisher": "Ariolasoft",
+    "platform": "Amiga",
+    "format": "SoundFX",
+    "sps": [
+      "1255",
+      "2315"
+    ],
+    "rip": {
+      "method": "The tracker module, unpacked",
+      "files": [
+        "sound"
+      ],
+      "packing": "Dragonware's own"
+    }
+  },
+  "tilt": {
+    "title": "Tilt",
+    "author": "Nicola Tomljanovich, Raffaele Valensise",
+    "author_source": "supplied by the owner of the disks",
+    "year": 1991,
+    "developer": null,
+    "publisher": "Genias",
+    "platform": "Amiga",
+    "format": "ProTracker",
+    "sps": [
+      "1745"
+    ],
+    "rip": {
+      "method": "The tracker modules, unscrambled",
+      "files": [
+        "TiltData/MFX/001",
+        "TiltData/MFX/002"
+      ],
+      "packing": "None, but scrambled"
+    }
   }
 }
