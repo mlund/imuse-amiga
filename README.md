@@ -1761,7 +1761,10 @@ python3 src/mkadventureset.py "Adventure Construction Set.zip" "rips/Adventure C
 uade123 "rips/Adventure Construction Set.cus"
 ```
 
-- The music is by Dave Warhol, according to UnExoticA, which has a module of it too.
+- The music is by Dave Warhol, according to UnExoticA.
+- UnExoticA has the same music in a module by Don Adan of Wanted Team, as
+  `Stuart_Smiths_A_C_S.lha`. Its 41 subsongs are the game's sounds in order, with the
+  effects. Ours has the names, and ends the songs.
 - The names are those in the game's editor, where you choose music for your adventure. The
   first is the one that plays at the start. The sound effects are left out.
 - The four endless songs end when the longest voice has played once.
