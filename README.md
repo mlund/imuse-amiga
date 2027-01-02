@@ -23,6 +23,7 @@ This repo has a slight preference towards non-tracker music, but anything goes.
 | Billiards II Simulator | SPS 1865 | 1 | `mkdiskmods.py` |
 | Blitz Tennis | SPS 2765 | 1 | `mkdiskmods.py` |
 | Blue Angels | SPS 1467 | 4 | `mkartech.py` |
+| Booly | SPS 0438 | 1 | `mkpackedmods.py` |
 | Breach 2 | SPS 1195 | 3 | `mkomnitrend.py` |
 | Buck Rogers: Countdown to Doomsday | English (SPS 1994), German (SPS 0445) | 7 | `mkssi.py` |
 | BuilderLand | SPS 1923 | 5 | `mkloriciel.py` |
@@ -34,8 +35,10 @@ This repo has a slight preference towards non-tracker music, but anything goes.
 | Cattivik: The Videogame | SPS 2752 | 8 | `mkprotracker.py` |
 | Centrefold Squares | SPS 0467 | 1 | `mkcds.py` |
 | Century | SPS 0640 | 2 | `mkcentury.py` |
+| Challenge Golf | SPS 1015 | 1 | `mkchallengegolf.py` |
 | Champion of the Raj | SPS 2300 | 32 | `mkchampionraj.py` |
 | Champions of Krynn | English (SPS 0986) | 1 | `mkssi.py` |
+| Chaos in Andromeda: Eyes of the Eagle | SPS 1210 | 7 | `mkpackedmods.py` |
 | Code-Name: Iceman | SPS 0468 | 33 | `mksci0.py` |
 | Cohort II - Fighting for Rome | SPS 2941 | 2 | `mkdiskmods.py` |
 | Combat Course | US (SPS 2316) | 1 | `mkinfogrames.py` |
@@ -129,8 +132,10 @@ This repo has a slight preference towards non-tracker music, but anything goes.
 | Lords of Doom | SPS 3080 | 1 | `mkdiskmods.py` |
 | Lords of the Realm | SPS 1566, 2445 (AGA) | 21 | `mktrackmods.py` |
 | Lords of the Rising Sun | US (SPS 1779), Mirrorsoft (SPS 0133) | 19 | `mklords.py` |
+| Mad Show | SPS 2860, 2861 | 5 | `mkmadshow.py` |
 | Magic Boy | SPS 2525 | 10 | `mkmagicboy.py` |
 | Magic Fly | SPS 0134 | 1 | `mkdiskmods.py` |
+| Manhattan Dealers | SPS 0353 | 4 | `mkmanhattandealers.py` |
 | Match Pairs | SPS 2341 | 13 | `mkmatchpairs.py` |
 | Matrix | SPS 1419 | 1 | `mkamos.py` |
 | Megafortress - Flight of the Old Dog | SPS 1576 | 1 | `mkdiskmods.py` |
@@ -147,6 +152,7 @@ This repo has a slight preference towards non-tracker music, but anything goes.
 | Ooze | SPS 1255, 2315 | 1 | `mkpackedmods.py` |
 | Orbital Destroyer | SPS 2230 | 5 | `mksoundimages.py` |
 | P.O.W. | SPS 0080 | 1 | `mkactionware.py` |
+| Pacific Islands | SPS 2812 | 1 | `mkpackedmods.py` |
 | Peter Beardsley's International Football | SPS 0952 | 1 | `mksource.py` |
 | Phantom Fighter | SPS 2995 | 1 | `mkmusicmachine.py` |
 | Playdays | SPS 1577 | 1 | `mkdiskmods.py` |
@@ -155,6 +161,7 @@ This repo has a slight preference towards non-tracker music, but anything goes.
 | Police Quest III | US (SPS 1341) | 57 | `mksci.py` |
 | Power Boat USA | SPS 1852 | 2 | `mkartech.py` |
 | Prince of Persia, Prince de Perse | SPS 0082, 1407, 1823, 2290 | 22 | `mkpersia.py` |
+| Profezia | SPS 2375 | 1 | `mkpackedmods.py` |
 | Quadrel | SPS 0380, 2407 | 1 | `mkloriciel.py` |
 | Quest for Glory II | SPS 1868 | 65 | `mksci.py` |
 | Recognize Me | SPS 1916 | 1 | `mkinfogrames.py` |
@@ -174,6 +181,7 @@ This repo has a slight preference towards non-tracker music, but anything goes.
 | Soldier 2000 | SPS 2118 | 1 | `mkdiskmods.py` |
 | Solitaire's Journey | SPS 1975 | 6 | `mkoctamed.py` |
 | Sophelie | SPS 2325 | 4 | `mkdiskmods.py` |
+| Space Job | SPS 1431 | 1 | `mkpackedmods.py` |
 | Space Quest I (remake) | SPS 2222 | 71 | `mksci.py` |
 | Space Quest III | English (SPS 0292) | 20 | `mksci0.py` |
 | Space Quest III (German) | SPS 0579 | 23 | `mksci.py` |
@@ -188,6 +196,7 @@ This repo has a slight preference towards non-tracker music, but anything goes.
 | Super Sport Challenge | SPS 2547 | 7 | `mkdiskmods.py` |
 | Super Tennis Champs | SPS 1153 | 1 | `mkdiskmods.py` |
 | Superstar Ice Hockey | SPS 0088 | 5 | `mksuperstar.py` |
+| Swap | SPS 1822, 2146 | 1 | `mkpackedmods.py` |
 | Sword of Aragon | SPS 2277 | 2 | `mkssi.py` |
 | Table Tennis Simulation | SPS 1912 | 1 | `mkdiskmods.py` |
 | Tass Times in Tonetown | SPS 0390 | 3 | `mktasstimes.py` |
@@ -240,6 +249,7 @@ This repo has a slight preference towards non-tracker music, but anything goes.
 | When Two Worlds War | SPS 1771, 1772 (AGA) | 1 | `mkpackedmods.py` |
 | Wild Cup Soccer | SPS 0229 | 10 | `mkwildcup.py` |
 | Windwalker | SPS 1391 | 6 | `mkslb.py` |
+| Winter Games | SPS 2894 | 28 | `mkwintergames.py` |
 | Wolfpack | SPS 0255 | 3 | `mkwolfpack.py` |
 | Wonderland | SPS 0277 | 6 | `mkmagnetic.py` |
 | World Cup - All Time Greats | SPS 2620 | 1 | `mkdiskmods.py` |
@@ -1614,17 +1624,21 @@ uade123 "rips/Top Gear 2/night train.mod"
   "topracertitle".
 - The files are called `.lzh`, but are packed with LZW.
 
-### Packed trackers: Final Command, MegaTraveller 1, Ooze, Poker Nights, Ryder Cup, Tilt, When Two Worlds War, XP8
+### Packed trackers: Booly, Chaos in Andromeda, Final Command, MegaTraveller 1, Ooze, Pacific Islands, Poker Nights, Profezia, Ryder Cup, Space Job, Swap, Tilt, When Two Worlds War, XP8
 
 ```sh
 python3 src/mkpackedmods.py "XP8.zip" rips/XP8.mod
 uade123 rips/XP8.mod
 ```
 
-- The source is the SPS zip. The output is one module, or for Tilt a folder with two:
-  ProTracker for Final Command, Poker Nights, Tilt and XP8, SoundFX for Ooze (`.sfx`), MED
-  for MegaTraveller 1 (`.mmd0`) and Ryder Cup (`.mmd1`), and NoisePacker 3 for When Two
-  Worlds War (`.np3`).
+- The source is the SPS zip. The output is one module, or a folder for Chaos in Andromeda,
+  which has seven, and Tilt, which has two. They are for ProTracker, but for these:
+  SoundFX for Booly, Ooze and Swap (`.sfx`), MED for MegaTraveller 1, Pacific Islands
+  (`.mmd0`) and Ryder Cup (`.mmd1`), and NoisePacker 3 for When Two Worlds War (`.np3`).
+- Profezia's is by Edoardo Gervino. It plays in the intro, before the game's files load.
+- Space Job's is by Eike Steffen, alias Romeo Knight, and has no title. The game's three
+  other songs are on Modland.
+- The composers of Booly, Chaos in Andromeda, Pacific Islands and Swap are unknown.
 - MegaTraveller 1's player ignores the speed in the song, and plays it a third faster. The
   module has the game's speed.
 - Ryder Cup's has four notes out of range, which players move by different numbers of octaves.
@@ -1674,6 +1688,65 @@ uade123 "rips/Barbarian II.cus"
 - In the game a note sometimes fails to start, as the player doesn't wait for the sound
   chip to end the one before. Which ones is up to chance, so the module waits.
 - SPS 1828 has a later version of the player, and gives another file with the same music.
+
+### Mad Show
+
+```sh
+python3 src/mkmadshow.py "Mad Show.zip" "rips/Mad Show.cus"
+uade123 "rips/Mad Show.cus"
+```
+
+- The music is by Hervé Leport.
+- The title tune and two level tunes, and these two again as some levels have them, an
+  octave higher. The game plays the level tunes faster in later rounds; the module has
+  the first round's tempo.
+- The game repeats all of them. The module ends each after once through.
+
+### Manhattan Dealers
+
+```sh
+python3 src/mkmanhattandealers.py "Manhattan Dealers.zip" "rips/Manhattan Dealers.cus"
+uade123 "rips/Manhattan Dealers.cus"
+```
+
+- The composer is unknown, and so are the songs' names.
+- The music sounds like an Atari ST: the player makes do with square waves.
+- The program is encrypted, so the tables of its player are in the script, as read from
+  the game's memory in an emulator.
+- Songs 1, 3 and 4 would repeat for a very long time. The module ends them after once
+  through.
+
+### Challenge Golf
+
+```sh
+python3 src/mkchallengegolf.py "Challenge Golf.zip" "rips/Challenge Golf.cus"
+uade123 "rips/Challenge Golf.cus"
+```
+
+- The composer is unknown.
+- The fade at the end is the game's own.
+- The title screen's animation hurries the game's player a little, by 0.3 seconds in all.
+  The module keeps an even pace.
+
+### Winter Games
+
+```sh
+python3 src/mkwintergames.py "Winter Games.zip" "rips/Winter Games.cus"
+uade123 "rips/Winter Games.cus"
+```
+
+- The game by Epyx from 1987, as sold again by Kixx XL.
+- The tunes of the seven events are by David Thiel, from the Commodore 64 version. Who
+  made the Amiga version is unknown.
+- The opening ceremony, the world records, the final standings, the seven events in the
+  game's order, and the anthems of its eighteen teams, Epyx among them. The sound effects
+  are left out.
+- The voices of an event have loops of different lengths. The module ends the song when
+  the longest has played once. The two skating tunes end by themselves.
+- In the game a few notes change slightly with what was played before. In the module each
+  song starts afresh.
+- Summer Games and Summer Games II have another player, and their music is on Modland as
+  `summer games.dl`.
 
 ### Sound Images: Aliex, Orbital Destroyer
 

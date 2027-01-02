@@ -25,15 +25,16 @@
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
-"""Extract the packed tracker modules of eight Amiga games.
+"""Extract the packed tracker modules of fourteen Amiga games.
 
 usage: mkpackedmods.py SOURCE OUT    (Python 3.10 or newer)
 
-SOURCE is the SPS zip of Final Command (2668), MegaTraveller 1 (1498), Ooze - Als die
-Geister Muerbe Wurden (1255), Poker Nights - Teresa Personally (2911), Ryder Cup -
-Johnnie Walker (1617), Tilt (1745), When Two Worlds War (1771, or 1772 for AGA) or XP8
-(0607).
-OUT is a module, and for Tilt, which has two, a folder.
+SOURCE is the SPS zip of Booly (0438), Chaos in Andromeda (1210), Final Command (2668),
+MegaTraveller 1 (1498), Ooze - Als die Geister Muerbe Wurden (1255), Pacific Islands
+(2812), Poker Nights - Teresa Personally (2911), Profezia (2375), Ryder Cup - Johnnie
+Walker (1617), Space Job (1431), Swap (1822 or 2146), Tilt (1745), When Two Worlds War
+(1771, or 1772 for AGA) or XP8 (0607).
+OUT is a module, or a folder for Chaos in Andromeda and Tilt, which have several.
 
 The licence above covers this script, not the music.
 """
@@ -46,6 +47,8 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
+import bytekiller
+import gpack
 import powerpacker
 import propack
 from amigadisk import GameError, adf_tree, read_disks, u32
@@ -57,7 +60,8 @@ POWERPACKER_TAG, PROPACK_TAG = b"PEPE", b"RNC\1"  # Poker Nights has its own
 
 # In a MED module: where it says where the song and its blocks are; places in the song
 MED_SONG, MED_BLOCKS = 8, 16
-MED_BLOCK_COUNT, MED_SPEED = 504, 769
+MED_BLOCK_COUNT, MED_SPEED, MED_SAMPLE_COUNT = 504, 769, 787
+MED_TAG, MED_HEADER, MED_SONG_SIZE, MED_SAMPLES = b"MMD0", 52, 788, 24
 
 FINAL_COMMAND_SIZES = 64  # bytes, with how long each sample is
 FINAL_COMMAND_STEPS = (-34, -21, -13, -8, -5, -3, -2, -1, 0, 1, 2, 3, 5, 8, 13, 21)
@@ -65,6 +69,15 @@ FINAL_COMMAND_STEPS = (-34, -21, -13, -8, -5, -3, -2, -1, 0, 1, 2, 3, 5, 8, 13, 
 # Bits up to the first 0, bits that follow, and the first difference they stand for
 OOZE_CODES = ((1, 2, 0), (2, 3, 4), (3, 5, 12), (4, 6, 44))
 OOZE_LONG = 108
+
+DISK = "disk"  # stands for a file name, for what is outside the files
+BOOLY_SONG = slice(0xA24, 0xA24 + 34124)  # in a program
+CHAOS_KEY = 0x1B1B1B1B
+
+# Profezia's intro is between the boot block and the files
+PROFEZIA_INTRO, PROFEZIA_PACKED = slice(0x800, 0x26C00), slice(0x100, 0x263A4)
+PROFEZIA_RUN, PROFEZIA_TITLE = 0x95, b"midnight5"
+SPACE_JOB_SONG = 0x1162
 
 RYDER_NOTES = {103: 19, 105: 21, 115: 31, 117: 33}
 
@@ -199,6 +212,62 @@ def _unpack_ooze(packed: bytes) -> bytes:
     return bytes(reversed(out))
 
 
+def _unpack_chaos(data: bytes) -> bytes:
+    """Undo a number taken from each long, and words that changed places."""
+    out = bytearray()
+    for (value,) in struct.iter_unpack(">I", data):
+        high, low = divmod(value - CHAOS_KEY & 0xFFFFFFFF, 0x10000)
+        out += struct.pack(">2H", low, high)
+    return bytes(out)
+
+
+def _gather_med(program: bytes) -> bytes:
+    """Collect a module that was linked into a program, in pieces."""
+    image, _ = load_executable(program, 0)
+    header = image.index(MED_TAG)
+    song = u32(image, header + MED_SONG)
+    counts = (
+        struct.unpack_from(">H", image, song + MED_BLOCK_COUNT)[0],
+        image[song + MED_SAMPLE_COUNT],
+    )
+    out = bytearray(image[header : header + MED_HEADER])
+    struct.pack_into(">I", out, MED_SONG, len(out))
+    out += image[song : song + MED_SONG_SIZE]
+    for field, count in zip((MED_BLOCKS, MED_SAMPLES), counts, strict=True):
+        pieces = struct.unpack_from(f">{count}I", image, u32(image, header + field))
+        table = len(out)
+        struct.pack_into(">I", out, field, table)
+        out += bytes(4 * count)
+        for i, at in enumerate(pieces):
+            if field == MED_BLOCKS:
+                size = 2 + 3 * image[at] * (image[at + 1] + 1)
+            else:
+                size = 6 + u32(image, at)
+            struct.pack_into(">I", out, table + 4 * i, len(out))
+            out += image[at : at + size] + bytes(size % 2)
+    struct.pack_into(">I", out, 4, len(out))
+    return bytes(out)
+
+
+def _unpack_space_job(data: bytes) -> bytes:
+    """Take the song out of a small program that plays it."""
+    return read_module(gpack.unpack(data)[SPACE_JOB_SONG:])
+
+
+def _unpack_profezia(disk: bytes) -> bytes:
+    """Take the song out of the intro: swapped words, ByteKiller, and then runs."""
+    words = memoryview(disk[PROFEZIA_INTRO]).cast("H").tolist()
+    swapped = struct.pack(f"={len(words)}H", *(words[i ^ 1] for i in range(len(words))))
+    source = iter(bytekiller.unpack(swapped[PROFEZIA_PACKED], near=True))
+    out = bytearray()
+    for byte in source:
+        if byte == PROFEZIA_RUN and (count := next(source)):
+            out += bytes([next(source)]) * (count + 3)
+        else:
+            out.append(byte)
+    return read_module(bytes(out[out.index(PROFEZIA_TITLE) :]))
+
+
 @dataclass(frozen=True)
 class Song:
     name: str
@@ -207,6 +276,18 @@ class Song:
 
 
 SONGS = {
+    "booly": [
+        Song("title", {"d0000001.tag": 0x4A0621AC}, lambda data: data[BOOLY_SONG])
+    ],
+    "chaosinandromeda": [
+        Song("shortman", {"kmc01": 0x9B8ACAF9}, _unpack_chaos),
+        Song("mellowmarch", {"t1": 0x8841BF36}, _unpack_chaos),
+        Song("up and down", {"t2": 0x27D5015A}, _unpack_chaos),
+        Song("koranis antheme", {"t3": 0x7279F3AB}, _unpack_chaos),
+        Song("verysadowitch", {"t4": 0xFFC2619E}, _unpack_chaos),
+        Song("about time", {"t5": 0xE4A0BC0B}, _unpack_chaos),
+        Song("verynice2", {"t6": 0x95B73A78}, _unpack_chaos),
+    ],
     "finalcommand": [
         Song(
             "title",
@@ -223,7 +304,11 @@ SONGS = {
             lambda data: read_module(powerpacker.unpack(data, POWERPACKER_TAG)),
         )
     ],
+    "pacificislands": [Song("intro", {"piintro": 0xA9287D35}, _gather_med)],
+    "profezia": [Song("intro", {DISK: 0xEB6EE7A7}, _unpack_profezia)],
     "rydercup": [Song("jingle", {"jingle": 0x10917DF0}, _unpack_ryder)],
+    "spacejob": [Song("untitled", {"cplayuntitled": 0x63CB8FC8}, _unpack_space_job)],
+    "swap": [Song("title", {"musique.dat": 0x0E579778}, lambda data: data)],
     "tilt": [
         Song(
             "rollnoise",
@@ -250,19 +335,19 @@ SONGS = {
 
 def _read_songs(source: Path) -> tuple[str, dict[str, bytes]]:
     """Return which game it is, and its songs."""
+    files = {}  # by CRC too: Tilt has files of the same name in two folders
     for disk in read_disks(source):
-        try:  # Tilt has files of the same name in two folders
-            files = {(name, zlib.crc32(data)): data for name, data in adf_tree(disk)}
+        files[DISK, zlib.crc32(disk)] = disk
+        try:
+            files |= {(name, zlib.crc32(data)): data for name, data in adf_tree(disk)}
         except GameError:
             continue
-        for game, songs in SONGS.items():
-            if all(song.files.items() <= files.keys() for song in songs):
-                return game, {
-                    song.name: song.unpack(
-                        *(files[file] for file in song.files.items())
-                    )
-                    for song in songs
-                }
+    for game, songs in SONGS.items():
+        if all(song.files.items() <= files.keys() for song in songs):
+            return game, {
+                song.name: song.unpack(*(files[file] for file in song.files.items()))
+                for song in songs
+            }
     raise GameError("not a supported game")
 
 

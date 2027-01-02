@@ -31,11 +31,11 @@ WORD = struct.Struct(">I")
 class _Bits:
     """Read bits from the last 32-bit word backwards."""
 
-    def __init__(self, data: bytes) -> None:
+    def __init__(self, data: bytes, checked: bool) -> None:
         self.data = data
         self.at = len(data)
         self.size = self._read_word()
-        self.checksum = self._read_word()
+        self.checksum = self._read_word() if checked else 0
         self.word = self._read_word()
         self.checksum ^= self.word
 
@@ -59,9 +59,12 @@ class _Bits:
         return value
 
 
-def unpack(data: bytes) -> bytes:
-    """Unpack a file, and check its checksum."""
-    bits = _Bits(data)
+def unpack(data: bytes, near: bool = False) -> bytes:
+    """Unpack a file, and check its checksum.
+
+    A variant repeats only what is near, and has no checksum.
+    """
+    bits = _Bits(data, checked=not near)
     out = bytearray()  # backwards
 
     def add_new(count: int) -> None:
@@ -83,11 +86,12 @@ def unpack(data: bytes) -> bytes:
             continue
         kind = bits.read(2)
         if kind < 2:
-            repeat(kind + 3, kind + 9)
+            repeat(kind + 3, 8 if near else kind + 9)
         elif kind == 2:
-            repeat(bits.read(8) + 1, 12)
+            count = bits.read(8)
+            repeat(*((count + 5, 8) if near else (count + 1, 12)))
         else:
-            add_new(bits.read(8) + 9)
-    if bits.checksum or len(out) != bits.size:
+            add_new(bits.read(7 if near else 8) + 9)
+    if (not near and bits.checksum) or len(out) != bits.size:
         raise GameError("the packed data is damaged")
     return bytes(reversed(out))

@@ -5989,5 +5989,225 @@
       ],
       "packing": "none, but for SPS 1829: run lengths, and a relative of Pack-Ice 1"
     }
+  },
+  "booly": {
+    "title": "Booly",
+    "author": null,
+    "year": 1991,
+    "developer": null,
+    "publisher": "Loriciel",
+    "platform": "Amiga",
+    "format": "SoundFX",
+    "sps": [
+      "0438"
+    ],
+    "rip": {
+      "method": "The tracker module, cut out of a program",
+      "files": [
+        "d0000001.tag"
+      ],
+      "packing": null
+    }
+  },
+  "chaosinandromeda": {
+    "title": "Chaos in Andromeda: Eyes of the Eagle",
+    "author": null,
+    "year": 1991,
+    "developer": "Kirk Moreno MultiMedia",
+    "publisher": "On-Line",
+    "platform": "Amiga",
+    "format": "ProTracker",
+    "sps": [
+      "1210"
+    ],
+    "notes": [
+      "Halfdan Larsen made the music of the CDTV version, which is on its CD. The disks name nobody."
+    ],
+    "rip": {
+      "method": "The tracker modules, unscrambled",
+      "files": [
+        "KMC01",
+        "T1 to T6"
+      ],
+      "packing": "None, but scrambled"
+    }
+  },
+  "pacificislands": {
+    "title": "Pacific Islands",
+    "author": null,
+    "year": 1992,
+    "developer": "Oxford Digital Enterprises",
+    "publisher": "Empire",
+    "platform": "Amiga",
+    "format": "MED",
+    "sps": [
+      "2812"
+    ],
+    "rip": {
+      "method": "The tracker module, collected from the program it was linked into",
+      "files": [
+        "PIintro"
+      ],
+      "packing": null
+    }
+  },
+  "profezia": {
+    "title": "Profezia",
+    "author": "Edoardo Gervino",
+    "author_source": "credits in the game",
+    "year": 1991,
+    "developer": "Trecision",
+    "publisher": "Genias",
+    "platform": "Amiga",
+    "format": "ProTracker",
+    "sps": [
+      "2375"
+    ],
+    "rip": {
+      "method": "The tracker module, unpacked",
+      "files": [
+        "the intro, which is outside the files"
+      ],
+      "packing": "Swapped words, a variant of ByteKiller, then runs"
+    }
+  },
+  "spacejob": {
+    "title": "Space Job",
+    "author": "Eike Steffen",
+    "author_source": "names of the samples",
+    "year": 1993,
+    "developer": null,
+    "publisher": "Karstadt",
+    "platform": "Amiga",
+    "format": "ProTracker",
+    "sps": [
+      "1431"
+    ],
+    "notes": [
+      "Known as Romeo Knight. Three more songs of the game are on Modland under that name: eat my dead hog, no jobs in space and sick of life."
+    ],
+    "rip": {
+      "method": "The tracker module, unpacked from a small program that plays it",
+      "files": [
+        "CPlayUntitled"
+      ],
+      "packing": "GP, by an unknown packer"
+    }
+  },
+  "swap": {
+    "title": "Swap",
+    "author": null,
+    "year": 1991,
+    "developer": "Microids",
+    "publisher": "Microids",
+    "platform": "Amiga",
+    "format": "SoundFX",
+    "sps": [
+      "2146",
+      "1822"
+    ],
+    "rip": {
+      "method": "The game's own file, unchanged",
+      "files": [
+        "musique.dat"
+      ],
+      "packing": null
+    }
+  },
+  "madshow": {
+    "title": "Mad Show",
+    "author": "Hervé Leport",
+    "author_source": "credits in the game",
+    "year": 1988,
+    "developer": null,
+    "publisher": "Silmarils",
+    "platform": "Amiga",
+    "format": "Own format, as a DeliTracker custom module",
+    "sps": [
+      "2860",
+      "2861"
+    ],
+    "notes": [
+      "Subsongs 4 and 5 are the level tunes as some levels have them, an octave higher."
+    ],
+    "rip": {
+      "method": "The songs' notes, worked out by the rules of the game's own player, and the game's sounds",
+      "files": [
+        "pres.co",
+        "mad.show"
+      ],
+      "packing": null
+    }
+  },
+  "manhattandealers": {
+    "title": "Manhattan Dealers",
+    "author": null,
+    "year": 1988,
+    "developer": null,
+    "publisher": "Silmarils",
+    "platform": "Amiga",
+    "format": "Own format, as a DeliTracker custom module",
+    "sps": [
+      "0353"
+    ],
+    "notes": [
+      "The names of the songs are ours."
+    ],
+    "rip": {
+      "method": "The songs' notes, worked out by the rules of the game's own player",
+      "files": [
+        "street.oo"
+      ],
+      "packing": null
+    }
+  },
+  "challengegolf": {
+    "title": "Challenge Golf",
+    "author": null,
+    "year": 1991,
+    "developer": null,
+    "publisher": "On-Line",
+    "platform": "Amiga",
+    "format": "Own format, as a DeliTracker custom module",
+    "sps": [
+      "1015"
+    ],
+    "rip": {
+      "method": "The songs' notes, worked out by the rules of the game's own player, and the game's sounds",
+      "files": [
+        "data",
+        "golf"
+      ],
+      "packing": null
+    }
+  },
+  "wintergames": {
+    "title": "Winter Games",
+    "author": null,
+    "composer": [
+      "David Thiel"
+    ],
+    "composer_source": "HVSC, for the Commodore 64 version, which has the same event tunes; the title screen names him without a role",
+    "year": 1987,
+    "developer": "Epyx",
+    "publisher": "Epyx / Kixx XL",
+    "platform": "Amiga",
+    "format": "Own format, as a DeliTracker custom module",
+    "sps": [
+      "2894"
+    ],
+    "notes": [
+      "The composer is that of the seven event tunes. The anthems are national ones, and the rest is unknown.",
+      "The songs have no names in the game; these say where it plays them."
+    ],
+    "rip": {
+      "method": "The game's own player, its songs and samples, in a custom module",
+      "files": [
+        "wg",
+        "dwave.snd",
+        "noise.samples"
+      ],
+      "packing": null
+    }
   }
 }
