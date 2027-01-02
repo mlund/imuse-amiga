@@ -1,6 +1,6 @@
 """Play a disk in an emulator, and record what the game has the sound chip do.
 
-usage: watch.py DISK KICKSTART OUT [--for SECONDS] [INPUT@SECOND ...]
+usage: watch.py DISK KICKSTART OUT [--for SECONDS] [--aga] [INPUT@SECOND ...]
 
 Helps when a disk has tracks of its own, or its music can't be found: the game loads
 and unpacks it for us. DISK is an IPF or ADF, or a zip with them. An INPUT is fire,
@@ -9,7 +9,10 @@ gets:
 
     sound.csv            sound chip writes: time, register, value, code address
     chip.bin, slow.bin   the memory at the end, from address 0 and 0xC00000
+    fast.bin             instead of slow.bin with --aga, from address 0x200000
     screen.png           the picture at the end
+
+With --aga the machine is an A1200, which needs a Kickstart of version 3.
 
 Needs Copperline, https://github.com/CopperlineHQ/Copperline, on the path or named by
 the variable COPPERLINE. Every run is the same, so the memory can come from another.
@@ -26,8 +29,8 @@ import zipfile
 from collections import Counter
 from pathlib import Path
 
-HALF_MB = 0x80000
-MEMORY = {"chip.bin": 0, "slow.bin": 0xC00000}
+MEMORY = {"chip.bin": (0, 0x80000), "slow.bin": (0xC00000, 0x80000)}
+AGA_MEMORY = {"chip.bin": (0, 0x200000), "fast.bin": (0x200000, 0x400000)}
 SOUND = "DFF0A0:64:write,DFF096:2:write"
 WRITE = re.compile(
     r"DBG MMIO write \$DFF([0-9A-F]{3})\.(\w) = \$([0-9A-F]+) "
@@ -70,12 +73,13 @@ def run(options: argparse.Namespace) -> list[tuple[float, int, int, int]]:
     if not program:
         sys.exit("Copperline not found: set COPPERLINE")
     out, seconds = options.out.resolve(), str(options.seconds)
-    command = [program, "--factory", "--model", "A500", "--noaudio"]
+    model = ["A1200", "--fast", "4M"] if options.aga else ["A500"]
+    command = [program, "--factory", "--model", *model, "--noaudio"]
     disks = _disks(options.disk.resolve(), out)
     command += [options.kickstart.resolve(), *disks, *_inputs(options.inputs, disks)]
     watches = [{"MMIO": SOUND, "MAXHITS": "10000000"}]
-    for name, start in MEMORY.items():
-        dump = f"{start:X}:{HALF_MB:X}:{out / name}"
+    for name, (start, size) in (AGA_MEMORY if options.aga else MEMORY).items():
+        dump = f"{start:X}:{size:X}:{out / name}"
         watches.append({"RAMDUMP": dump, "AFTER": str(options.seconds - 0.1)})
     runs = []
     for number, watch in enumerate(watches):
@@ -132,6 +136,7 @@ def main() -> None:
     parser.add_argument("out", type=Path)
     parser.add_argument("inputs", nargs="*", metavar="INPUT@SECOND")
     parser.add_argument("--for", dest="seconds", type=float, default=60)
+    parser.add_argument("--aga", action="store_true")
     options = parser.parse_intermixed_args()
     options.out.mkdir(parents=True, exist_ok=True)
     writes = run(options)

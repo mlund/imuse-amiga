@@ -5587,5 +5587,261 @@
       ],
       "packing": null
     }
+  },
+  "lordsofdoom": {
+    "title": "Lords of Doom",
+    "author": "Guy Henkel",
+    "author_source": "game credits",
+    "year": 1991,
+    "developer": "Attic",
+    "publisher": "Starbyte",
+    "platform": "Amiga",
+    "format": "Oktalyzer",
+    "sps": [
+      "3080"
+    ],
+    "rip": {
+      "method": "The tracker modules, copied from the disk",
+      "files": [
+        "intro"
+      ],
+      "packing": null
+    }
+  },
+  "soldier2000": {
+    "title": "Soldier 2000",
+    "author": null,
+    "year": 1990,
+    "developer": null,
+    "publisher": "Artronic",
+    "platform": "Amiga",
+    "format": "ProTracker",
+    "sps": [
+      "2118"
+    ],
+    "rip": {
+      "method": "The tracker modules, copied from the disk",
+      "files": [
+        "places on the disk"
+      ],
+      "packing": null
+    }
+  },
+  "megatraveller1": {
+    "title": "MegaTraveller 1: The Zhodani Conspiracy",
+    "author": "Steven W. Green",
+    "author_source": "copyright notice in the game",
+    "year": 1991,
+    "developer": null,
+    "publisher": "Empire",
+    "platform": "Amiga",
+    "format": "OctaMED, MMD0",
+    "sps": [
+      "1498"
+    ],
+    "notes": [
+      "The game's player ignores the song's own speed, and plays it a third faster. The module has the game's speed."
+    ],
+    "rip": {
+      "method": "The tracker module, joined from parts of the program",
+      "files": [
+        "startup.exe"
+      ],
+      "packing": null
+    }
+  },
+  "pokernights": {
+    "title": "Poker Nights: Teresa Personally",
+    "author": "Sound Force",
+    "author_source": "names of the samples",
+    "year": 1994,
+    "developer": null,
+    "publisher": "VTO Pictures",
+    "platform": "Amiga",
+    "format": "ProTracker",
+    "sps": [
+      "2911"
+    ],
+    "rip": {
+      "method": "The tracker module, unpacked",
+      "files": [
+        "pok14.fck"
+      ],
+      "packing": "PowerPacker, with a tag of its own"
+    }
+  },
+  "rydercup": {
+    "title": "Ryder Cup: Johnnie Walker",
+    "author": null,
+    "year": 1994,
+    "developer": null,
+    "publisher": "Ocean",
+    "platform": "Amiga",
+    "format": "OctaMED, MMD1",
+    "sps": [
+      "1617"
+    ],
+    "notes": [
+      "Four notes are out of range, and moved to where the game plays them."
+    ],
+    "rip": {
+      "method": "The tracker module, unpacked",
+      "files": [
+        "jingle"
+      ],
+      "packing": "ProPack"
+    }
+  },
+  "whentwoworldswar": {
+    "title": "When Two Worlds War",
+    "author": null,
+    "year": 1993,
+    "developer": null,
+    "publisher": "Impressions",
+    "platform": "Amiga",
+    "format": "NoisePacker 3",
+    "sps": [
+      "1771",
+      "1772"
+    ],
+    "rip": {
+      "method": "The tracker module, cut from a file with its player",
+      "files": [
+        "titlemusic.mus"
+      ],
+      "packing": "NoisePacker"
+    }
+  },
+  "xp8": {
+    "title": "XP8",
+    "author": null,
+    "year": 1996,
+    "developer": null,
+    "publisher": "Effigy",
+    "platform": "Amiga",
+    "format": "ProTracker",
+    "sps": [
+      "0607"
+    ],
+    "rip": {
+      "method": "The tracker module, unpacked",
+      "files": [
+        "cryosp.bid"
+      ],
+      "packing": "the game's own format"
+    }
+  },
+  "robozone": {
+    "title": "Robozone",
+    "author": "Justin Scharvona",
+    "author_source": "game credits",
+    "year": 1991,
+    "developer": "Arc Developments",
+    "publisher": "Image Works",
+    "platform": "Amiga",
+    "format": "ProTracker",
+    "sps": [
+      "0257"
+    ],
+    "rip": {
+      "method": "The tracker modules, unpacked",
+      "files": [
+        "files 2, 7, 10 and 15 of disk 1"
+      ],
+      "packing": "Pack-Ice 1, Fire-Pack"
+    }
+  },
+  "enterprise": {
+    "title": "Enterprise",
+    "author": "Orall Cornelius",
+    "author_source": "game credits",
+    "year": 1990,
+    "developer": "Arc Software",
+    "publisher": "ARC",
+    "platform": "Amiga",
+    "format": "Tables of notes for a copy of the Atari ST's sound chip",
+    "sps": [
+      "2987"
+    ],
+    "rip": {
+      "method": "The game's own two players and their songs, in a custom module",
+      "files": [
+        "enterpr"
+      ],
+      "packing": null
+    }
+  },
+  "topgear2": {
+    "title": "Top Gear 2",
+    "author": null,
+    "year": 1994,
+    "developer": null,
+    "publisher": "Gremlin",
+    "platform": "Amiga",
+    "format": "ProTracker",
+    "sps": [
+      "1737",
+      "1858"
+    ],
+    "notes": [
+      "The AGA release (1858) has better samples in \"destructive comment\", but no \"topracertitle\"."
+    ],
+    "rip": {
+      "method": "The tracker modules, unpacked",
+      "files": [
+        "tracer.lzh",
+        "nighttra.lzh",
+        "top2.lzh",
+        "burnrubb.lzh",
+        "destruct.lzh"
+      ],
+      "packing": "LZW, in spite of the files' names"
+    }
+  },
+  "magicboy": {
+    "title": "Magic Boy",
+    "author": "John Dale",
+    "author_source": "game credits",
+    "year": 1993,
+    "developer": "Blue Turtle",
+    "publisher": "Empire",
+    "platform": "Amiga",
+    "format": "A list of notes for each channel, with a sample for every pitch",
+    "sps": [
+      "2525"
+    ],
+    "notes": [
+      "The songs have no names in the game; these say where it plays them."
+    ],
+    "rip": {
+      "method": "The game's own player, its songs and samples, in a custom module",
+      "files": [
+        "magic.bin"
+      ],
+      "packing": null
+    }
+  },
+  "totalfootball": {
+    "title": "Total Football",
+    "author": null,
+    "year": 1996,
+    "developer": null,
+    "publisher": "Domark",
+    "platform": "Amiga",
+    "format": "Tracks of sample and pitch, without effects",
+    "sps": [
+      "0154"
+    ],
+    "notes": [
+      "The credits in the game name nobody for the music."
+    ],
+    "rip": {
+      "method": "The game's own player, its song and samples, in a custom module",
+      "files": [
+        "fastram.exe",
+        "title.mod"
+      ],
+      "packing": null
+    }
   }
 }

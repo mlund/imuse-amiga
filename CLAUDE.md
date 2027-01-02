@@ -24,7 +24,7 @@ Aim for music that isn't from a tracker and isn't archived yet.
 | `steps.py` | games whose player needs the system: work out the notes, play them as steps |
 | `smus.py`, `sonix.py`, `musicstudio.py` | score formats that many games share |
 | `pdos.py` | disks in the encrypted PDOS format |
-| `bytekiller.py`, `imploder.py`, `packice.py`, `propack.py`, `crunchmania.py`, `bolt.py`, `powerpacker.py`, `lazpack.py` | packers |
+| `bytekiller.py`, `imploder.py`, `packice.py`, `propack.py`, `crunchmania.py`, `bolt.py`, `powerpacker.py`, `lazpack.py`, `packfire.py` | packers |
 
 ## Tools: for finding and checking
 
@@ -33,7 +33,7 @@ Aim for music that isn't from a tracker and isn't archived yet.
 | `tools/unpack.py`, `triage.py` | a game's files, and which of them may have music |
 | `tools/peek.py`, `disasm.py` | read them. Offsets in a program count without its header |
 | `tools/emulate.py` | run the game's own code and record what it has the sound chip do |
-| `tools/watch.py` | play a disk in the Copperline emulator; records the sound chip and the memory |
+| `tools/watch.py` | play a disk in the Copperline emulator; records the sound chip and the memory. `--aga` for AGA games |
 | `tools/compare.py` | compare that, or the steps for `steps.py`, with what UADE plays |
 | `ancient` (Homebrew) | unpack most packers, to check ours against |
 | `tools/rebuild.py` | build the rips again after a change to shared code |
@@ -43,7 +43,9 @@ Aim for music that isn't from a tracker and isn't archived yet.
 
 1. **Find the music.** A file called "music" is often one long recording, or a packed
    tracker module. Look for a score, instruments and a player.
-2. **Check that it's new.** Search Modland by title and composer. A name that matches may
+   If a disk can't be read, see "WHDLoad" below.
+2. **Check that it's new.** Search Modland by title and composer, without cutting the
+   output. A name that matches may
    be another tune, and one that doesn't is no proof.
 3. **Choose how.** In this order: copy a file UADE knows; run the game's own player in a
    custom module; or use `steps.py`.
@@ -53,6 +55,19 @@ Aim for music that isn't from a tracker and isn't archived yet.
 6. **Document**: a row and a section in `README.md`, an entry in `games.json`, and the
    missing list.
 7. **Ask** before each commit and push.
+
+## WHDLoad
+
+Its installers copy a game from the same disks, so somebody has already worked out how to
+read them. Look here before you work out a track format or a packer yourself.
+
+- The page is `https://www.whdload.de/games/NAME`. Unpack the `.lha` with `7zz x`.
+- Many have a `Source` folder. The imager (`*Imager*.s`, `*RawDIC*`) gives the track format,
+  the checksum and the list of files. The slave (`*.s`) often has the unpackers, and the
+  places where it patches the player.
+- It may be for another release: check the sizes and the checksums against our disk.
+- Write our own code from it, and name its author in the script and the README.
+  `mkrobozone.py` is an example.
 
 ## Verify
 

@@ -65,6 +65,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | EbonStar | SPS 0915 | 1 | `mkebonstar.py` |
 | Eco Phantoms | SPS 2471 | 1 | `mkdiskmods.py` |
 | Eishockey Manager | SPS 2062, Limited Edition (0472) | 1 | `mktrackmods.py` |
+| Enterprise | SPS 2987 | 3 | `mkenterprise.py` |
 | Espionage | SPS 0011 | 1 | `mkdiskmods.py` |
 | Euro Soccer | SPS 2905 | 1 | `mktrackmods.py` |
 | European Soccer Challenge | SPS 2906 | 1 | `mktrackmods.py` |
@@ -120,12 +121,15 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Leisure Suit Larry 5 | SPS 2244 | 64 | `mksci.py` |
 | Les Manley in: Search for the King | SPS 2671 | 15 | `mkmanley.py` |
 | Little Computer People | SPS 0912, 0913 | 22 | `mklittlecomputer.py` |
+| Lords of Doom | SPS 3080 | 1 | `mkdiskmods.py` |
 | Lords of the Realm | SPS 1566, 2445 (AGA) | 21 | `mktrackmods.py` |
 | Lords of the Rising Sun | US (SPS 1779), Mirrorsoft (SPS 0133) | 19 | `mklords.py` |
+| Magic Boy | SPS 2525 | 10 | `mkmagicboy.py` |
 | Magic Fly | SPS 0134 | 1 | `mkdiskmods.py` |
 | Match Pairs | SPS 2341 | 13 | `mkmatchpairs.py` |
 | Matrix | SPS 1419 | 1 | `mkamos.py` |
 | Megafortress - Flight of the Old Dog | SPS 1576 | 1 | `mkdiskmods.py` |
+| MegaTraveller 1 - The Zhodani Conspiracy | SPS 1498 | 1 | `mkpackedmods.py` |
 | MiG-29M Super Fulcrum | SPS 2944 | 2 | `mkdiskmods.py` |
 | Moebius | SPS 1385 | 31 | `mkmoebius.py` |
 | Monkey Island 2: LeChuck's Revenge | English (SPS 0020) | 84 | `mkimuse.py` |
@@ -140,6 +144,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Peter Beardsley's International Football | SPS 0952 | 1 | `mksource.py` |
 | Phantom Fighter | SPS 2995 | 1 | `mkmusicmachine.py` |
 | Playdays | SPS 1577 | 1 | `mkdiskmods.py` |
+| Poker Nights - Teresa Personally | SPS 2911 | 1 | `mkpackedmods.py` |
 | Police Quest II | SPS 1849 | 29 | `mksci0.py` |
 | Police Quest III | US (SPS 1341) | 57 | `mksci.py` |
 | Power Boat USA | SPS 1852 | 2 | `mkartech.py` |
@@ -150,7 +155,9 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Red Baron | English (SPS 1595), German (SPS 2068) | 9 | `mkdynamix.py` |
 | Renegade | SPS 1966 | 1 | `mkrenegade.py` |
 | Rise of the Dragon | English (SPS 1793), German (SPS 2938) | 59 | `mkdragon.py` |
+| Robozone | SPS 0257 | 4 | `mkrobozone.py` |
 | Rules of Engagement | SPS 1463, 2940 | 1 | `mkomnitrend.py` |
+| Ryder Cup - Johnnie Walker | SPS 1617 (AGA) | 1 | `mkpackedmods.py` |
 | Samurai - The Way of the Warrior | SPS 2993 | 3 | `mkdiskmods.py` |
 | Sci-Fi | SPS 2464 | 1 | `mkdiskmods.py` |
 | SimLife | SPS 0576, 0889, 2379, 2380, 2585, 2587 | 8 | `mkoctamed.py` |
@@ -158,6 +165,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Slip Stream | SPS 1629 | 1 | `mkslipstream.py` |
 | Snapperazzi | SPS 2534 | 8 | `mktrackmods.py` |
 | Soccer Team Manager | SPS 2618 | 1 | `mkdiskmods.py` |
+| Soldier 2000 | SPS 2118 | 1 | `mkdiskmods.py` |
 | Solitaire's Journey | SPS 1975 | 6 | `mkoctamed.py` |
 | Sophelie | SPS 2325 | 4 | `mkdiskmods.py` |
 | Space Quest I (remake) | SPS 2222 | 71 | `mksci.py` |
@@ -201,6 +209,8 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Time | SPS 1697, 2644 | 1 | `mkdiskmods.py` |
 | Time Race | SPS 2420 | 16 | `mktimerace.py` |
 | Times of Lore | SPS 2777 | 11 | `mktimesoflore.py` |
+| Top Gear 2 | SPS 1737, 1858 (AGA) | 5 | `mktopgear2.py` |
+| Total Football | SPS 0154 | 1 | `mktotalfootball.py` |
 | Tracers | SPS 2990 | 15 | `mktracers.py` |
 | Trained Assassin | SPS 2792 | 1 | `mktrackmods.py` |
 | Treasures of the Savage Frontier | SPS 0992 | 1 | `mkslb.py` |
@@ -220,6 +230,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | Wayne Gretzky Hockey II | SPS 1317 | 1 | `mkgretzky.py` |
 | Welltris | SPS 1622 | 8 | `mkwelltris.py` |
 | Wembley International Soccer | SPS 1704 | 1 | `mkwembley.py` |
+| When Two Worlds War | SPS 1771, 1772 (AGA) | 1 | `mkpackedmods.py` |
 | Wild Cup Soccer | SPS 0229 | 10 | `mkwildcup.py` |
 | Windwalker | SPS 1391 | 6 | `mkslb.py` |
 | Wolfpack | SPS 0255 | 3 | `mkwolfpack.py` |
@@ -227,6 +238,7 @@ Rip music from your own Amiga game disks, to play in [UADE](https://zakalwe.fi/u
 | World Cup - All Time Greats | SPS 2620 | 1 | `mkdiskmods.py` |
 | World Rugby | SPS 2544 | 1 | `mkdiskmods.py` |
 | Wrangler | SPS 2980 | 2 | `mkwrangler.py` |
+| XP8 | SPS 0607 | 1 | `mkpackedmods.py` |
 
 ## Usage
 
@@ -1393,7 +1405,7 @@ uade123 "rips/The Cool Croc Twins.cus"
   modules. The fades that programs add are left out.
 - Songs named in the game have that name, and those of Spelling Fair that of their file.
 
-### Trackers: Der Reeder, Super Sport Challenge, Dominium and 42 others
+### Trackers: Der Reeder, Super Sport Challenge, Dominium and 44 others
 
 ```sh
 python3 src/mkdiskmods.py "Der Reeder.zip" "rips/Der Reeder"
@@ -1402,7 +1414,9 @@ uade123 "rips/Der Reeder/title.mod"
 
 - The source is the SPS zip of a game that the list above gives `mkdiskmods.py` for.
 - The modules lie unpacked on the disks, as files or inside a program, and are copied as
-  they are. They are from ProTracker, Soundtracker, MED, QuadraComposer and The Player 6.0A.
+  they are. They are from ProTracker, Soundtracker, MED, Oktalyzer, QuadraComposer and
+  The Player 6.0A.
+- UADE plays Lords of Doom 1.4% slower than the game does.
 - Espionage, Evil-Garden and Gravity have their songs and samples apart; the script joins
   them. Vikings has a tag of its own on its MED module, which gets the usual one.
 - Each is known by its checksum, as some games have different files by the same name.
@@ -1527,6 +1541,87 @@ uade123 "rips/Century.cus"
   click, as they play from the start of their files.
 - The second song, for a low score, would after two rounds run into a pattern it doesn't
   have. The module ends there.
+
+### Enterprise
+
+```sh
+python3 src/mkenterprise.py "Enterprise.zip" rips/Enterprise.cus
+uade123 rips/Enterprise.cus
+```
+
+- The title, and the tunes for victory and defeat, by Orall Cornelius. The game stops the
+  title after half a minute; the module plays all of it.
+- The player works as if the Amiga had the sound chip of the Atari ST, with square waves and
+  a noise. The songs are tables in the program.
+- The noise is random in the game, and the same each time in the module.
+- The tunes for victory and defeat are checked against the game's code, but weren't seen to
+  play in the game.
+
+### Magic Boy
+
+```sh
+python3 src/mkmagicboy.py "Magic Boy.zip" "rips/Magic Boy.cus"
+uade123 "rips/Magic Boy.cus"
+```
+
+- The music is by John Dale, with the game's own player.
+- There is a sample for every pitch, and nothing keeps time but the sound chip, which
+  asks for the next note when one starts.
+- The channels of "level selection" have loops of 17, 19, 1 and 13 bars, so it hardly
+  ever repeats. The module ends it after four rounds of the longest.
+
+### Total Football
+
+```sh
+python3 src/mktotalfootball.py "Total Football.zip" "rips/Total Football.cus"
+uade123 "rips/Total Football.cus"
+```
+
+- The title tune, which also plays in the menus, with the game's own player. The game
+  doesn't say who made it.
+- The file is called `title.mod`, but it's no tracker module.
+- The player's waits are changed to count lines of the screen, as they could hang outside
+  the game.
+
+### Robozone
+
+```sh
+python3 src/mkrobozone.py "Robozone.zip" rips/Robozone
+uade123 rips/Robozone/robozone1.mod
+```
+
+- Four ProTracker modules by Justin Scharvona. The game opens with `robozone1`, and
+  `robozone2` comes next.
+- The disks have tracks and files of their own kind. How to read them, and how to unpack
+  Fire-Pack, comes from StingRay's source for
+  [WHDLoad](https://www.whdload.de/games/Robozone).
+
+### Top Gear 2
+
+```sh
+python3 src/mktopgear2.py "Top Gear 2.zip" "rips/Top Gear 2"
+uade123 "rips/Top Gear 2/night train.mod"
+```
+
+- The source is the SPS zip. The output is a ProTracker module for each song.
+- The AGA release has better samples in "destructive comment", but leaves out
+  "topracertitle".
+- The files are called `.lzh`, but are packed with LZW.
+
+### Packed trackers: MegaTraveller 1, Poker Nights, Ryder Cup, When Two Worlds War, XP8
+
+```sh
+python3 src/mkpackedmods.py "XP8.zip" rips/XP8.mod
+uade123 rips/XP8.mod
+```
+
+- The source is the SPS zip. The output is one module: ProTracker for Poker Nights and XP8,
+  MED for MegaTraveller 1 (`.mmd0`) and Ryder Cup (`.mmd1`), and NoisePacker 3 for When Two
+  Worlds War (`.np3`).
+- MegaTraveller 1's player ignores the speed in the song, and plays it a third faster. The
+  module has the game's speed.
+- Ryder Cup's has four notes out of range, which players move by different numbers of octaves.
+  They are moved to where the game plays them.
 
 ### Sound Images: Aliex, Orbital Destroyer
 

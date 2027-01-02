@@ -19,7 +19,10 @@
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
-"""Unpack files that were packed with Pack-Ice, version 2.0 or later."""
+"""Unpack files that were packed with Pack-Ice.
+
+Version 1 has its header at the end, and for that a function of its own.
+"""
 
 from amigadisk import GameError, u32
 
@@ -29,6 +32,7 @@ HEADER = 12
 # How many bytes follow as they are: bits to read, and what to add. All ones in those
 # bits means to try the next.
 LITERALS = ((2, 2), (2, 5), (3, 8), (8, 15), (15, 270))
+EARLY_LITERALS = (*LITERALS[:3], (10, 15))
 # How long a match is, and how far back: bits to read, and what to add
 LENGTHS = ((0, 2), (0, 3), (1, 4), (2, 6), (10, 10))
 DISTANCES = ((8, 32), (5, 0), (12, 288))
@@ -80,11 +84,30 @@ def unpack(packed: bytes) -> bytes:
         raise GameError("not packed with Pack-Ice")
     later = packed[:4] == LATER
     bits = _Bits(packed[: u32(packed, 4)], 1 if later else 4)
-    size = u32(packed, 8)
+    out = _unpack(bits, u32(packed, 8), LITERALS, later)
+    if bits.at < HEADER or bits.one():
+        raise GameError("damaged, or a picture")  # which would need another step
+    return out
+
+
+def unpack_early(packed: bytes) -> bytes:
+    """Unpack a file of version 1, which has its size and tag at the end."""
+    if packed[-4:] != SIGNATURE:
+        raise GameError("not packed with Pack-Ice 1")
+    bits = _Bits(packed[:-8], 4)
+    out = _unpack(bits, u32(packed, len(packed) - 8), EARLY_LITERALS)
+    if bits.at:
+        raise GameError("the packed data is damaged")
+    return out
+
+
+def _unpack(
+    bits: _Bits, size: int, literals: tuple[tuple[int, int], ...], later: bool = False
+) -> bytes:
     out = bytearray()  # back to front
     while True:
         if bits.one():
-            out += bytes(bits.byte() for _ in range(_count_literals(bits)))
+            out += bytes(bits.byte() for _ in range(_count_literals(bits, literals)))
         if len(out) >= size:
             break
         length = bits.choose(LENGTHS)
@@ -94,15 +117,13 @@ def unpack(packed: bytes) -> bytes:
             distance = distance - 1 if back else 1
         for _ in range(length):
             out.append(out[-distance])
-    if bits.at < HEADER or bits.one():
-        raise GameError("damaged, or a picture")  # which would need another step
     return bytes(out[size - 1 :: -1])
 
 
-def _count_literals(bits: _Bits) -> int:
+def _count_literals(bits: _Bits, literals: tuple[tuple[int, int], ...]) -> int:
     if not bits.one():
         return 1
-    for size, least in LITERALS:
+    for size, least in literals:
         value = bits.number(size)
         if value != (1 << size) - 1:
             return least + value

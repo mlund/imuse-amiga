@@ -267,6 +267,9 @@ GAMES = {
     "magicfly": {
         "magicfly2": Module("mf_music.dat", 0, 84640, 0xF9894B2F),
     },
+    "lordsofdoom": {
+        "intro": Module("intro", 0x550A, 121672, 0xD8373A48),
+    },
     "megafortress": {
         "mega": Module("mega.mod", 0, 136412, 0xE8F572C8),
     },
@@ -345,6 +348,9 @@ GAMES = {
     "vikings": {
         "vm": Module("vm", 0, 102154, 0x5E8066F2),
     },
+    "soldier2000": {
+        "s2000": Module("disk 0", 751616, 96168, 0x697417A1),
+    },
 }
 
 
@@ -395,6 +401,8 @@ def _kind(game: str, song: bytes) -> str:
         return song[:4].decode().lower()
     if song[8:12] == b"EMOD":
         return "emod"
+    if song.startswith(b"OKTASONG"):
+        return "okt"
     return "p60a" if game == "humansiii" else "mod"  # The Player 6.0A, for Humans III
 
 
