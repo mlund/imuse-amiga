@@ -10,6 +10,7 @@ This repo has a slight preference towards non-tracker music, but anything goes.
 | 4th & Inches | SPS 1230 | 7 | `mkfourthinches.py` |
 | Action Service | SPS 1949, 1950 | 1 | `mkinfogrames.py` |
 | Advanced Fruit Machine Simulator | SPS 0622 | 2 | `mkdiskmods.py` |
+| Adventure Construction Set | SPS 0904 | 18 | `mkadventureset.py` |
 | Aliex | SPS 2961 | 6 | `mksoundimages.py` |
 | Altered Destiny | SPS 0237 | 30 | `mkmanley.py` |
 | Amiga Cricket | SPS 3046 | 2 | `mkamos.py` |
@@ -38,6 +39,7 @@ This repo has a slight preference towards non-tracker music, but anything goes.
 | Challenge Golf | SPS 1015 | 1 | `mkchallengegolf.py` |
 | Champion of the Raj | SPS 2300 | 32 | `mkchampionraj.py` |
 | Champions of Krynn | English (SPS 0986) | 1 | `mkssi.py` |
+| Championship Cricket | SPS 1632 | 2 | `mksoundtracker.py` |
 | Chaos in Andromeda: Eyes of the Eagle | SPS 1210 | 7 | `mkpackedmods.py` |
 | Code-Name: Iceman | SPS 0468 | 33 | `mksci0.py` |
 | Cohort II - Fighting for Rome | SPS 2941 | 2 | `mkdiskmods.py` |
@@ -159,9 +161,11 @@ This repo has a slight preference towards non-tracker music, but anything goes.
 | Poker Nights - Teresa Personally | SPS 2911 | 1 | `mkpackedmods.py` |
 | Police Quest II | SPS 1849 | 29 | `mksci0.py` |
 | Police Quest III | US (SPS 1341) | 57 | `mksci.py` |
+| Postman Pat 3: To the Rescue! | SPS 2614 | 1 | `mkamos.py` |
 | Power Boat USA | SPS 1852 | 2 | `mkartech.py` |
 | Prince of Persia, Prince de Perse | SPS 0082, 1407, 1823, 2290 | 22 | `mkpersia.py` |
 | Profezia | SPS 2375 | 1 | `mkpackedmods.py` |
+| ProSoccer 2190 | SPS 1563 | 1 | `mksoundtracker.py` |
 | Quadrel | SPS 0380, 2407 | 1 | `mkloriciel.py` |
 | Quest for Glory II | SPS 1868 | 65 | `mksci.py` |
 | Recognize Me | SPS 1916 | 1 | `mkinfogrames.py` |
@@ -174,6 +178,7 @@ This repo has a slight preference towards non-tracker music, but anything goes.
 | Samurai - The Way of the Warrior | SPS 2993 | 3 | `mkdiskmods.py` |
 | Sci-Fi | SPS 2464 | 1 | `mkdiskmods.py` |
 | SimLife | SPS 0576, 0889, 2379, 2380, 2585, 2587 | 8 | `mkoctamed.py` |
+| Sixiang | SPS 2757 | 1 | `mksoundtracker.py` |
 | Skweek | SPS 2401 | 4 | `mkloriciel.py` |
 | Slip Stream | SPS 1629 | 1 | `mkslipstream.py` |
 | Snapperazzi | SPS 2534 | 8 | `mktrackmods.py` |
@@ -1405,7 +1410,7 @@ uade123 rips/DarkSpyre.mod
 - Lords of the Realm has 20 short pieces in one module, each repeating by itself. They are
   split into modules of their own, as a player would only find the first.
 
-### AMOS: The Cool Croc Twins, Spelling Fair and three others
+### AMOS: The Cool Croc Twins, Spelling Fair and four others
 
 ```sh
 python3 src/mkamos.py "The Cool Croc Twins.zip" "rips/The Cool Croc Twins.cus"
@@ -1413,12 +1418,13 @@ uade123 "rips/The Cool Croc Twins.cus"
 ```
 
 - The source is the SPS zip of Amiga Cricket, The Cool Croc Twins, Fun School Special -
-  Spelling Fair, Matrix or Das Punica Computerspiel. They are written in AMOS, a BASIC.
+  Spelling Fair, Matrix, Das Punica Computerspiel or Postman Pat 3. They are written in
+  AMOS, a BASIC.
 - The output is one module with AMOS's own player, from the game, and the songs as they are.
   UADE plays such files without the module, but ignores the volumes that AMOS sets, takes
   files with one song only, and stays silent with some.
-- Matrix and Das Punica Computerspiel play their music at a lower volume, and so do their
-  modules. The fades that programs add are left out.
+- Matrix, Das Punica Computerspiel and Postman Pat 3 play their music at a lower volume, and
+  the last also slower than the song says. So do their modules. The fades that programs add are left out.
 - Songs named in the game have that name, and those of Spelling Fair that of their file.
 
 ### Trackers: Der Reeder, Super Sport Challenge, Dominium and 44 others
@@ -1747,6 +1753,33 @@ uade123 "rips/Winter Games.cus"
   song starts afresh.
 - Summer Games and Summer Games II have another player, and their music is on Modland as
   `summer games.dl`.
+
+### Adventure Construction Set
+
+```sh
+python3 src/mkadventureset.py "Adventure Construction Set.zip" "rips/Adventure Construction Set.cus"
+uade123 "rips/Adventure Construction Set.cus"
+```
+
+- The music is by Dave Warhol, according to UnExoticA, which has a module of it too.
+- The names are those in the game's editor, where you choose music for your adventure. The
+  first is the one that plays at the start. The sound effects are left out.
+- The four endless songs end when the longest voice has played once.
+- It plays at the speed of an NTSC Amiga, as the game counts screens.
+
+### Soundtracker: Championship Cricket, ProSoccer 2190, Sixiang
+
+```sh
+python3 src/mksoundtracker.py "Sixiang.zip" "rips/Sixiang.mod"
+uade123 "rips/Sixiang.mod"
+```
+
+- The output is one ProTracker module, or for Championship Cricket a folder with two. The
+  composers are unknown.
+- Soundtracker is older than ProTracker, and players often get its songs wrong. So these
+  are converted.
+- Championship Cricket waits by counting, so its speed depends on the processor. The
+  modules have that of an A500.
 
 ### Sound Images: Aliex, Orbital Destroyer
 

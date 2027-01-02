@@ -30,8 +30,9 @@
 usage: mkamos.py SOURCE OUTFILE    (Python 3.10 or newer)
 
 SOURCE is the SPS zip of Amiga Cricket (3046), The Cool Croc Twins (0920), Fun School
-Special - Spelling Fair (2934), Matrix (1419) or Das Punica Computerspiel (1812).
-OUTFILE is a DeliTracker custom module. By convention its name ends in .cus.
+Special - Spelling Fair (2934), Matrix (1419), Das Punica Computerspiel (1812) or
+Postman Pat 3 (2614). OUTFILE is a DeliTracker custom module. By convention its name
+ends in .cus.
 
 UADE has a player for AMOS's music banks, but it ignores the volumes that AMOS sets,
 takes one song only, and stays silent with some banks. So the module has AMOS's own
@@ -70,6 +71,9 @@ from gameinfo import write_info
 FRAME = 14209  # the timer's value for a screen of 313 lines, which AMOS counts
 BANK_HEADER = b"AmBk"
 BODY = 20  # a bank's contents, after its header
+LINKED_BANK = re.compile(
+    rb"[\xC0\x80]\x00(..)\x00\x03\x00\x00Music   ", re.S
+)  # in a program
 
 # The player's places, which differ between AMOS and AMOS Professional
 PLAY = re.compile(
@@ -87,6 +91,7 @@ PITCHES_BYTES, WAVE_BYTES = 2 * 38, 32
 PLAYING, FULL_COUNT, BANK = 4, 0x76, 0x76
 INSTRUMENTS, SONGS, PATTERNS, COUNT = 0x7E, 0x82, 0x86, 0x8A
 VOLUME, VOICES, PAUSED, CHIP = 0x8C, 0x8E, 0x90, 0x92
+TEMPO = 0xA2  # in the song's own data
 DATA_BYTES = 0xA4 + 3 * 0xA8
 DATA_POINTER = 0xF8  # in AMOS Professional's globals
 
@@ -98,6 +103,7 @@ class Game:
     player: str  # the file with AMOS's player
     songs: dict[str, tuple[str, int]]  # the bank, and the song's number in it
     volume: int = 63  # that the game sets, or else AMOS's
+    tempo: int = 0  # that the game sets, or else the song's
 
 
 GAMES = {
@@ -155,6 +161,9 @@ GAMES = {
             "soundende": ("data8", 1),
         },
         56,
+    ),
+    "postmanpat3": Game(
+        "Postman Pat 3 - To the Rescue!", "unknown", "pp3", {"pat": ("pp3", 1)}, 56, 15
     ),
 }
 
@@ -221,6 +230,16 @@ def find_player(program: bytes) -> Player:
     return Player(program[start:end], *places, shift)
 
 
+def _find_bank(data: bytes) -> bytes:
+    """Return a bank, from a file of its own or from a compiled program."""
+    if data.startswith(BANK_HEADER):
+        return data
+    if not (found := LINKED_BANK.search(data)):
+        raise GameError("the music is not in AMOS's format")
+    size = int.from_bytes(found[1], "big")  # with the name
+    return BANK_HEADER.ljust(BODY, b"\0") + data[found.end() :][: size - 8]
+
+
 def read_game(source: Path) -> tuple[str, Player, dict[str, bytes]]:
     """Return which game it is, its player and the banks of its songs."""
     files: dict[str, bytes] = {}
@@ -229,9 +248,8 @@ def read_game(source: Path) -> tuple[str, Player, dict[str, bytes]]:
     for name, game in GAMES.items():
         banks = {bank for bank, _ in game.songs.values()}
         if banks | {game.player} <= files.keys():
-            if any(files[bank][:4] != BANK_HEADER for bank in banks):
-                raise GameError("the music is not in AMOS's format")
-            return name, find_player(files[game.player]), {b: files[b] for b in banks}
+            player = find_player(files[game.player])
+            return name, player, {b: _find_bank(files[b]) for b in banks}
     raise GameError("not a supported game")
 
 
@@ -239,7 +257,7 @@ def build_module(game: Game, player: Player, banks: dict[str, bytes]) -> bytes:
     asm = Assembler()
     add_header(asm, f"{game.title} (Amiga), custom module", len(game.songs))
     add_setup(asm, FRAME)
-    _add_player_functions(asm, game.volume, player.shift)
+    _add_player_functions(asm, game, player.shift)
     add_servers(asm, ["unused_server"] * 4)
     asm.label("unused_server")
     asm.words(RTS)
@@ -284,7 +302,7 @@ def _add_bank(asm: Assembler, name: str, bank: bytes) -> None:
     asm.align(2)
 
 
-def _add_player_functions(asm: Assembler, volume: int, shift: int) -> None:
+def _add_player_functions(asm: Assembler, game: Game, shift: int) -> None:
     """Add what DeliTracker calls with a5 pointing at its globals."""
     asm.label("init_sound")
     asm.words(*SAVE, JSR, "silence")
@@ -292,7 +310,7 @@ def _add_player_functions(asm: Assembler, volume: int, shift: int) -> None:
     asm.words(0x42AB, PLAYING, 0x426B, COUNT + shift, 0x426B, PAUSED + shift)
     if shift:
         asm.words(0x377C, 100, FULL_COUNT)
-    asm.words(0x377C, volume, VOLUME + shift, 0x377C, 15, VOICES + shift)
+    asm.words(0x377C, game.volume, VOLUME + shift, 0x377C, 15, VOICES + shift)
     for channel in range(4):
         asm.words(0x277C, 0x00DF, 0xF0A0 + 16 * channel, CHIP + shift + 4 * channel)
     asm.words(0x302D, 44, 0x5340, 0xC0FC, 20)  # dtg_SndNum, 1 is the first
@@ -300,7 +318,11 @@ def _add_player_functions(asm: Assembler, volume: int, shift: int) -> None:
     for place in (BANK, INSTRUMENTS, SONGS, PATTERNS):
         asm.words(0x275A, place + shift)  # move.l (a2)+,place(a3)
     asm.words(0x264A)  # a3: the number of the song
-    asm.words(0x4BF9, "globals", JSR, "play", 0x4239, "has_wrapped", *RESTORE, RTS)
+    asm.words(0x4BF9, "globals", JSR, "play")
+    if game.tempo:
+        asm.words(0x47F9, "data", 0x206B, PLAYING)  # movea.l PLAYING(a3),a0
+        asm.words(0x317C, game.tempo, TEMPO)
+    asm.words(0x4239, "has_wrapped", *RESTORE, RTS)
     asm.label("has_wrapped")
     asm.words(0)
     asm.label("globals")

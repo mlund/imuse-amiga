@@ -6209,5 +6209,107 @@
       ],
       "packing": null
     }
+  },
+  "adventureconstructionset": {
+    "title": "Adventure Construction Set",
+    "author": "Dave Warhol",
+    "author_source": "UnExoticA",
+    "year": 1986,
+    "developer": "Fantasia Systems",
+    "publisher": "Electronic Arts",
+    "platform": "Amiga",
+    "format": "Own format, as a DeliTracker custom module",
+    "sps": [
+      "0904"
+    ],
+    "notes": [
+      "The names are those in the game's editor.",
+      "UnExoticA has a module of it too, as Stuart_Smiths_A_C_S.lha. It hasn't been compared."
+    ],
+    "rip": {
+      "method": "The game's own sound program, whole, in a custom module",
+      "files": [
+        "acs.sfx"
+      ],
+      "packing": null
+    }
+  },
+  "championshipcricket": {
+    "title": "Championship Cricket",
+    "author": null,
+    "year": 1988,
+    "developer": null,
+    "publisher": "Crysys",
+    "platform": "Amiga",
+    "format": "ProTracker",
+    "sps": [
+      "1632"
+    ],
+    "rip": {
+      "method": "A Soundtracker song, converted",
+      "files": [
+        "cricket1",
+        "fanfare",
+        "8 samples"
+      ],
+      "packing": null
+    }
+  },
+  "postmanpat3": {
+    "title": "Postman Pat 3: To the Rescue!",
+    "author": null,
+    "year": 1992,
+    "developer": null,
+    "publisher": "Alternative",
+    "platform": "Amiga",
+    "format": "AMOS music, with the game's own player",
+    "sps": [
+      "2614"
+    ],
+    "rip": {
+      "method": "The game's own player and its song, in a custom module",
+      "files": [
+        "pp3"
+      ],
+      "packing": null
+    }
+  },
+  "prosoccer2190": {
+    "title": "ProSoccer 2190",
+    "author": null,
+    "year": 1990,
+    "developer": null,
+    "publisher": "Vulture",
+    "platform": "Amiga",
+    "format": "ProTracker",
+    "sps": [
+      "1563"
+    ],
+    "rip": {
+      "method": "A song in a form of Soundtracker's format, converted",
+      "files": [
+        "prosoccer.blk"
+      ],
+      "packing": null
+    }
+  },
+  "sixiang": {
+    "title": "Sixiang",
+    "author": null,
+    "year": 1989,
+    "developer": "Soft-Touch",
+    "publisher": "Kingsoft",
+    "platform": "Amiga",
+    "format": "ProTracker",
+    "sps": [
+      "2757"
+    ],
+    "rip": {
+      "method": "A Soundtracker song, converted",
+      "files": [
+        "program"
+      ],
+      "packing": null
+    }
   }
 }
